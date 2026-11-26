@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your dashboard | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/account.css}">
+    <script th:src="@{/theme.js}" defer></script>
+    <script th:src="@{/dashboard.js}" defer></script>
+</head>
+<body class="workspace-page">
+<header class="topbar workspace-topbar">
+    <a class="brand" href="/dashboard"><span class="brand-mark">R</span> RANKISA</a>
+    <div class="workspace-actions"><span class="signed-in-email" th:text="${email}">learner@example.com</span><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button><form method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form></div>
+</header>
+<main class="workspace-main">
+    <p class="eyebrow">LEARNER WORKSPACE</p>
+    <h1>Welcome back</h1>
+    <p class="workspace-subtitle" th:text="${email}">learner@example.com</p>
+    <section class="certification-card">
+        <div class="certification-copy"><span class="certification-icon">✳</span><p class="eyebrow">PROFESSIONAL CERTIFICATION</p><h2>AI Engineer</h2><p>Test your knowledge of machine learning, deep learning, LLMs, RAG, AI agents, and responsible AI.</p></div>
+        <div class="certification-details"><div><strong>60</strong><span>Questions</span></div><div><strong>90 min</strong><span>Time limit</span></div><div><strong>70%</strong><span>Passing score</span></div></div>
+        <button class="auth-submit start-exam-link" id="start-exam-button" type="button" th:if="${!examInProgress and !examSubmitted}">Start Exam <span aria-hidden="true">→</span></button>
+        <a class="auth-submit start-exam-link" th:href="@{/}" th:if="${examInProgress}">Resume Exam <span aria-hidden="true">→</span></a>
+        <a class="auth-submit start-exam-link" th:href="@{/}" th:if="${examSubmitted}">View Result <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="certification-card simulation-card" th:if="${internalAccount and simulation != null}">
+        <div class="certification-copy"><span class="certification-icon simulation-icon">✳</span><p class="eyebrow">PROFESSIONAL CERTIFICATION</p><h2>AI Engineer</h2><p>60 questions, 90 minutes, and a 70% passing score. <strong th:text="${simulation.simulationPercent()} + '% of answers are pre-filled correctly'">70% of answers are pre-filled correctly</strong>. Review each question, change answers if you like, and submit when ready.</p></div>
+        <div class="certification-details"><div><strong>60</strong><span>Questions</span></div><div><strong>90 min</strong><span>Time limit</span></div><div><strong>70%</strong><span>Passing score</span></div></div>
+        <form class="simulation-action" method="post" th:action="@{/simulation/{id}/start(id=${simulation.id()})}" th:if="${simulation.status() == 'READY'}"><button class="auth-submit start-exam-link" type="submit">View Exam <span aria-hidden="true">→</span></button></form>
+        <a class="auth-submit start-exam-link" th:href="@{/simulation/{id}(id=${simulation.id()})}" th:if="${simulation.status() == 'IN_PROGRESS'}">View Exam <span aria-hidden="true">→</span></a>
+        <a class="auth-submit start-exam-link" th:href="@{/simulation/{id}(id=${simulation.id()})}" th:if="${simulation.status() == 'COMPLETED'}">View Result <span aria-hidden="true">→</span></a>
+    </section>
+</main>
+<dialog class="start-exam-dialog" id="start-exam-dialog" aria-labelledby="start-exam-title">
+    <div class="start-dialog-icon" aria-hidden="true">⏱</div>
+    <p class="eyebrow">BEFORE YOU BEGIN</p>
+    <h2 id="start-exam-title">Ready to start your exam?</h2>
+    <p class="start-dialog-copy">The 90-minute timer starts as soon as you continue to the first question. You can move between questions and change your answers until you end and submit the exam.</p>
+    <div class="start-dialog-details"><div><strong>60</strong><span>questions</span></div><div><strong>90 min</strong><span>time limit</span></div><div><strong>42 / 60</strong><span>to pass</span></div></div>
+    <p class="start-dialog-reminder"><span aria-hidden="true">ⓘ</span> Your submission is final. Make sure you're ready before starting.</p>
+    <div class="start-dialog-actions">
+        <button class="button button-secondary" id="cancel-start-exam" type="button">Not yet</button>
+        <form method="post" th:action="@{/exam/start}"><button class="button button-start-confirm" type="submit">I'm ready — start exam <span aria-hidden="true">→</span></button></form>
+    </div>
+</dialog>
+<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+</body>
+</html>

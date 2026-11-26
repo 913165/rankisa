@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exam result details | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/admin.css}">
+    <script th:src="@{/theme.js}" defer></script>
+</head>
+<body class="exam-review-page">
+<header class="topbar">
+    <a class="brand" th:href="@{/admin/users}" aria-label="RANKISA user accounts"><span class="brand-mark">R</span> RANKISA</a>
+    <span class="topbar-label">EXAM RESULT DETAILS</span>
+    <div class="topbar-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+        <a class="signout-button" th:href="@{/admin/users}">Back to accounts</a>
+    </div>
+</header>
+<main class="exam-review-main">
+    <div class="exam-review-layout">
+        <div class="exam-review-content">
+            <section class="exam-review-summary">
+                <div>
+                    <p class="eyebrow">AI ENGINEER · <span th:text="${simulation.username()}">learner@rankisa.in</span></p>
+                    <h1>Submitted exam result</h1>
+                    <p class="result-status" th:text="${result.passed()} ? 'Passed' : 'Not passed'">Result status</p>
+                </div>
+                <div class="exam-review-score"><strong th:text="${result.score()} + ' / ' + ${result.total()}">0 / 60</strong><span th:text="${result.score() * 100 / result.total()} + '% score · passing score ' + ${result.passingScore()} + '/' + ${result.total()}">0% score</span></div>
+            </section>
+            <p class="exam-review-legend"><span class="review-legend-correct">Green: correct answer</span><span class="review-legend-wrong">Red: learner's incorrect selection</span></p>
+            <section class="admin-question-card" th:each="question, iter : ${questions}" th:id="'question-' + ${iter.index + 1}">
+                <div class="admin-question-heading"><span th:text="'QUESTION ' + ${iter.index + 1}">QUESTION 1</span><span class="topic-tag" th:text="${question.topic()}">AI fundamentals</span><span class="answer-outcome" th:classappend="${selectedAnswers[iter.index] != null and selectedAnswers[iter.index] == question.correctIndex()} ? ' answer-outcome-correct' : (${selectedAnswers[iter.index] == null} ? ' answer-outcome-unanswered' : '')" th:text="${selectedAnswers[iter.index] == null} ? 'Unanswered' : (${selectedAnswers[iter.index] == question.correctIndex()} ? 'Correct' : 'Incorrect')">Correct</span></div>
+                <h2 class="admin-question-prompt"><span th:text="${iter.index + 1} + '.'">1.</span><span th:text="${question.prompt()}">Question prompt</span></h2>
+                <div class="admin-answer-list">
+                    <div class="admin-answer-option" th:each="option, optionIter : ${question.options()}" th:classappend="${optionIter.index == question.correctIndex()} ? ' answer-option-correct' : (${selectedAnswers[iter.index] != null and selectedAnswers[iter.index] == optionIter.index} ? ' answer-option-wrong' : '')">
+                        <span class="option-letter" th:text="${optionIter.index == 0 ? 'A' : (optionIter.index == 1 ? 'B' : (optionIter.index == 2 ? 'C' : 'D'))}">A</span>
+                        <span th:text="${option}">Option text</span>
+                        <strong class="answer-option-label" th:if="${optionIter.index == question.correctIndex()}">Correct answer</strong>
+                        <strong class="answer-option-label" th:if="${selectedAnswers[iter.index] != null and selectedAnswers[iter.index] == optionIter.index and optionIter.index != question.correctIndex()}">Learner selected</strong>
+                        <span class="answer-option-label" th:if="${selectedAnswers[iter.index] == null and optionIter.index == question.correctIndex()}">Not answered</span>
+                    </div>
+                </div>
+            </section>
+            <a class="button button-secondary exam-review-back" th:href="@{/admin/users}">Back to accounts</a>
+        </div>
+        <aside class="exam-overview-panel" aria-label="Question answer overview">
+            <h2>Exam overview</h2>
+            <p>Click a number to jump to that question.</p>
+            <div class="exam-overview-legend">
+                <span><i class="overview-swatch overview-correct"></i>Correct</span>
+                <span><i class="overview-swatch overview-incorrect"></i>Incorrect</span>
+                <span><i class="overview-swatch overview-unanswered"></i>Unanswered</span>
+            </div>
+            <nav class="exam-overview-grid" aria-label="Questions">
+                <a class="exam-overview-tile" th:each="question, iter : ${questions}"
+                   th:href="'#question-' + ${iter.index + 1}"
+                   th:classappend="${selectedAnswers[iter.index] == null} ? ' overview-tile-unanswered' : (${selectedAnswers[iter.index] == question.correctIndex()} ? ' overview-tile-correct' : ' overview-tile-incorrect')"
+                   th:aria-label="'Question ' + ${iter.index + 1} + (${selectedAnswers[iter.index] == null} ? ', unanswered' : (${selectedAnswers[iter.index] == question.correctIndex()} ? ', correct' : ', incorrect'))"
+                   th:text="${iter.index + 1}">1</a>
+            </nav>
+        </aside>
+    </div>
+</main>
+</body>
+</html>

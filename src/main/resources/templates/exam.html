@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${examTitle} + ' | RANKISA'">Professional AI Engineer Certification | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <script th:src="@{/theme.js}" defer></script>
+    <script th:src="@{/exam.js}" defer></script>
+</head>
+<body th:attr="data-started-at=${startedAt},data-duration=${durationMillis}">
+<header class="topbar">
+    <a class="brand" href="/" aria-label="RANKISA home"><span class="brand-mark">R</span> RANKISA</a>
+    <span class="topbar-label" th:text="${examTitle}">CERTIFICATION EXAM</span>
+    <div class="topbar-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+        <div class="status-badge" aria-label="Exam in progress"><span class="status-dot"></span> Exam in progress</div>
+        <form class="logout-form" method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form>
+    </div>
+</header>
+
+<main class="exam-shell">
+    <section class="exam-heading">
+        <div>
+            <p class="eyebrow">PROFESSIONAL CERTIFICATION</p>
+            <h1 th:text="${examTitle}">AI Engineer</h1>
+            <p class="subtitle">Demonstrate practical knowledge across modern AI systems.</p>
+        </div>
+        <div class="timer-card" aria-live="polite">
+            <span class="timer-label">TIME REMAINING</span>
+            <strong id="timer">90:00</strong>
+        </div>
+    </section>
+
+    <section class="exam-meta" aria-label="Exam details">
+        <div><strong>60</strong><span>Questions</span></div>
+        <div><strong>90 min</strong><span>Time limit</span></div>
+        <div><strong th:text="${passingScore} + ' / ' + ${questions.size()}">42 / 60</strong><span th:text="'Passing score · ' + ${passPercent} + '%'">Passing score · 70%</span></div>
+    </section>
+
+    <div class="progress-row">
+        <div class="progress-copy"><span id="progress-label">Question 1 of 60</span><span id="answered-label">0 of 60 answered</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <form id="exam-form" th:action="${submitAction}" method="post">
+        <div class="question-card" th:each="question, iter : ${questions}" th:classappend="${iter.index == 0} ? ' is-active' : ''" th:attr="data-question-index=${iter.index}">
+            <div class="question-topline">
+                <div class="question-context">
+                    <span class="question-number" th:text="'QUESTION ' + ${iter.index + 1}">QUESTION 1</span>
+                    <span class="topic-tag" th:text="${question.topic()}">AI fundamentals</span>
+                </div>
+                <button class="review-toggle" type="button" aria-pressed="false" th:attr="aria-label='Mark question ' + ${iter.index + 1} + ' for review'">
+                    <span class="review-checkbox" aria-hidden="true"></span><span>Mark for review</span>
+                </button>
+            </div>
+            <h2 class="question-prompt"><span class="prompt-number" th:text="${iter.index + 1} + '.'">1.</span><span th:text="${question.prompt()}">Question prompt</span></h2>
+            <div class="options-list">
+                <label class="option-row" th:each="option, optionIter : ${question.options()}">
+                    <input type="radio" th:name="'answer[' + ${iter.index} + ']'" th:value="${optionIter.index}" th:checked="${selectedAnswers != null and selectedAnswers[iter.index] != null and selectedAnswers[iter.index] == optionIter.index}">
+                    <span class="option-letter" th:text="${optionIter.index == 0 ? 'A' : (optionIter.index == 1 ? 'B' : (optionIter.index == 2 ? 'C' : 'D'))}">A</span>
+                    <span class="option-text" th:text="${option}">Option text</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="exam-navigation">
+            <div class="navigation-actions">
+                <button type="button" class="button button-secondary" id="previous-button" disabled>← Previous</button>
+                <button type="button" class="button button-primary" id="next-button">Next question →</button>
+            </div>
+            <nav class="question-nav" id="question-nav" aria-label="Jump to question"></nav>
+            <div class="exam-end-actions">
+                <button type="button" class="button button-review" id="review-button">Review</button>
+                <button type="button" class="button button-submit" id="finish-button">End Exam</button>
+            </div>
+        </div>
+        <div class="exam-footer-row">
+            <span class="save-indicator"><span class="save-dot"></span> Answers saved in this exam</span>
+            <span class="review-count" id="review-count">No questions marked for review</span>
+            <span class="exam-note">Submission is final. Change answers until you submit.</span>
+        </div>
+    </form>
+</main>
+
+<dialog class="review-dialog" id="review-dialog" aria-labelledby="review-dialog-title">
+    <div class="review-dialog-header">
+        <div>
+            <p class="eyebrow">EXAM OVERVIEW</p>
+            <h2 id="review-dialog-title">Review questions</h2>
+            <p class="review-summary" id="review-summary"></p>
+        </div>
+        <button type="button" class="dialog-close" id="close-review" aria-label="Close review">×</button>
+    </div>
+    <div class="review-legend" aria-label="Question status legend">
+        <span><i class="legend-dot legend-answered"></i>Answered</span>
+        <span><i class="legend-dot legend-unanswered"></i>Unanswered</span>
+        <span><i class="legend-dot legend-marked"></i>Marked for review</span>
+    </div>
+    <nav class="review-question-grid" id="review-question-grid" aria-label="Review and jump to a question"></nav>
+    <div class="review-dialog-footer">
+        <span>You can still change answers before ending the exam.</span>
+        <button type="button" class="button button-secondary" id="continue-exam">Continue exam</button>
+    </div>
+</dialog>
+
+<dialog class="submit-dialog" id="submit-dialog" aria-labelledby="submit-dialog-title">
+    <div class="submit-dialog-header" id="submit-dialog-drag-handle">
+        <div class="submit-dialog-heading">
+            <span class="submit-dialog-icon" aria-hidden="true">!</span>
+            <div>
+                <p class="eyebrow">FINAL STEP</p>
+                <h2 id="submit-dialog-title">End your exam?</h2>
+            </div>
+        </div>
+        <button type="button" class="dialog-close" id="close-submit-dialog" aria-label="Close confirmation">×</button>
+    </div>
+    <p class="submit-dialog-message" id="submit-dialog-message"></p>
+    <div class="submit-dialog-footer">
+        <button type="button" class="button button-secondary" id="cancel-submit">Continue exam</button>
+        <button type="button" class="button button-submit" id="confirm-submit">End Exam</button>
+    </div>
+</dialog>
+
+<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+</body>
+</html>

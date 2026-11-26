@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${examTitle ?: 'Exam result'} + ' | RANKISA'">Exam result | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <script th:src="@{/theme.js}" defer></script>
+</head>
+<body class="result-page">
+<header class="topbar">
+    <a class="brand" href="/" aria-label="RANKISA home"><span class="brand-mark">R</span> RANKISA</a>
+    <span class="topbar-label" th:text="${examTitle ?: 'CERTIFICATION'} + ' RESULT'">CERTIFICATION RESULT</span>
+    <div class="topbar-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+        <div class="status-badge" aria-label="Exam submitted"><span class="status-dot"></span> Exam submitted</div>
+        <form class="logout-form" method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form>
+    </div>
+</header>
+<main class="result-shell">
+    <div class="result-icon" th:classappend="${result.passed()} ? ' result-success' : ' result-failure'" th:text="${result.passed()} ? '✓' : '×'">✓</div>
+    <p class="eyebrow" th:text="${examTitle ?: 'PROFESSIONAL CERTIFICATION'}">PROFESSIONAL CERTIFICATION</p>
+    <h1 th:text="${result.passed()} ? 'Congratulations!' : 'Exam complete'">Exam complete</h1>
+    <p class="result-status" th:text="${result.passed()} ? 'You passed the exam.' : 'You did not reach the passing score.'">Result status</p>
+
+    <div class="score-panel">
+        <div class="score-main"><strong th:text="${result.score()}">0</strong><span> / <span th:text="${result.total()}">60</span> points</span></div>
+        <div class="score-bar"><div class="score-bar-fill" th:style="'width:' + ${result.score() * 100 / result.total()} + '%'"></div></div>
+        <div class="score-details"><span>Your score <strong th:text="${result.score() * 100 / result.total()} + '%'">0%</strong></span><span>Passing score <strong th:text="${result.passingScore() * 100 / result.total()} + '% (' + ${result.passingScore()} + '/' + ${result.total()} + ')'">70% (42/60)</strong></span></div>
+    </div>
+
+    <div class="result-stats">
+        <div><strong th:text="${result.answered()}">0</strong><span>Answered</span></div>
+        <div><strong th:text="${60 - result.answered()}">0</strong><span>Unanswered</span></div>
+    </div>
+    <p class="timeout-note" th:if="${result.timeExpired()}">The time limit was reached. Your answers at submission were evaluated.</p>
+    <p class="final-note">Your result has been recorded.</p>
+</main>
+<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+</body>
+</html>

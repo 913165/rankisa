@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/account.css}">
+    <script th:src="@{/theme.js}" defer></script>
+    <script th:src="@{/password-toggle.js}" defer></script>
+</head>
+<body class="account-page">
+<header class="topbar account-topbar">
+    <a class="brand" href="/login" aria-label="RANKISA sign in"><span class="brand-mark">R</span> RANKISA</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+</header>
+<main class="auth-layout">
+    <section class="auth-intro">
+        <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>Make your AI expertise count.</h1>
+        <p>Create your learner account and get ready to demonstrate your skills.</p>
+        <div class="auth-illustration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">AI</div><span class="orbit-node node-one">ML</span><span class="orbit-node node-two">✳</span><span class="orbit-node node-three">01</span></div>
+        <div class="auth-proof"><span class="proof-icon">✓</span> One account for your certification journey</div>
+    </section>
+    <section class="auth-card">
+        <div class="auth-card-heading"><p class="eyebrow">GET STARTED</p><h2>Create account</h2><p>Register with your email address and a strong password.</p></div>
+        <div class="notice notice-error" role="alert" th:if="${error}" th:text="${error}">Please check your details.</div>
+        <form class="auth-form" method="post" th:action="@{/register}">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" th:value="${email}" required autofocus>
+            <label for="password">Password</label>
+            <div class="password-input-wrap">
+                <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 10 characters" minlength="10" maxlength="72" required>
+                <button class="password-toggle" type="button" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <label for="confirm-password">Confirm password</label>
+            <div class="password-input-wrap">
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" minlength="10" maxlength="72" required>
+                <button class="password-toggle" type="button" aria-controls="confirm-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-hint">Use at least 10 characters; passwords are limited to 72 UTF-8 bytes.</p>
+            <button class="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+    </section>
+</main>
+<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+</body>
+</html>
