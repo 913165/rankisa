@@ -18,8 +18,12 @@
     const progressFill = document.getElementById('progress-fill');
     const reviewCount = document.getElementById('review-count');
     const timer = document.getElementById('timer');
+    const cameraPreview = document.getElementById('camera-preview');
+    const cameraStatus = document.getElementById('camera-status');
+    const stopCameraButton = document.getElementById('stop-camera-button');
     let activeIndex = 0;
     let submitting = false;
+    let cameraStream = null;
     const answerStorageKey = `rankisa-exam-answers-${document.body.dataset.startedAt}`;
     const reviewStorageKey = `rankisa-exam-review-${document.body.dataset.startedAt}`;
     const reviewItems = new Set();
@@ -151,6 +155,10 @@
         submitDialog.close();
         submitExam();
     });
+    stopCameraButton.addEventListener('click', () => {
+        stopCamera();
+        cameraStatus.textContent = 'Camera turned off.';
+    });
     submitDialog.addEventListener('click', event => {
         if (event.target === submitDialog) submitDialog.close();
     });
@@ -178,7 +186,42 @@
     function submitExam() {
         if (submitting) return;
         submitting = true;
+        stopCamera();
         form.submit();
+    }
+
+    function stopCamera() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+        cameraPreview.srcObject = null;
+        stopCameraButton.hidden = true;
+    }
+
+    async function startCameraPreview() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            cameraStatus.textContent = 'Camera unavailable in this browser or connection.';
+            return;
+        }
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+            cameraPreview.srcObject = cameraStream;
+            cameraStatus.textContent = 'Preview is local only; not recorded.';
+            stopCameraButton.hidden = false;
+            cameraStream.getVideoTracks()[0]?.addEventListener('ended', () => {
+                cameraPreview.srcObject = null;
+                cameraStatus.textContent = 'Camera turned off.';
+                stopCameraButton.hidden = true;
+                cameraStream = null;
+            }, { once: true });
+        } catch (error) {
+            cameraStatus.textContent = error.name === 'NotAllowedError'
+                ? 'Camera permission denied. The exam can continue.'
+                : error.name === 'NotFoundError'
+                    ? 'No camera found. The exam can continue.'
+                    : 'Camera unavailable. The exam can continue.';
+        }
     }
 
     function positionSubmitDialog() {
@@ -248,4 +291,5 @@
 
     updateView();
     updateTimer();
+    startCameraPreview();
 })();

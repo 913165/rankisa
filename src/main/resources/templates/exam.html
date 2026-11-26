@@ -30,6 +30,14 @@
             <span class="timer-label">TIME REMAINING</span>
             <strong id="timer">90:00</strong>
         </div>
+        <section class="camera-preview-card" aria-label="Local camera preview">
+            <div class="camera-preview-heading"><span class="timer-label">CAMERA PREVIEW</span><span class="camera-local-badge">This device only</span></div>
+            <video id="camera-preview" autoplay muted playsinline aria-label="Your local camera preview"></video>
+            <div class="camera-preview-footer">
+                <span id="camera-status" role="status" aria-live="polite">Requesting camera access…</span>
+                <button id="stop-camera-button" type="button" hidden>Turn off</button>
+            </div>
+        </section>
     </section>
 
     <section class="exam-meta" aria-label="Exam details">
