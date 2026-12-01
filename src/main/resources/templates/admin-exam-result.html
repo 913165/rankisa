@@ -10,7 +10,7 @@
 </head>
 <body class="exam-review-page">
 <header class="topbar">
-    <a class="brand" th:href="@{/admin/users}" aria-label="RANKISA user accounts"><span class="brand-mark">R</span> RANKISA</a>
+    <a th:replace="~{fragments/brand :: brand(@{/admin/users}, 'RANKISA user accounts')}"></a>
     <span class="topbar-label">EXAM RESULT DETAILS</span>
     <div class="topbar-actions">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
@@ -27,6 +27,20 @@
                     <p class="result-status" th:text="${result.passed()} ? 'Passed' : 'Not passed'">Result status</p>
                 </div>
                 <div class="exam-review-score"><strong th:text="${result.score()} + ' / ' + ${result.total()}">0 / 60</strong><span th:text="${result.score() * 100 / result.total()} + '% score · passing score ' + ${result.passingScore()} + '/' + ${result.total()}">0% score</span></div>
+            </section>
+            <section class="exam-review-summary certificate-email-panel" th:if="${result.passed()}">
+                <div>
+                    <h2>Email certificate download link</h2>
+                    <p>Leave the recipient blank to email the learner, or enter another email address. The recipient can open the link without signing in.</p>
+                    <div class="notice notice-success" role="status" th:if="${certificateEmailMessage}" th:text="${certificateEmailMessage}"></div>
+                    <div class="notice notice-error" role="alert" th:if="${certificateEmailError}" th:text="${certificateEmailError}"></div>
+                    <form class="certificate-email-form" method="post" th:action="@{/admin/simulations/{id}/certificate-email(id=${simulation.id()})}">
+                        <label for="certificate-recipient">Optional recipient email</label>
+                        <input id="certificate-recipient" name="recipient" type="email" maxlength="254"
+                               th:placeholder="${simulation.username()}" autocomplete="email">
+                        <button class="button button-primary" type="submit">Email certificate</button>
+                    </form>
+                </div>
             </section>
             <p class="exam-review-legend"><span class="review-legend-correct">Green: correct answer</span><span class="review-legend-wrong">Red: learner's incorrect selection</span></p>
             <section class="admin-question-card" th:each="question, iter : ${questions}" th:id="'question-' + ${iter.index + 1}">

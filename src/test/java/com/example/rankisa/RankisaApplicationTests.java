@@ -1,35 +1,54 @@
 package com.example.rankisa;
 
+import com.example.rankisa.controller.ExamController;
+import com.example.rankisa.controller.ExamSimulationController;
+import com.example.rankisa.controller.AdminController;
+import com.example.rankisa.controller.CertificateDownloadController;
+import com.example.rankisa.service.CertificateTemplateService;
+import com.example.rankisa.service.EmailService;
+import com.example.rankisa.service.ExamAccessService;
+import com.example.rankisa.service.ExamSimulationService;
+import com.example.rankisa.service.QuestionBankService;
+import com.example.rankisa.service.UserAccountService;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockHttpSession;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.AuthorityUtils;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.stream.Collectors;
+import static org.mockito.Mockito.verify;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:rankisa-test;DB_CLOSE_DELAY=-1",
         "rankisa.admin.email=admin@rankisa.in",
         "rankisa.admin.password=sam123#",
         "rankisa.test-user.email=datatest@rankisa.in",
         "rankisa.test-user.password=datatest123#",
         "rankisa.test-user.previous-email=datatest@example.com"
 })
+@org.springframework.test.context.TestPropertySource(properties = "rankisa.public-base-url=https://rankisa.example")
 class RankisaApplicationTests {
 
     @Autowired
-    private UserDetailsManager userDetailsManager;
+    private JdbcTemplate jdbcTemplate;
 
     @Autowired
-    private JdbcTemplate jdbcTemplate;
+    private UserDetailsManager userDetailsManager;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -48,15 +67,59 @@ class RankisaApplicationTests {
     @Autowired
     private ExamSimulationService simulationService;
 
+    @Autowired
+    private ExamAccessService examAccessService;
+
+    @Autowired
+    private ExamController examController;
+
+    @Autowired
+    private ExamSimulationController simulationController;
+
+    @Autowired
+    private AdminController adminController;
+
+    @Autowired
+    private CertificateDownloadController certificateDownloadController;
+
+    @Autowired
+    private CertificateTemplateService certificateTemplateService;
+
+    @Autowired
+    private UserAccountService userAccountService;
+
+    @Autowired
+    private com.example.rankisa.controller.AccountController accountController;
+
+    @MockitoBean
+    private EmailService emailService;
+
+    @AfterEach
+    void clearTestLearnerName() {
+        jdbcTemplate.update("UPDATE users SET first_name = '', last_name = '' WHERE username = ?",
+                "datatest@rankisa.in");
+    }
+
     @Test
     void loadsAllQuestionsAndExpectedDifficultyDistributionFromJson() {
         var questions = questionBankService.questions();
 
         Assertions.assertEquals(60, questions.size());
+        Assertions.assertEquals(60, questionBankService.questions("CAA").size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 40L,
+                QuestionBankService.Level.INTERMEDIATE, 20L), questionBankService.questions("CAA").stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
         Assertions.assertEquals(Map.of(
                 QuestionBankService.Level.EASY, 20L,
                 QuestionBankService.Level.INTERMEDIATE, 25L,
                 QuestionBankService.Level.ADVANCED, 15L), questions.stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+        Assertions.assertEquals(60, questionBankService.questions("CAIA").size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 10L,
+                QuestionBankService.Level.INTERMEDIATE, 20L,
+                QuestionBankService.Level.ADVANCED, 30L), questionBankService.questions("CAIA").stream()
                 .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
         Assertions.assertTrue(questions.stream().allMatch(question ->
                 question.options().size() == 4
@@ -116,6 +179,8 @@ class RankisaApplicationTests {
 
     @Test
     void generatesSimulationOnlyForInternalLearnersWithConfiguredScore() {
+        jdbcTemplate.update("UPDATE users SET first_name = ?, last_name = ? WHERE username = ?",
+                "Data", "Test", "datatest@rankisa.in");
         long simulationId = simulationService.generate("datatest@rankisa.in", 80);
 
         var simulation = simulationService.findForLearner(simulationId, "datatest@rankisa.in").orElseThrow();
@@ -143,6 +208,172 @@ class RankisaApplicationTests {
         Assertions.assertEquals("COMPLETED", completedSimulation.status());
         Assertions.assertEquals(snapshot.questions().get(0).correctIndex(),
                 simulationService.snapshot(completedSimulation).answers().get(0));
+
+        var learnerAuthentication = new UsernamePasswordAuthenticationToken(
+                "datatest@rankisa.in", "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
+        var certificateResponse = simulationController.downloadCertificate(simulationId, learnerAuthentication);
+        Assertions.assertEquals(HttpStatus.OK, certificateResponse.getStatusCode());
+        Assertions.assertTrue(certificateResponse.getBody().contains("name=Data+Test"));
+        adminController.emailSimulationCertificate(
+                simulationId, "alternate@example.com",
+                new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
+        verify(emailService).sendCertificate(
+                org.mockito.ArgumentMatchers.eq("alternate@example.com"),
+                org.mockito.ArgumentMatchers.eq("Data Test"),
+                org.mockito.ArgumentMatchers.eq("Certified AI Professional (CAP) – Advanced Level"),
+                org.mockito.ArgumentMatchers.argThat(url -> url.matches(
+                        "https://rankisa\\.example/certificates/[A-Za-z0-9_-]{43}")),
+                org.mockito.ArgumentMatchers.eq("RKS-CAP-" + simulationId));
+        adminController.emailSimulationCertificate(
+                simulationId, "", new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
+        verify(emailService).sendCertificate(
+                org.mockito.ArgumentMatchers.eq("datatest@rankisa.in"),
+                org.mockito.ArgumentMatchers.eq("Data Test"),
+                org.mockito.ArgumentMatchers.eq("Certified AI Professional (CAP) – Advanced Level"),
+                org.mockito.ArgumentMatchers.argThat(url -> url.matches(
+                        "https://rankisa\\.example/certificates/[A-Za-z0-9_-]{43}")),
+                org.mockito.ArgumentMatchers.eq("RKS-CAP-" + simulationId));
+        var linkCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+        org.mockito.Mockito.verify(emailService, org.mockito.Mockito.times(2)).sendCertificate(
+                org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.anyString(),
+                linkCaptor.capture(),
+                org.mockito.ArgumentMatchers.anyString());
+        String certificateUrl = linkCaptor.getValue();
+        String token = certificateUrl.substring(certificateUrl.lastIndexOf('/') + 1);
+        var emailedCertificate = certificateDownloadController.downloadCertificate(token);
+        Assertions.assertEquals(HttpStatus.OK, emailedCertificate.getStatusCode());
+        Assertions.assertTrue(emailedCertificate.getBody().contains("name=Data+Test"));
+        Assertions.assertEquals(HttpStatus.NOT_FOUND,
+                certificateDownloadController.downloadCertificate("invalid-token").getStatusCode());
+        var otherLearnerAuthentication = new UsernamePasswordAuthenticationToken(
+                "other@example.com", "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
+        Assertions.assertEquals(HttpStatus.NOT_FOUND,
+                simulationController.downloadCertificate(simulationId, otherLearnerAuthentication).getStatusCode());
+    }
+
+    @Test
+    void passedLearnersReceiveTheSuppliedCertificateHtmlUnchanged() throws Exception {
+        jdbcTemplate.update("UPDATE users SET first_name = ?, last_name = ? WHERE username = ?",
+                "Alex", "Morgan", "datatest@rankisa.in");
+        String source = Files.readString(
+                Path.of("src", "main", "resources", "certificates", "rankisa_certificate.html"));
+        String rendered = certificateTemplateService.render(
+                "Alex Morgan", "Certified AI Professional (CAP) – Advanced Level", "RKS-CAP-1234");
+        String sourceWithoutInitialization = source.replace(
+                "const params = new URLSearchParams(location.search);", "");
+        String renderedWithoutInitialization = rendered.replaceFirst(
+                "const params = new URLSearchParams\\(\"[^\"]*\"\\);", "");
+        Assertions.assertEquals(sourceWithoutInitialization, renderedWithoutInitialization);
+        Assertions.assertTrue(rendered.contains(
+                "const params = new URLSearchParams(\"name=Alex+Morgan&course=Certified+AI+Professional+%28CAP%29+%E2%80%93+Advanced+Level&date="));
+        Assertions.assertTrue(rendered.contains("&id=RKS-CAP-1234\");"));
+
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("result:CAP", new ExamController.ExamResult(42, 60, 42, true, 60, false));
+        var authentication = new UsernamePasswordAuthenticationToken(
+                "datatest@rankisa.in", "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
+        var response = examController.downloadCertificate("CAP", session, authentication);
+        Assertions.assertEquals(HttpStatus.OK, response.getStatusCode());
+        Assertions.assertEquals("text/html", response.getHeaders().getContentType().getType() + "/"
+                + response.getHeaders().getContentType().getSubtype());
+        Assertions.assertTrue(response.getBody().contains("name=Alex+Morgan"));
+        Assertions.assertTrue(response.getHeaders().getFirst("Content-Disposition").contains(".html"));
+
+        session.setAttribute("result:CAP",
+                new ExamController.ExamResult(41, 60, 42, false, 60, false));
+        Assertions.assertEquals(HttpStatus.NOT_FOUND,
+                examController.downloadCertificate("CAP", session, authentication).getStatusCode());
+    }
+
+    @Test
+    void registrationStoresFirstAndLastNames() {
+        String email = "name-registration-test@example.com";
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+
+        try {
+            Assertions.assertTrue(userAccountService.register(
+                    " Ada ", " Lovelace ", email, "registration-test-pass"));
+            Assertions.assertEquals("Ada Lovelace", userAccountService.fullName(email));
+            Assertions.assertEquals("Ada", jdbcTemplate.queryForObject(
+                    "SELECT first_name FROM users WHERE username = ?", String.class, email));
+            userAccountService.updateName(email, "Grace", "Hopper");
+            Assertions.assertEquals("Grace Hopper", userAccountService.fullName(email));
+        } finally {
+            if (userDetailsManager.userExists(email)) {
+                userDetailsManager.deleteUser(email);
+            }
+        }
+    }
+
+    @Test
+    void successfulRegistrationSendsPersonalizedWelcomeEmail() {
+        String email = "welcome-email-test@example.com";
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+
+        try {
+            var model = new org.springframework.ui.ExtendedModelMap();
+            Assertions.assertEquals("redirect:/login?registered",
+                    accountController.register("Ada", "Lovelace", email,
+                            "welcome-test-pass", "welcome-test-pass", model));
+            verify(emailService).sendWelcome(email, "Ada");
+        } finally {
+            if (userDetailsManager.userExists(email)) {
+                userDetailsManager.deleteUser(email);
+            }
+        }
+    }
+
+    @Test
+    void requiresPaymentOrADiscountCodeBeforeTheExamCanStart() {
+        String email = "checkout-test@example.com";
+        jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
+        jdbcTemplate.update("DELETE FROM discount_codes WHERE code IN ('FULLTEST100', 'HALFTEST50')");
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+        userDetailsManager.createUser(User.withUsername(email)
+                .password(passwordEncoder.encode("checkout-test-pass"))
+                .authorities("ROLE_USER")
+                .build());
+
+        var authentication = new UsernamePasswordAuthenticationToken(
+                email, "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
+        Assertions.assertFalse(examAccessService.hasAccess(email, "CAP"));
+        Assertions.assertEquals("redirect:/dashboard?paymentRequired=CAP",
+                examController.startExam("CAP", new MockHttpSession(), authentication));
+
+        examAccessService.createDiscountCode("FULLTEST100", 100, 1);
+        var unlocked = examAccessService.applyCode(email, "CAP", "fulltest100");
+        Assertions.assertTrue(unlocked.unlocked());
+        Assertions.assertEquals(0, unlocked.amountDue());
+        Assertions.assertEquals("redirect:/exam/CAP", examController.startExam("CAP", new MockHttpSession(), authentication));
+
+        jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
+        examAccessService.createDiscountCode("HALFTEST50", 50, null);
+        var partial = examAccessService.applyCode(email, "CAP", "HALFTEST50");
+        Assertions.assertFalse(partial.unlocked());
+        Assertions.assertEquals(examAccessService.feeRupees("CAP") * 50 / 100, partial.amountDue());
+        var submitted = examAccessService.pay(email, "CAP");
+        Assertions.assertFalse(submitted.unlocked());
+        Assertions.assertTrue(submitted.awaitingReview());
+        Assertions.assertEquals("redirect:/dashboard?paymentRequired=CAP",
+                examController.startExam("CAP", new MockHttpSession(), authentication));
+        examAccessService.approvePayment(email, "CAP");
+        Assertions.assertTrue(examAccessService.hasAccess(email, "CAP"));
+        Assertions.assertEquals(1, jdbcTemplate.queryForObject(
+                "SELECT redemption_count FROM discount_codes WHERE code = 'FULLTEST100'", Integer.class));
+        Assertions.assertEquals(1, jdbcTemplate.queryForObject(
+                "SELECT redemption_count FROM discount_codes WHERE code = 'HALFTEST50'", Integer.class));
+
+        jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
+        jdbcTemplate.update("DELETE FROM discount_codes WHERE code IN ('FULLTEST100', 'HALFTEST50')");
+        userDetailsManager.deleteUser(email);
     }
 
 }

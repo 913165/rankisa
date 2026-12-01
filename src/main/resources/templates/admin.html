@@ -10,11 +10,13 @@
 </head>
 <body class="admin-page">
 <aside class="admin-sidebar">
-    <a class="brand" href="/admin"><span class="brand-mark">R</span> RANKISA</a>
+    <a th:replace="~{fragments/brand :: brand(@{/admin}, 'RANKISA admin')}"></a>
     <div class="sidebar-label">ADMINISTRATION</div>
     <nav class="admin-menu" aria-label="Admin menu">
         <a class="admin-menu-link is-active" th:href="@{/admin}"><span class="menu-icon">▦</span> Overview</a>
         <a class="admin-menu-link" th:href="@{/admin/users}"><span class="menu-icon">♙</span> User accounts</a>
+        <a class="admin-menu-link" th:href="@{/admin/discount-codes}"><span class="menu-icon">%</span> Discount codes</a>
+        <a class="admin-menu-link" th:href="@{/admin/payments}"><span class="menu-icon">₹</span> Payments</a>
     </nav>
     <div class="sidebar-bottom"><span class="admin-role"><span class="admin-role-dot"></span> Administrator</span><form method="post" th:action="@{/logout}"><button class="sidebar-signout" type="submit">Sign out <span>↗</span></button></form></div>
 </aside>
@@ -24,9 +26,9 @@
     <section class="admin-stat-grid" aria-label="Account statistics">
         <article class="admin-stat-card"><span class="stat-icon stat-icon-blue">♙</span><span class="stat-label">LEARNER ACCOUNTS</span><strong th:text="${userCount}">0</strong><span class="stat-caption">Registered users</span></article>
         <article class="admin-stat-card"><span class="stat-icon stat-icon-green">▣</span><span class="stat-label">ADMIN ACCOUNTS</span><strong th:text="${adminCount}">0</strong><span class="stat-caption">Privileged operators</span></article>
-        <article class="admin-stat-card"><span class="stat-icon stat-icon-violet">✓</span><span class="stat-label">CERTIFICATION</span><strong>Active</strong><span class="stat-caption">Professional AI Engineer</span></article>
+        <article class="admin-stat-card"><span class="stat-icon stat-icon-violet">✓</span><span class="stat-label">CERTIFICATION</span><strong>Active</strong><span class="stat-caption">CAA, CAP, and CAIA</span></article>
     </section>
-    <section class="admin-panel"><div class="admin-panel-heading"><div><h2>Quick links</h2><p>Common account-management tasks</p></div></div><a class="admin-quick-link" th:href="@{/admin/users}"><span class="quick-link-icon">♙</span><span><strong>View user accounts</strong><small>Browse registered learner and admin accounts</small></span><span class="quick-link-arrow">→</span></a></section>
+    <section class="admin-panel"><div class="admin-panel-heading"><div><h2>Quick links</h2><p>Common account-management tasks</p></div></div><a class="admin-quick-link" th:href="@{/admin/users}"><span class="quick-link-icon">♙</span><span><strong>View user accounts</strong><small>Browse registered learner and admin accounts</small></span><span class="quick-link-arrow">→</span></a><a class="admin-quick-link" th:href="@{/admin/discount-codes}"><span class="quick-link-icon">%</span><span><strong>Create discount codes</strong><small>Let a learner start the exam without paying the full fee</small></span><span class="quick-link-arrow">→</span></a><a class="admin-quick-link" th:href="@{/admin/payments}"><span class="quick-link-icon">₹</span><span><strong>Review payments</strong><small>Check a UPI payment and activate the exam</small></span><span class="quick-link-arrow">→</span></a></section>
 </main>
 </body>
 </html>

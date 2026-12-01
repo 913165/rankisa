@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${examTitle} + ' | RANKISA'">Professional AI Engineer Certification | RANKISA</title>
+    <title th:text="${examTitle} + ' | RANKISA'">AI Certifications | RANKISA</title>
     <link rel="stylesheet" th:href="@{/styles.css}">
     <script th:src="@{/theme.js}" defer></script>
     <script th:src="@{/exam.js}" defer></script>
 </head>
 <body th:attr="data-started-at=${startedAt},data-duration=${durationMillis}">
 <header class="topbar">
-    <a class="brand" href="/" aria-label="RANKISA home"><span class="brand-mark">R</span> RANKISA</a>
+    <a th:replace="~{fragments/brand :: brand(@{/}, 'RANKISA home')}"></a>
     <span class="topbar-label" th:text="${examTitle}">CERTIFICATION EXAM</span>
     <div class="topbar-actions">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
@@ -26,18 +26,6 @@
             <h1 th:text="${examTitle}">AI Engineer</h1>
             <p class="subtitle">Demonstrate practical knowledge across modern AI systems.</p>
         </div>
-        <div class="timer-card" aria-live="polite">
-            <span class="timer-label">TIME REMAINING</span>
-            <strong id="timer">90:00</strong>
-        </div>
-        <section class="camera-preview-card" aria-label="Local camera preview">
-            <div class="camera-preview-heading"><span class="timer-label">CAMERA PREVIEW</span><span class="camera-local-badge">This device only</span></div>
-            <video id="camera-preview" autoplay muted playsinline aria-label="Your local camera preview"></video>
-            <div class="camera-preview-footer">
-                <span id="camera-status" role="status" aria-live="polite">Requesting camera access…</span>
-                <button id="stop-camera-button" type="button" hidden>Turn off</button>
-            </div>
-        </section>
     </section>
 
     <section class="exam-meta" aria-label="Exam details">
@@ -51,6 +39,8 @@
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
 
+    <div class="exam-layout">
+    <div class="exam-main">
     <form id="exam-form" th:action="${submitAction}" method="post">
         <div class="question-card" th:each="question, iter : ${questions}" th:classappend="${iter.index == 0} ? ' is-active' : ''" th:attr="data-question-index=${iter.index}">
             <div class="question-topline">
@@ -89,6 +79,22 @@
             <span class="exam-note">Submission is final. Change answers until you submit.</span>
         </div>
     </form>
+    </div>
+    <aside class="exam-side">
+        <div class="timer-card" aria-live="polite">
+            <span class="timer-label">TIME REMAINING</span>
+            <strong id="timer">90:00</strong>
+        </div>
+        <section class="camera-preview-card" aria-label="Local camera preview">
+            <div class="camera-preview-heading"><span class="timer-label">CAMERA PREVIEW</span><span class="camera-local-badge">This device only</span></div>
+            <video id="camera-preview" autoplay muted playsinline aria-label="Your local camera preview"></video>
+            <div class="camera-preview-footer">
+                <span id="camera-status" role="status" aria-live="polite">Requesting camera access…</span>
+                <button id="stop-camera-button" type="button" hidden>Turn off</button>
+            </div>
+        </section>
+    </aside>
+    </div>
 </main>
 
 <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-dialog-title">
@@ -130,6 +136,6 @@
     </div>
 </dialog>
 
-<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+<footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
 </body>
 </html>

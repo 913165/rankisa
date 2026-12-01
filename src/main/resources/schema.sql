@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS authorities (
 CREATE INDEX IF NOT EXISTS ix_authorities_username ON authorities(username);
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS account_type VARCHAR(20);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS first_name VARCHAR(80) NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_name VARCHAR(80) NOT NULL DEFAULT '';
 UPDATE users
 SET account_type = CASE WHEN LOWER(username) LIKE '%@rankisa.in' THEN 'INTERNAL' ELSE 'EXTERNAL' END
 WHERE account_type IS NULL OR account_type NOT IN ('INTERNAL', 'EXTERNAL');
@@ -25,7 +27,7 @@ CREATE TABLE IF NOT EXISTS exam_simulations (
     username VARCHAR(254) NOT NULL,
     simulation_percent INT NOT NULL,
     status VARCHAR(20) NOT NULL,
-    question_snapshot CLOB,
+    question_snapshot TEXT,
     started_at BIGINT,
     score INT,
     answered INT,
@@ -37,3 +39,55 @@ CREATE TABLE IF NOT EXISTS exam_simulations (
 );
 
 CREATE INDEX IF NOT EXISTS ix_exam_simulations_username ON exam_simulations(username, created_at);
+
+CREATE TABLE IF NOT EXISTS certificate_download_links (
+    token_hash CHAR(64) NOT NULL PRIMARY KEY,
+    simulation_id BIGINT NOT NULL,
+    created_at BIGINT NOT NULL,
+    CONSTRAINT fk_certificate_download_links_simulation
+        FOREIGN KEY (simulation_id) REFERENCES exam_simulations(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS ix_certificate_download_links_simulation
+    ON certificate_download_links(simulation_id);
+
+CREATE TABLE IF NOT EXISTS discount_codes (
+    code VARCHAR(40) NOT NULL PRIMARY KEY,
+    discount_percent INT NOT NULL,
+    max_redemptions INT,
+    redemption_count INT NOT NULL DEFAULT 0,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at BIGINT NOT NULL,
+    CONSTRAINT ck_discount_codes_percent CHECK (discount_percent BETWEEN 1 AND 100),
+    CONSTRAINT ck_discount_codes_max CHECK (max_redemptions IS NULL OR max_redemptions > 0),
+    CONSTRAINT ck_discount_codes_count CHECK (redemption_count >= 0)
+);
+
+CREATE TABLE IF NOT EXISTS exam_access (
+    username VARCHAR(254) NOT NULL,
+    exam_code VARCHAR(20) NOT NULL DEFAULT 'CAP',
+    status VARCHAR(20) NOT NULL,
+    discount_code VARCHAR(40),
+    discount_percent INT,
+    amount_due INT NOT NULL,
+    created_at BIGINT NOT NULL,
+    paid_at BIGINT,
+    CONSTRAINT exam_access_pkey PRIMARY KEY (username, exam_code),
+    CONSTRAINT fk_exam_access_users FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE,
+    CONSTRAINT ck_exam_access_status CHECK (status IN ('PENDING', 'AWAITING_REVIEW', 'PAID')),
+    CONSTRAINT ck_exam_access_amount CHECK (amount_due >= 0),
+    CONSTRAINT ck_exam_access_percent CHECK (discount_percent IS NULL OR discount_percent BETWEEN 1 AND 100),
+    CONSTRAINT ck_exam_access_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA'))
+);
+
+ALTER TABLE exam_access ADD COLUMN IF NOT EXISTS exam_code VARCHAR(20);
+UPDATE exam_access SET exam_code = 'CAP' WHERE exam_code IS NULL;
+ALTER TABLE exam_access ALTER COLUMN exam_code SET DEFAULT 'CAP';
+ALTER TABLE exam_access ALTER COLUMN exam_code SET NOT NULL;
+ALTER TABLE exam_access DROP CONSTRAINT IF EXISTS exam_access_pkey;
+ALTER TABLE exam_access ADD CONSTRAINT exam_access_pkey PRIMARY KEY (username, exam_code);
+
+ALTER TABLE exam_access DROP CONSTRAINT IF EXISTS ck_exam_access_status;
+ALTER TABLE exam_access ADD CONSTRAINT ck_exam_access_status CHECK (status IN ('PENDING', 'AWAITING_REVIEW', 'PAID'));
+ALTER TABLE exam_access DROP CONSTRAINT IF EXISTS ck_exam_access_code;
+ALTER TABLE exam_access ADD CONSTRAINT ck_exam_access_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA'));

@@ -9,12 +9,12 @@
     <script th:src="@{/theme.js}" defer></script>
     <script th:src="@{/password-toggle.js}" defer></script>
 </head>
-<body class="account-page">
+<body class="account-page home-page">
 <header class="topbar account-topbar">
-    <a class="brand" href="/login" aria-label="RANKISA sign in"><span class="brand-mark">R</span> RANKISA</a>
+    <div class="topbar-start"><a th:replace="~{fragments/brand :: brand(@{/login}, 'RANKISA sign in')}"></a><nav th:replace="~{fragments/main-nav :: mainNav}"></nav></div>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
 </header>
-<main class="auth-layout">
+<main class="auth-layout home-layout">
     <section class="auth-intro">
         <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
         <h1>Make your AI expertise count.</h1>
@@ -22,12 +22,18 @@
         <div class="auth-illustration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">AI</div><span class="orbit-node node-one">ML</span><span class="orbit-node node-two">✳</span><span class="orbit-node node-three">01</span></div>
         <div class="auth-proof"><span class="proof-icon">✓</span> One account for your certification journey</div>
     </section>
+    <div class="home-main">
+    <div th:replace="~{fragments/home-certifications :: list}"></div>
     <section class="auth-card">
-        <div class="auth-card-heading"><p class="eyebrow">GET STARTED</p><h2>Create account</h2><p>Register with your email address and a strong password.</p></div>
+        <div class="auth-card-heading"><p class="eyebrow">GET STARTED</p><h2>Create account</h2><p>Enter your name, email address, and a strong password.</p></div>
         <div class="notice notice-error" role="alert" th:if="${error}" th:text="${error}">Please check your details.</div>
         <form class="auth-form" method="post" th:action="@{/register}">
+            <label for="first-name">First name</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="First name" maxlength="80" th:value="${firstName}" required autofocus>
+            <label for="last-name">Last name</label>
+            <input id="last-name" name="lastName" type="text" autocomplete="family-name" placeholder="Last name" maxlength="80" th:value="${lastName}" required>
             <label for="email">Email address</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" th:value="${email}" required autofocus>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" th:value="${email}" required>
             <label for="password">Password</label>
             <div class="password-input-wrap">
                 <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 10 characters" minlength="10" maxlength="72" required>
@@ -43,7 +49,8 @@
         </form>
         <p class="auth-switch">Already have an account? <a th:href="@{/login}">Sign in</a></p>
     </section>
+    </div>
 </main>
-<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+<footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
 </body>
 </html>

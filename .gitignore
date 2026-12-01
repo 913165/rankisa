@@ -1,8 +1,14 @@
 HELP.md
 target/
-/data/
-!/data/questions-bank.json
+/data/*
+!/data/questions-caa.json
+!/data/questions-cap.json
+!/data/questions-caia.json
+!/data/guide/
 /user.txt
+/.env
+/.env.*
+!/.env.example
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

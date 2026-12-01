@@ -11,24 +11,53 @@
 </head>
 <body class="workspace-page">
 <header class="topbar workspace-topbar">
-    <a class="brand" href="/dashboard"><span class="brand-mark">R</span> RANKISA</a>
-    <div class="workspace-actions"><span class="signed-in-email" th:text="${email}">learner@example.com</span><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button><form method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form></div>
+    <div class="topbar-start"><a th:replace="~{fragments/brand :: brand(@{/dashboard}, 'RANKISA')}"></a><nav th:replace="~{fragments/main-nav :: mainNav}"></nav></div>
+    <div class="workspace-actions"><a class="profile-link" th:href="@{/profile}">Edit profile</a><span class="signed-in-email" th:text="${email}">learner@example.com</span><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button><form method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form></div>
 </header>
 <main class="workspace-main">
     <p class="eyebrow">LEARNER WORKSPACE</p>
     <h1>Welcome back</h1>
     <p class="workspace-subtitle" th:text="${email}">learner@example.com</p>
-    <section class="certification-card">
-        <div class="certification-copy"><span class="certification-icon">✳</span><p class="eyebrow">PROFESSIONAL CERTIFICATION</p><h2>AI Engineer</h2><p>Test your knowledge of machine learning, deep learning, LLMs, RAG, AI agents, and responsible AI.</p></div>
-        <div class="certification-details"><div><strong>60</strong><span>Questions</span></div><div><strong>90 min</strong><span>Time limit</span></div><div><strong>70%</strong><span>Passing score</span></div></div>
-        <button class="auth-submit start-exam-link" id="start-exam-button" type="button" th:if="${!examInProgress and !examSubmitted}">Start Exam <span aria-hidden="true">→</span></button>
-        <a class="auth-submit start-exam-link" th:href="@{/}" th:if="${examInProgress}">Resume Exam <span aria-hidden="true">→</span></a>
-        <a class="auth-submit start-exam-link" th:href="@{/}" th:if="${examSubmitted}">View Result <span aria-hidden="true">→</span></a>
+    <div class="notice notice-error exam-access-notice" role="alert" th:if="${accessError}" th:text="${accessError}">The discount code could not be applied.</div>
+    <div class="notice notice-success exam-access-notice" role="status" th:if="${accessMessage}" th:text="${accessMessage}">Access updated.</div>
+    <div class="exam-grid">
+    <section class="certification-card learner-card" th:each="exam : ${exams}">
+        <div class="certification-copy"><span class="certification-icon">✳</span><p class="eyebrow" th:text="${exam.levelLabel()}">BASIC LEVEL</p><h2 th:text="${exam.title()}">Certified AI Associate (CAA) – Basic Level</h2><p th:text="${exam.summary()}">Foundational AI ideas.</p></div>
+        <div class="certification-details"><div><strong th:text="${exam.questionCount()}">30</strong><span>Questions</span></div><div><strong th:text="${exam.durationMinutes()} + ' min'">45 min</strong><span>Time limit</span></div><div><strong th:text="${exam.passPercent()} + '%'">70%</strong><span>Passing score</span></div></div>
+        <section class="exam-access" th:if="${exam.awaitingReview() and !exam.inProgress() and !exam.submitted()}">
+            <p class="eyebrow">PAYMENT RECEIVED</p>
+            <h3 class="payment-waiting-title">Please wait</h3>
+            <p class="exam-access-lead">Your payment is waiting for review. An administrator will check it and then activate this exam. You can leave this page and come back later.</p>
+        </section>
+        <section class="exam-access" th:if="${!exam.unlocked() and !exam.awaitingReview() and !exam.inProgress() and !exam.submitted()}">
+            <p class="exam-access-lead">Scan the QR code and pay this exam fee, or enter a discount code. After you pay, an administrator checks the payment before the exam is activated.</p>
+            <div class="notice notice-error" role="alert" th:if="${param.paymentRequired != null and param.paymentRequired[0] == exam.code()}">Pay the exam fee or apply a discount code before starting.</div>
+            <div class="exam-access-price"><span>Amount due</span><strong th:text="'₹' + ${#numbers.formatInteger(exam.amountDue(), 1, 'COMMA')}">₹999</strong><small th:if="${exam.discountCode() != null}" th:text="${exam.discountCode()} + ' · ' + ${exam.discountPercent()} + '% off'">SAVE50 · 50% off</small></div>
+            <figure class="payment-qr">
+                <img th:src="@{/payment-qr.png}" width="240" height="320" alt="UPI QR code for Pritesh Mistry. UPI ID tinumistry-2@okhdfcbank">
+                <figcaption>Pritesh Mistry · UPI ID <strong>tinumistry-2@okhdfcbank</strong></figcaption>
+            </figure>
+            <div class="exam-access-actions">
+                <form method="post" th:action="@{/exam/access/code}">
+                    <input type="hidden" name="examCode" th:value="${exam.code()}">
+                    <label th:for="'discount-code-' + ${exam.code()}">Discount code<input th:id="'discount-code-' + ${exam.code()}" name="code" maxlength="40" autocomplete="off" required placeholder="Enter code"></label>
+                    <button class="button button-secondary" type="submit">Apply code</button>
+                </form>
+                <form method="post" th:action="@{/exam/access/pay}">
+                    <input type="hidden" name="examCode" th:value="${exam.code()}">
+                    <button class="button button-primary" type="submit">I have paid</button>
+                </form>
+            </div>
+        </section>
+        <button class="auth-submit start-exam-link" type="button" th:if="${exam.unlocked() and !exam.inProgress() and !exam.submitted()}" th:attr="data-start-action=@{/exam/{code}/start(code=${exam.code()})},data-questions=${exam.questionCount()},data-minutes=${exam.durationMinutes()},data-pass=${exam.passingScore() + ' / ' + exam.questionCount()}">Start Exam <span aria-hidden="true">→</span></button>
+        <a class="auth-submit start-exam-link" th:href="@{/exam/{code}(code=${exam.code()})}" th:if="${exam.inProgress()}">Resume Exam <span aria-hidden="true">→</span></a>
+        <a class="auth-submit start-exam-link" th:href="@{/exam/{code}(code=${exam.code()})}" th:if="${exam.submitted()}">View Result <span aria-hidden="true">→</span></a>
     </section>
+    </div>
     <section class="certification-card simulation-card" th:if="${internalAccount and simulation != null}">
-        <div class="certification-copy"><span class="certification-icon simulation-icon">✳</span><p class="eyebrow">PROFESSIONAL CERTIFICATION</p><h2>AI Engineer</h2><p>60 questions, 90 minutes, and a 70% passing score. <strong th:text="${simulation.simulationPercent()} + '% of answers are pre-filled correctly'">70% of answers are pre-filled correctly</strong>. Review each question, change answers if you like, and submit when ready.</p></div>
+        <div class="certification-copy"><span class="certification-icon simulation-icon">✳</span><p class="eyebrow">ADVANCED LEVEL</p><h2>Certified AI Professional (CAP) – Advanced Level</h2><p>60 questions, 90 minutes, and a 70% passing score. <strong th:text="${simulation.simulationPercent()} + '% of answers are pre-filled correctly'">70% of answers are pre-filled correctly</strong>. Review each question, change answers if you like, and submit when ready.</p></div>
         <div class="certification-details"><div><strong>60</strong><span>Questions</span></div><div><strong>90 min</strong><span>Time limit</span></div><div><strong>70%</strong><span>Passing score</span></div></div>
-        <form class="simulation-action" method="post" th:action="@{/simulation/{id}/start(id=${simulation.id()})}" th:if="${simulation.status() == 'READY'}"><button class="auth-submit start-exam-link" type="submit">View Exam <span aria-hidden="true">→</span></button></form>
+        <button class="auth-submit start-exam-link" type="button" th:if="${simulation.status() == 'READY'}" th:attr="data-start-action=@{/simulation/{id}/start(id=${simulation.id()})},data-questions=60,data-minutes=90,data-pass='42 / 60'">View Exam <span aria-hidden="true">→</span></button>
         <a class="auth-submit start-exam-link" th:href="@{/simulation/{id}(id=${simulation.id()})}" th:if="${simulation.status() == 'IN_PROGRESS'}">View Exam <span aria-hidden="true">→</span></a>
         <a class="auth-submit start-exam-link" th:href="@{/simulation/{id}(id=${simulation.id()})}" th:if="${simulation.status() == 'COMPLETED'}">View Result <span aria-hidden="true">→</span></a>
     </section>
@@ -37,14 +66,19 @@
     <div class="start-dialog-icon" aria-hidden="true">⏱</div>
     <p class="eyebrow">BEFORE YOU BEGIN</p>
     <h2 id="start-exam-title">Ready to start your exam?</h2>
-    <p class="start-dialog-copy">The 90-minute timer starts as soon as you continue to the first question. Your browser will ask for camera permission so you can see a local preview during the exam. The video stays on this device and is not recorded or sent anywhere. You can move between questions and change your answers until you end and submit.</p>
-    <div class="start-dialog-details"><div><strong>60</strong><span>questions</span></div><div><strong>90 min</strong><span>time limit</span></div><div><strong>42 / 60</strong><span>to pass</span></div></div>
+    <p class="start-dialog-copy">Turn on your camera before starting. The exam will not begin until a live camera preview is active. The video stays on this device and is not recorded or sent anywhere.</p>
+    <div class="start-camera-preview">
+        <video id="start-camera-preview" autoplay muted playsinline aria-label="Local camera preview"></video>
+        <p id="start-camera-status" role="status" aria-live="polite">Camera is off. Turn it on to continue.</p>
+        <button class="button button-secondary" id="enable-start-camera" type="button">Turn on camera</button>
+    </div>
+    <div class="start-dialog-details"><div><strong data-detail="questions">60</strong><span>questions</span></div><div><strong data-detail="minutes">90 min</strong><span>time limit</span></div><div><strong data-detail="pass">42 / 60</strong><span>to pass</span></div></div>
     <p class="start-dialog-reminder"><span aria-hidden="true">ⓘ</span> Your submission is final. Make sure you're ready before starting.</p>
     <div class="start-dialog-actions">
         <button class="button button-secondary" id="cancel-start-exam" type="button">Not yet</button>
-        <form method="post" th:action="@{/exam/start}"><button class="button button-start-confirm" type="submit">I'm ready — start exam <span aria-hidden="true">→</span></button></form>
+        <form id="camera-start-form" method="post" th:action="@{/exam/start}"><button class="button button-start-confirm" id="confirm-start-exam" type="submit" disabled>I'm ready — start exam <span aria-hidden="true">→</span></button></form>
     </div>
 </dialog>
-<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+<footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
 </body>
 </html>

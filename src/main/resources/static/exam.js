@@ -110,7 +110,6 @@
         if (index >= 0 && index < cards.length) {
             activeIndex = index;
             updateView();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     }
 

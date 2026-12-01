@@ -9,7 +9,7 @@
 </head>
 <body class="result-page">
 <header class="topbar">
-    <a class="brand" href="/" aria-label="RANKISA home"><span class="brand-mark">R</span> RANKISA</a>
+    <a th:replace="~{fragments/brand :: brand(@{/}, 'RANKISA home')}"></a>
     <span class="topbar-label" th:text="${examTitle ?: 'CERTIFICATION'} + ' RESULT'">CERTIFICATION RESULT</span>
     <div class="topbar-actions">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
@@ -33,9 +33,10 @@
         <div><strong th:text="${result.answered()}">0</strong><span>Answered</span></div>
         <div><strong th:text="${60 - result.answered()}">0</strong><span>Unanswered</span></div>
     </div>
+    <a class="certificate-download" th:if="${result.passed()}" th:href="${certificateUrl}" target="_blank" rel="noopener">View / Print Certificate</a>
     <p class="timeout-note" th:if="${result.timeExpired()}">The time limit was reached. Your answers at submission were evaluated.</p>
     <p class="final-note">Your result has been recorded.</p>
 </main>
-<footer class="site-footer">RANKISA <span>·</span> Professional AI Engineer Certification</footer>
+<footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
 </body>
 </html>
