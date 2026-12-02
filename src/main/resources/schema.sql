@@ -61,6 +61,25 @@ CREATE TABLE IF NOT EXISTS certificate_download_links (
 CREATE INDEX IF NOT EXISTS ix_certificate_download_links_simulation
     ON certificate_download_links(simulation_id);
 
+CREATE TABLE IF NOT EXISTS exam_attempts (
+    username VARCHAR(254) NOT NULL,
+    exam_code VARCHAR(20) NOT NULL,
+    attempts_used INT NOT NULL DEFAULT 0,
+    max_attempts INT NOT NULL DEFAULT 2,
+    passed BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT exam_attempts_pkey PRIMARY KEY (username, exam_code),
+    CONSTRAINT fk_exam_attempts_users FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE,
+    CONSTRAINT ck_exam_attempts_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS')),
+    CONSTRAINT ck_exam_attempts_used CHECK (attempts_used >= 0),
+    CONSTRAINT ck_exam_attempts_max CHECK (max_attempts BETWEEN 1 AND 20)
+);
+
+ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS max_attempts INT NOT NULL DEFAULT 2;
+ALTER TABLE exam_attempts DROP CONSTRAINT IF EXISTS ck_exam_attempts_used;
+ALTER TABLE exam_attempts ADD CONSTRAINT ck_exam_attempts_used CHECK (attempts_used >= 0);
+ALTER TABLE exam_attempts DROP CONSTRAINT IF EXISTS ck_exam_attempts_max;
+ALTER TABLE exam_attempts ADD CONSTRAINT ck_exam_attempts_max CHECK (max_attempts BETWEEN 1 AND 20);
+
 CREATE TABLE IF NOT EXISTS discount_codes (
     code VARCHAR(40) NOT NULL PRIMARY KEY,
     discount_percent INT NOT NULL,

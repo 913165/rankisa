@@ -4,6 +4,7 @@ import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.CertificateLinkService;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.ExamAccessService;
+import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.UserAccountService;
 import org.springframework.mail.MailException;
@@ -29,6 +30,7 @@ public class AdminController {
     private final JdbcTemplate jdbcTemplate;
     private final ExamSimulationService simulationService;
     private final ExamAccessService examAccessService;
+    private final ExamAttemptService examAttemptService;
     private final EmailService emailService;
     private final UserAccountService userAccountService;
     private final CertificateLinkService certificateLinkService;
@@ -36,7 +38,8 @@ public class AdminController {
     private final String publicBaseUrl;
 
     public AdminController(JdbcTemplate jdbcTemplate, ExamSimulationService simulationService,
-                           ExamAccessService examAccessService, EmailService emailService,
+                           ExamAccessService examAccessService, ExamAttemptService examAttemptService,
+                           EmailService emailService,
                            UserAccountService userAccountService,
                            CertificateLinkService certificateLinkService,
                            CertificationCatalog certificationCatalog,
@@ -44,6 +47,7 @@ public class AdminController {
         this.jdbcTemplate = jdbcTemplate;
         this.simulationService = simulationService;
         this.examAccessService = examAccessService;
+        this.examAttemptService = examAttemptService;
         this.emailService = emailService;
         this.userAccountService = userAccountService;
         this.certificateLinkService = certificateLinkService;
@@ -70,13 +74,26 @@ public class AdminController {
                         + "s.status AS simulation_status FROM users u JOIN authorities a ON u.username = a.username "
                         + "LEFT JOIN exam_simulations s ON s.id = (SELECT MAX(s2.id) FROM exam_simulations s2 "
                         + "WHERE s2.username = u.username) ORDER BY u.username",
-                (resultSet, rowNumber) -> new AdminUser(
-                        resultSet.getString("username"),
-                        resultSet.getBoolean("enabled"),
-                        resultSet.getString("authority").replace("ROLE_", ""),
-                        resultSet.getString("account_type"),
-                        resultSet.getObject("simulation_id", Long.class),
-                        resultSet.getString("simulation_status")));
+                (resultSet, rowNumber) -> {
+                    String email = resultSet.getString("username");
+                    String role = resultSet.getString("authority").replace("ROLE_", "");
+                    List<AttemptOption> attemptOptions = new ArrayList<>();
+                    if ("USER".equals(role)) {
+                        jdbcTemplate.query(
+                                "SELECT exam_code FROM exam_access WHERE username = ? ORDER BY exam_code",
+                                result -> {
+                                    String examCode = result.getString("exam_code");
+                                    CertificationCatalog.Certification certification =
+                                            certificationCatalog.require(examCode);
+                                    attemptOptions.add(new AttemptOption(certification.code(), certification.title(),
+                                            examAttemptService.status(email, certification.code()).maxAttempts()));
+                                }, email);
+                    }
+                    return new AdminUser(email, resultSet.getBoolean("enabled"), role,
+                            resultSet.getString("account_type"),
+                            resultSet.getObject("simulation_id", Long.class),
+                            resultSet.getString("simulation_status"), List.copyOf(attemptOptions));
+                });
         model.addAttribute("users", users);
         model.addAttribute("certifications", certificationCatalog.all());
         model.addAttribute("activeSection", "users");
@@ -101,6 +118,37 @@ public class AdminController {
             }
         }
         return "redirect:/admin/users?saved";
+    }
+
+    @PostMapping("/users/attempts")
+    public String updateAttemptLimit(@RequestParam String learnerEmail, @RequestParam String examCode,
+                                     @RequestParam int maxAttempts, RedirectAttributes redirectAttributes) {
+        String normalizedEmail = learnerEmail.trim().toLowerCase(java.util.Locale.ROOT);
+        Integer learnerCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM users u JOIN authorities a ON u.username = a.username "
+                        + "WHERE u.username = ? AND a.authority = 'ROLE_USER'",
+                Integer.class, normalizedEmail);
+        if (learnerCount == null || learnerCount != 1) {
+            redirectAttributes.addFlashAttribute("attemptLimitError", "Select a valid learner account.");
+            return "redirect:/admin/users";
+        }
+        Integer examAccessCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM exam_access WHERE username = ? AND exam_code = ?",
+                Integer.class, normalizedEmail, examCode.trim().toUpperCase(java.util.Locale.ROOT));
+        if (examAccessCount == null || examAccessCount != 1) {
+            redirectAttributes.addFlashAttribute("attemptLimitError",
+                    "Attempts can only be adjusted for certifications the learner has applied for.");
+            return "redirect:/admin/users";
+        }
+        try {
+            ExamAttemptService.AttemptStatus status =
+                    examAttemptService.setMaxAttempts(normalizedEmail, examCode, maxAttempts);
+            redirectAttributes.addFlashAttribute("attemptLimitMessage",
+                    "Allowed attempts for " + normalizedEmail + " are now " + status.maxAttempts() + ".");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("attemptLimitError", exception.getMessage());
+        }
+        return "redirect:/admin/users";
     }
 
     @PostMapping("/simulations/generate")
@@ -198,7 +246,11 @@ public class AdminController {
     }
 
     public record AdminUser(String email, boolean enabled, String role, String accountType,
-                            Long simulationId, String simulationStatus) {}
+                            Long simulationId, String simulationStatus, List<AttemptOption> attemptOptions) {
+    }
+
+    public record AttemptOption(String examCode, String examTitle, int maxAttempts) {
+    }
 
     public static class AccountTypeForm {
         private List<AccountTypeRow> users = new ArrayList<>();

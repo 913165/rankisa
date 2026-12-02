@@ -8,6 +8,7 @@ import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.CertificateTemplateService;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.ExamAccessService;
+import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.QuestionBankService;
 import com.example.rankisa.service.UserAccountService;
@@ -33,6 +34,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.stream.Collectors;
+
 import static org.mockito.Mockito.verify;
 
 @SpringBootTest(properties = {
@@ -73,6 +75,9 @@ class RankisaApplicationTests {
 
     @Autowired
     private ExamAccessService examAccessService;
+
+    @Autowired
+    private ExamAttemptService examAttemptService;
 
     @Autowired
     private ExamController examController;
@@ -428,6 +433,79 @@ class RankisaApplicationTests {
         jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
         jdbcTemplate.update("DELETE FROM discount_codes WHERE code IN ('FULLTEST100', 'HALFTEST50')");
         userDetailsManager.deleteUser(email);
+    }
+
+    @Test
+    void paidLearnerGetsTwoAttemptsAndCanRetryAfterFailing() {
+        String email = "attempts-test@example.com";
+        String discountCode = "ATTEMPT2TEST";
+        jdbcTemplate.update("DELETE FROM exam_attempts WHERE username = ?", email);
+        jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
+        jdbcTemplate.update("DELETE FROM discount_codes WHERE code = ?", discountCode);
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+        userDetailsManager.createUser(User.withUsername(email)
+                .password(passwordEncoder.encode("attempt-test-password"))
+                .authorities("ROLE_USER")
+                .build());
+        examAccessService.createDiscountCode(discountCode, 100, 1);
+        examAccessService.applyCode(email, "CAA", discountCode);
+        var usersModel = new org.springframework.ui.ExtendedModelMap();
+        adminController.users(usersModel);
+        var attemptOptions = ((java.util.List<?>) usersModel.getAttribute("users")).stream()
+                .map(AdminController.AdminUser.class::cast)
+                .filter(user -> user.email().equals(email))
+                .findFirst()
+                .orElseThrow()
+                .attemptOptions();
+        Assertions.assertEquals(java.util.List.of("CAA"),
+                attemptOptions.stream().map(AdminController.AttemptOption::examCode).toList());
+        var authentication = new UsernamePasswordAuthenticationToken(
+                email, "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
+        var session = new MockHttpSession();
+
+        try {
+            Assertions.assertEquals(2, examAttemptService.status(email, "CAA").attemptsRemaining());
+            Assertions.assertEquals("redirect:/exam/CAA", examController.startExam("CAA", session, authentication));
+            Assertions.assertEquals("result", examController.submit(
+                    "CAA", Map.of(), session, authentication, new org.springframework.ui.ExtendedModelMap()));
+            Assertions.assertEquals(1, examAttemptService.status(email, "CAA").attemptsRemaining());
+            Assertions.assertFalse(examAttemptService.status(email, "CAA").passed());
+
+            Assertions.assertEquals("redirect:/admin/users", adminController.updateAttemptLimit(email, "CAA", 3,
+                    new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap()));
+            Assertions.assertEquals(3, examAttemptService.status(email, "CAA").maxAttempts());
+            Assertions.assertEquals(2, examAttemptService.status(email, "CAA").attemptsRemaining());
+            Assertions.assertEquals("redirect:/admin/users", adminController.updateAttemptLimit(email, "CAA", 2,
+                    new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap()));
+            Assertions.assertEquals(1, examAttemptService.status(email, "CAA").attemptsRemaining());
+
+            Assertions.assertEquals("redirect:/exam/CAA", examController.startExam("CAA", session, authentication));
+            Assertions.assertEquals("exam", examController.exam(
+                    "CAA", session, new org.springframework.ui.ExtendedModelMap()));
+            Assertions.assertEquals("result", examController.submit(
+                    "CAA", Map.of(), session, authentication, new org.springframework.ui.ExtendedModelMap()));
+            Assertions.assertEquals(0, examAttemptService.status(email, "CAA").attemptsRemaining());
+            Assertions.assertEquals("redirect:/dashboard?attemptsExhausted=CAA",
+                    examController.startExam("CAA", session, authentication));
+
+            Assertions.assertEquals("redirect:/admin/users", adminController.updateAttemptLimit(email, "CAA", 3,
+                    new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap()));
+            Assertions.assertEquals("redirect:/exam/CAA", examController.startExam("CAA", session, authentication));
+            Assertions.assertEquals("result", examController.submit(
+                    "CAA", Map.of(), session, authentication, new org.springframework.ui.ExtendedModelMap()));
+            Assertions.assertEquals(3, examAttemptService.status(email, "CAA").attemptsUsed());
+            Assertions.assertEquals(0, examAttemptService.status(email, "CAA").attemptsRemaining());
+            var redirectAttributes = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+            adminController.updateAttemptLimit(email, "CAA", 2, redirectAttributes);
+            Assertions.assertTrue(redirectAttributes.getFlashAttributes().containsKey("attemptLimitError"));
+        } finally {
+            jdbcTemplate.update("DELETE FROM exam_attempts WHERE username = ?", email);
+            jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
+            jdbcTemplate.update("DELETE FROM discount_codes WHERE code = ?", discountCode);
+            userDetailsManager.deleteUser(email);
+        }
     }
 
 }

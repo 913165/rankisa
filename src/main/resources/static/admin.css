@@ -47,12 +47,13 @@
 .account-count { padding: 7px 10px; border-radius: 20px; color: var(--text-muted); background: var(--surface-soft); font-size: 10px; }
 .account-table-wrap { overflow-x: auto; }
 .account-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
-.account-table th:nth-child(1), .account-table td:nth-child(1) { width: 25%; }
-.account-table th:nth-child(2), .account-table td:nth-child(2) { width: 18%; }
-.account-table th:nth-child(3), .account-table td:nth-child(3) { width: 11%; }
-.account-table th:nth-child(4), .account-table td:nth-child(4) { width: 16%; }
-.account-table th:nth-child(5), .account-table td:nth-child(5) { width: 12%; }
-.account-table th:nth-child(6), .account-table td:nth-child(6) { width: 18%; }
+.account-table th:nth-child(1), .account-table td:nth-child(1) { width: 21%; }
+.account-table th:nth-child(2), .account-table td:nth-child(2) { width: 14%; }
+.account-table th:nth-child(3), .account-table td:nth-child(3) { width: 8%; }
+.account-table th:nth-child(4), .account-table td:nth-child(4) { width: 13%; }
+.account-table th:nth-child(5), .account-table td:nth-child(5) { width: 9%; }
+.account-table th:nth-child(6), .account-table td:nth-child(6) { width: 15%; }
+.account-table th:nth-child(7), .account-table td:nth-child(7) { width: 20%; }
 .account-result-column { text-align: center !important; }
 .account-result-column .view-exam-result { display: inline-flex; align-items: center; justify-content: center; }
 .account-table th { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--text-subtle); font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
@@ -104,6 +105,10 @@
 .simulation-percent-select { width: 100%; }
 .simulation-dialog-note { margin: 14px 0 0; color: var(--text-subtle); font-size: 11px; line-height: 1.6; }
 .simulation-dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 21px; }
+.attempt-cell-controls { display: grid; min-width: 185px; gap: 7px; }
+.attempt-row-controls { display: flex; align-items: center; gap: 6px; }
+.attempt-row-controls .button { min-height: 34px; padding: 0 10px; font-size: 11px; }
+.attempt-count-input { width: 74px; min-height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--surface); font: inherit; }
 :root[data-theme='dark'] .admin-welcome { border-color: #303c60; background: linear-gradient(110deg, #202b49, #1a2435 72%); }
 :root[data-theme='dark'] .admin-welcome-label { color: #aebcff; }
 :root[data-theme='dark'] .admin-welcome h2 { color: #edf0fa; }
@@ -193,7 +198,7 @@
     .admin-stat-grid { gap: 9px; margin: 12px 0; }
     .admin-stat-card { min-height: 91px; }
     .admin-panel { padding: 15px; }
-    .account-table { min-width: 720px; }
+    .account-table { min-width: 940px; }
     .account-table th, .account-table td { padding: 10px 7px; }
     .exam-review-layout { grid-template-columns: minmax(0, 1fr); }
     .exam-overview-panel { position: static; grid-row: 1; }

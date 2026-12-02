@@ -4,6 +4,7 @@ import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.catalog.CertificationCatalog.Certification;
 import com.example.rankisa.service.CertificateTemplateService;
 import com.example.rankisa.service.ExamAccessService;
+import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.QuestionBankService;
 import com.example.rankisa.service.UserAccountService;
 import jakarta.servlet.http.HttpSession;
@@ -30,15 +31,18 @@ import java.nio.charset.StandardCharsets;
 public class ExamController {
     private final QuestionBankService questionBankService;
     private final ExamAccessService examAccessService;
+    private final ExamAttemptService examAttemptService;
     private final CertificationCatalog catalog;
     private final CertificateTemplateService certificateTemplateService;
     private final UserAccountService userAccountService;
 
     public ExamController(QuestionBankService questionBankService, ExamAccessService examAccessService,
+                          ExamAttemptService examAttemptService,
                           CertificationCatalog catalog, CertificateTemplateService certificateTemplateService,
                           UserAccountService userAccountService) {
         this.questionBankService = questionBankService;
         this.examAccessService = examAccessService;
+        this.examAttemptService = examAttemptService;
         this.catalog = catalog;
         this.certificateTemplateService = certificateTemplateService;
         this.userAccountService = userAccountService;
@@ -73,8 +77,21 @@ public class ExamController {
     @PostMapping("/exam/{code}/start")
     public String startExam(@PathVariable String code, HttpSession session, Authentication authentication) {
         Certification certification = catalog.require(code);
-        if (session.getAttribute(resultKey(certification.code())) != null) {
+        ExamResult existingResult = (ExamResult) session.getAttribute(resultKey(certification.code()));
+        if (existingResult != null && existingResult.passed()) {
             return "redirect:/exam/" + certification.code();
+        }
+        if (existingResult != null) {
+            session.removeAttribute(resultKey(certification.code()));
+            session.removeAttribute(examKey(certification.code()));
+        }
+        ExamAttemptService.AttemptStatus attempts =
+                examAttemptService.status(authentication.getName(), certification.code());
+        if (attempts.passed()) {
+            return "redirect:/dashboard?alreadyPassed=" + certification.code();
+        }
+        if (attempts.attemptsRemaining() == 0) {
+            return "redirect:/dashboard?attemptsExhausted=" + certification.code();
         }
         if (session.getAttribute(examKey(certification.code())) == null) {
             if (!examAccessService.hasAccess(authentication.getName(), certification.code())) {
@@ -87,7 +104,7 @@ public class ExamController {
 
     @PostMapping("/exam/{code}/submit")
     public String submit(@PathVariable String code, @RequestParam Map<String, String> submitted, HttpSession session,
-                         Model model) {
+                         Authentication authentication, Model model) {
         Certification certification = catalog.require(code);
         ExamResult existingResult = (ExamResult) session.getAttribute(resultKey(certification.code()));
         if (existingResult != null) {
@@ -125,6 +142,7 @@ public class ExamController {
         boolean timeExpired = System.currentTimeMillis() - sessionExam.startedAt() >= sessionExam.durationMillis();
         ExamResult result = new ExamResult(score, total, sessionExam.passingScore(), score >= sessionExam.passingScore(),
                 answered, timeExpired);
+        examAttemptService.completeAttempt(authentication.getName(), certification.code(), result.passed());
         session.setAttribute(resultKey(certification.code()), result);
         model.addAttribute("result", result);
         model.addAttribute("examTitle", certification.title());
@@ -161,7 +179,8 @@ public class ExamController {
     }
 
     public static boolean submitted(HttpSession session, String examCode) {
-        return session.getAttribute(resultKey(examCode)) != null;
+        ExamResult result = (ExamResult) session.getAttribute(resultKey(examCode));
+        return result != null && result.passed();
     }
 
     private SessionExam createExam(Certification certification) {

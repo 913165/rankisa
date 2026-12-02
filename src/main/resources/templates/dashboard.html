@@ -25,6 +25,9 @@
     <section class="certification-card learner-card" th:each="exam : ${exams}">
         <div class="certification-copy"><span class="certification-icon">✳</span><p class="eyebrow" th:text="${exam.levelLabel()}">BASIC LEVEL</p><h2 th:text="${exam.title()}">Certified AI Associate (CAA) – Basic Level</h2><p th:text="${exam.summary()}">Foundational AI ideas.</p></div>
         <div class="certification-details"><div><strong th:text="${exam.questionCount()}">30</strong><span>Questions</span></div><div><strong th:text="${exam.durationMinutes()} + ' min'">45 min</strong><span>Time limit</span></div><div><strong th:text="${exam.passPercent()} + '%'">70%</strong><span>Passing score</span></div></div>
+        <p class="exam-attempt-status" th:if="${exam.unlocked() and !exam.passed() and exam.attemptsRemaining() > 0}" th:text="'Two attempts included · ' + ${exam.attemptsRemaining()} + ' remaining'">Two attempts included · 2 remaining</p>
+        <div class="notice notice-error exam-access-notice" role="alert" th:if="${param.attemptsExhausted != null and param.attemptsExhausted[0] == exam.code()}">You have used both attempts for this certification.</div>
+        <div class="notice notice-success exam-access-notice" role="status" th:if="${param.alreadyPassed != null and param.alreadyPassed[0] == exam.code()}">You have already passed this certification.</div>
         <section class="exam-access" th:if="${exam.awaitingReview() and !exam.inProgress() and !exam.submitted()}">
             <p class="eyebrow">PAYMENT RECEIVED</p>
             <h3 class="payment-waiting-title">Please wait</h3>
@@ -50,9 +53,11 @@
                 </form>
             </div>
         </section>
-        <button class="auth-submit start-exam-link" type="button" th:if="${exam.unlocked() and !exam.inProgress() and !exam.submitted()}" th:attr="data-start-action=@{/exam/{code}/start(code=${exam.code()})},data-questions=${exam.questionCount()},data-minutes=${exam.durationMinutes()},data-pass=${exam.passingScore() + ' / ' + exam.questionCount()}">Start Exam <span aria-hidden="true">→</span></button>
+        <button class="auth-submit start-exam-link" type="button" th:if="${exam.unlocked() and exam.attemptsRemaining() > 0 and !exam.passed() and !exam.inProgress() and !exam.submitted()}" th:attr="data-start-action=@{/exam/{code}/start(code=${exam.code()})},data-questions=${exam.questionCount()},data-minutes=${exam.durationMinutes()},data-pass=${exam.passingScore() + ' / ' + exam.questionCount()}">Start Exam <span aria-hidden="true">→</span></button>
         <a class="auth-submit start-exam-link" th:href="@{/exam/{code}(code=${exam.code()})}" th:if="${exam.inProgress()}">Resume Exam <span aria-hidden="true">→</span></a>
         <a class="auth-submit start-exam-link" th:href="@{/exam/{code}(code=${exam.code()})}" th:if="${exam.submitted()}">View Result <span aria-hidden="true">→</span></a>
+        <p class="exam-access-lead" th:if="${exam.passed()}">You have passed this certification.</p>
+        <p class="exam-access-lead" th:if="${exam.unlocked() and !exam.passed() and exam.attemptsRemaining() == 0}">No attempts remain for this certification.</p>
     </section>
     </div>
     <section class="certification-card simulation-card" th:if="${internalAccount and simulation != null}">

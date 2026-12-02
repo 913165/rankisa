@@ -2,6 +2,7 @@ package com.example.rankisa.controller;
 
 import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.ExamAccessService;
+import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.QuestionBankService;
@@ -40,18 +41,21 @@ public class AccountController {
     private final JdbcTemplate jdbcTemplate;
     private final ExamSimulationService simulationService;
     private final ExamAccessService examAccessService;
+    private final ExamAttemptService examAttemptService;
     private final CertificationCatalog catalog;
     private final QuestionBankService questionBankService;
     private final EmailService emailService;
 
     public AccountController(UserAccountService userAccountService, JdbcTemplate jdbcTemplate,
                              ExamSimulationService simulationService, ExamAccessService examAccessService,
+                             ExamAttemptService examAttemptService,
                              CertificationCatalog catalog, QuestionBankService questionBankService,
                              EmailService emailService) {
         this.userAccountService = userAccountService;
         this.jdbcTemplate = jdbcTemplate;
         this.simulationService = simulationService;
         this.examAccessService = examAccessService;
+        this.examAttemptService = examAttemptService;
         this.catalog = catalog;
         this.questionBankService = questionBankService;
         this.emailService = emailService;
@@ -231,6 +235,8 @@ public class AccountController {
         for (CertificationCatalog.Certification certification : catalog.all()) {
             ExamAccessService.AccessQuote access = examAccessService.quote(authentication.getName(), certification.code());
             int questionCount = questionBankService.questions(certification.code()).size();
+            ExamAttemptService.AttemptStatus attempts =
+                    examAttemptService.status(authentication.getName(), certification.code());
             exams.add(new LearnerExam(
                     certification.code(),
                     certification.title(),
@@ -245,6 +251,9 @@ public class AccountController {
                     access.awaitingReview(),
                     ExamController.inProgress(session, certification.code()),
                     ExamController.submitted(session, certification.code()),
+                    attempts.attemptsUsed(),
+                    attempts.attemptsRemaining(),
+                    attempts.passed(),
                     access.discountCode(),
                     access.discountPercent()));
         }
@@ -254,7 +263,7 @@ public class AccountController {
 
     public record LearnerExam(String code, String title, String levelLabel, String summary, int questionCount,
                               int durationMinutes, int passPercent, int passingScore, int amountDue, boolean unlocked,
-                              boolean awaitingReview, boolean inProgress, boolean submitted, String discountCode,
-                              Integer discountPercent) {
+                              boolean awaitingReview, boolean inProgress, boolean submitted, int attemptsUsed,
+                              int attemptsRemaining, boolean passed, String discountCode, Integer discountPercent) {
     }
 }
