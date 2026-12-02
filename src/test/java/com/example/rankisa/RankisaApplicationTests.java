@@ -4,6 +4,7 @@ import com.example.rankisa.controller.ExamController;
 import com.example.rankisa.controller.ExamSimulationController;
 import com.example.rankisa.controller.AdminController;
 import com.example.rankisa.controller.CertificateDownloadController;
+import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.CertificateTemplateService;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.ExamAccessService;
@@ -65,6 +66,9 @@ class RankisaApplicationTests {
     private QuestionBankService questionBankService;
 
     @Autowired
+    private CertificationCatalog certificationCatalog;
+
+    @Autowired
     private ExamSimulationService simulationService;
 
     @Autowired
@@ -121,10 +125,31 @@ class RankisaApplicationTests {
                 QuestionBankService.Level.INTERMEDIATE, 20L,
                 QuestionBankService.Level.ADVANCED, 30L), questionBankService.questions("CAIA").stream()
                 .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+        Assertions.assertEquals(60, questionBankService.questions("CGAS").size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 20L,
+                QuestionBankService.Level.INTERMEDIATE, 25L,
+                QuestionBankService.Level.ADVANCED, 15L), questionBankService.questions("CGAS").stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
         Assertions.assertTrue(questions.stream().allMatch(question ->
                 question.options().size() == 4
                         && question.correctIndex() >= 0
                         && question.correctIndex() < question.options().size()));
+    }
+
+    @Test
+    void generativeAiSpecialistUsesTheProvidedStudyGuideAndQuestionBank() {
+        var certification = certificationCatalog.require("CGAS");
+
+        Assertions.assertEquals("Certified Generative AI Specialist (CGAS)", certification.title());
+        Assertions.assertEquals(999, certification.feeRupees());
+        Assertions.assertEquals(60, questionBankService.questions(certification.code()).size());
+        Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "cgas-study-guide.pdf")));
+
+        var guide = accountController.studyGuide("CGAS");
+        Assertions.assertEquals(org.springframework.http.HttpStatus.OK, guide.getStatusCode());
+        Assertions.assertEquals(org.springframework.http.MediaType.APPLICATION_PDF, guide.getHeaders().getContentType());
+        Assertions.assertTrue(guide.getHeaders().getFirst("Content-Disposition").contains("CGAS-study-guide.pdf"));
     }
 
     @Test
@@ -214,6 +239,8 @@ class RankisaApplicationTests {
         var certificateResponse = simulationController.downloadCertificate(simulationId, learnerAuthentication);
         Assertions.assertEquals(HttpStatus.OK, certificateResponse.getStatusCode());
         Assertions.assertTrue(certificateResponse.getBody().contains("name=Data+Test"));
+        Assertions.assertTrue(certificateResponse.getBody().contains("RKS-CAP-" + simulationId));
+
         adminController.emailSimulationCertificate(
                 simulationId, "alternate@example.com",
                 new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
@@ -251,6 +278,33 @@ class RankisaApplicationTests {
                 "other@example.com", "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
         Assertions.assertEquals(HttpStatus.NOT_FOUND,
                 simulationController.downloadCertificate(simulationId, otherLearnerAuthentication).getStatusCode());
+
+        long generativeAiSimulationId = simulationService.generate("datatest@rankisa.in", "CGAS", 60);
+        var generativeAiSimulation = simulationService.findForLearner(
+                generativeAiSimulationId, "datatest@rankisa.in").orElseThrow();
+        Assertions.assertEquals("CGAS", generativeAiSimulation.examCode());
+        Assertions.assertEquals(60, simulationService.snapshot(generativeAiSimulation).questions().size());
+        String generatedPrompt = simulationService.snapshot(generativeAiSimulation).questions().get(0).prompt();
+        Assertions.assertTrue(questionBankService.questions("CGAS").stream()
+                .anyMatch(question -> question.prompt().equals(generatedPrompt)));
+        var generativeAiAuthentication = new UsernamePasswordAuthenticationToken(
+                "datatest@rankisa.in", "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
+        var activeGenerativeAiSimulation = simulationService.startOrResume(
+                generativeAiSimulationId, "datatest@rankisa.in");
+        var examModel = new org.springframework.ui.ExtendedModelMap();
+        Assertions.assertEquals("exam", simulationController.exam(
+                generativeAiSimulationId, generativeAiAuthentication, examModel));
+        Assertions.assertEquals(certificationCatalog.require("CGAS").title(), examModel.get("examTitle"));
+        var generativeAiSnapshot = simulationService.snapshot(activeGenerativeAiSimulation);
+        var generativeAiResult = new ExamController.ExamResult(60, 60, 42, true, 60, false);
+        simulationService.complete(activeGenerativeAiSimulation, generativeAiResult,
+                new ExamSimulationService.Snapshot(generativeAiSnapshot.questions(),
+                        activeGenerativeAiSimulation.startedAt(), generativeAiSnapshot.answers()));
+        var generativeAiCertificate = simulationController.downloadCertificate(
+                generativeAiSimulationId, generativeAiAuthentication);
+        Assertions.assertEquals(HttpStatus.OK, generativeAiCertificate.getStatusCode());
+        Assertions.assertTrue(generativeAiCertificate.getBody().contains(
+                "RKS-CGAS-" + generativeAiSimulationId));
     }
 
     @Test

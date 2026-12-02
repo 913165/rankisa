@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${examTitle} + ' | RANKISA'">AI Certifications | RANKISA</title>
@@ -22,7 +23,7 @@
 <main class="exam-shell">
     <section class="exam-heading">
         <div>
-            <p class="eyebrow">PROFESSIONAL CERTIFICATION</p>
+            <p class="eyebrow" th:text="${examLevel ?: 'PROFESSIONAL CERTIFICATION'}">PROFESSIONAL CERTIFICATION</p>
             <h1 th:text="${examTitle}">AI Engineer</h1>
             <p class="subtitle">Demonstrate practical knowledge across modern AI systems.</p>
         </div>

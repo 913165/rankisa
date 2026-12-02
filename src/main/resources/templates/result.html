@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${examTitle ?: 'Exam result'} + ' | RANKISA'">Exam result | RANKISA</title>
@@ -31,7 +32,7 @@
 
     <div class="result-stats">
         <div><strong th:text="${result.answered()}">0</strong><span>Answered</span></div>
-        <div><strong th:text="${60 - result.answered()}">0</strong><span>Unanswered</span></div>
+        <div><strong th:text="${result.total() - result.answered()}">0</strong><span>Unanswered</span></div>
     </div>
     <a class="certificate-download" th:if="${result.passed()}" th:href="${certificateUrl}" target="_blank" rel="noopener">View / Print Certificate</a>
     <p class="timeout-note" th:if="${result.timeExpired()}">The time limit was reached. Your answers at submission were evaluated.</p>

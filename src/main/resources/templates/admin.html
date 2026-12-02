@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin dashboard | RANKISA</title>
@@ -26,7 +27,7 @@
     <section class="admin-stat-grid" aria-label="Account statistics">
         <article class="admin-stat-card"><span class="stat-icon stat-icon-blue">♙</span><span class="stat-label">LEARNER ACCOUNTS</span><strong th:text="${userCount}">0</strong><span class="stat-caption">Registered users</span></article>
         <article class="admin-stat-card"><span class="stat-icon stat-icon-green">▣</span><span class="stat-label">ADMIN ACCOUNTS</span><strong th:text="${adminCount}">0</strong><span class="stat-caption">Privileged operators</span></article>
-        <article class="admin-stat-card"><span class="stat-icon stat-icon-violet">✓</span><span class="stat-label">CERTIFICATION</span><strong>Active</strong><span class="stat-caption">CAA, CAP, and CAIA</span></article>
+        <article class="admin-stat-card"><span class="stat-icon stat-icon-violet">✓</span><span class="stat-label">CERTIFICATION</span><strong>Active</strong><span class="stat-caption">CAA, CAP, CAIA, and CGAS</span></article>
     </section>
     <section class="admin-panel"><div class="admin-panel-heading"><div><h2>Quick links</h2><p>Common account-management tasks</p></div></div><a class="admin-quick-link" th:href="@{/admin/users}"><span class="quick-link-icon">♙</span><span><strong>View user accounts</strong><small>Browse registered learner and admin accounts</small></span><span class="quick-link-arrow">→</span></a><a class="admin-quick-link" th:href="@{/admin/discount-codes}"><span class="quick-link-icon">%</span><span><strong>Create discount codes</strong><small>Let a learner start the exam without paying the full fee</small></span><span class="quick-link-arrow">→</span></a><a class="admin-quick-link" th:href="@{/admin/payments}"><span class="quick-link-icon">₹</span><span><strong>Review payments</strong><small>Check a UPI payment and activate the exam</small></span><span class="quick-link-arrow">→</span></a></section>
 </main>

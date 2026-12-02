@@ -6,15 +6,33 @@
 .home-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); column-gap: 28px; align-items: start; min-width: 0; }
 .home-certifications { display: contents; }
 .home-cert-heading { grid-column: 1; grid-row: 1; }
-.home-cert-list { display: grid; grid-column: 1; grid-row: 2; gap: 12px; min-width: 0; }
+.home-cert-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1; grid-row: 2; gap: 12px; min-width: 0; }
 .home-main > .auth-card { grid-column: 2; grid-row: 2; }
+.home-main > .login-card { border-color: color-mix(in srgb, var(--blue) 20%, var(--line)); background: color-mix(in srgb, var(--blue) 5%, var(--surface)); }
+:root:not([data-theme='dark']) .home-main > .login-card { border-color: #e6c8a9; background: #fff6eb; }
+.register-card { padding: 26px; }
+.register-card .auth-card-heading { margin-bottom: 16px; }
+.register-card .auth-form { gap: 7px; }
+.register-card .auth-form label { margin-top: 2px; }
+.register-card .auth-form input { height: 40px; }
+.register-card .auth-submit { min-height: 42px; margin-top: 6px; }
+.register-card .auth-switch { margin-top: 12px; }
 .home-layout .auth-intro h1 { max-width: none; font-size: 34px; }
-.home-layout .auth-illustration { width: 100%; height: 230px; margin: 20px 0 12px; }
-.home-layout .orbit { width: 148px; height: 148px; }
-.home-layout .orbit-two { width: 220px; height: 100px; }
-.home-layout .node-one { top: 34px; left: 14px; }
-.home-layout .node-two { top: 46px; right: 12px; }
-.home-layout .node-three { right: 36px; bottom: 30px; }
+.home-layout .auth-illustration { width: 100%; height: 210px; margin: 16px 0 10px; }
+.home-layout .orbit { width: 144px; height: 144px; }
+.home-layout .orbit-two { width: 218px; height: 98px; }
+.home-layout .orbit-core { width: 72px; height: 72px; font-size: 24px; }
+.home-layout .node-one { top: 30px; left: 16px; }
+.home-layout .node-two { top: 40px; right: 14px; }
+.home-layout .node-three { right: 36px; bottom: 26px; }
+.auth-path { margin-top: 16px; padding: 16px 15px 17px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(135deg, var(--surface), var(--surface-soft)); }
+.auth-path > .eyebrow { margin: 0 0 6px; }
+.auth-path h2 { margin: 0 0 12px; color: var(--ink); font: 750 16px/1.35 Manrope, sans-serif; letter-spacing: -.2px; }
+.auth-path-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.auth-path-items > div { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; min-width: 0; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.auth-path-items > div > span { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--line)); border-radius: 7px; color: var(--blue); background: var(--selected-bg); font-size: 9px; font-weight: 700; }
+.auth-path-items strong { color: var(--ink); font-size: 11px; line-height: 1.3; }
+.auth-path-items small { color: var(--muted); font-size: 10px; line-height: 1.35; }
 .home-certifications h2 { margin: 0 0 14px; font: 750 26px Manrope, sans-serif; letter-spacing: -.4px; }
 .home-cert { display: grid; gap: 10px; margin-top: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .home-cert h3 { margin: 0 0 6px; font: 750 16px Manrope, sans-serif; letter-spacing: -.2px; }
@@ -197,10 +215,18 @@
 }
 @media (max-width: 760px) {
     .auth-layout, .home-layout { grid-template-columns: 1fr; width: min(1440px, calc(100% - 32px)); min-height: auto; gap: 24px; padding: 32px 0; }
+    .home-cert-list { grid-template-columns: 1fr; }
     .home-cert dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .auth-intro { text-align: center; }
     .auth-intro h1 { font-size: 32px; }
     .auth-intro > p:not(.eyebrow) { margin-right: auto; margin-left: auto; font-size: 13px; }
+    .home-layout .auth-illustration { height: 150px; margin: 18px 0 12px; }
+    .home-layout .orbit { width: 130px; height: 130px; }
+    .home-layout .orbit-two { width: 200px; height: 90px; }
+    .home-layout .orbit-core { width: 58px; height: 58px; font-size: 20px; }
+    .home-layout .node-one { top: 15px; left: calc(50% - 108px); }
+    .home-layout .node-two { top: 22px; right: calc(50% - 111px); }
+    .home-layout .node-three { right: calc(50% - 93px); bottom: 13px; }
     .auth-illustration { width: 100%; height: 150px; margin: 18px 0 12px; }
     .orbit { width: 130px; height: 130px; }
     .orbit-two { width: 200px; height: 90px; }
@@ -209,6 +235,14 @@
     .node-two { top: 22px; right: calc(50% - 111px); }
     .node-three { right: calc(50% - 93px); bottom: 13px; }
     .auth-proof { justify-content: center; }
+    .auth-path { max-width: 430px; margin: 18px auto 0; text-align: left; }
+    .home-layout .auth-illustration { height: 190px; }
+    .home-layout .orbit { width: 138px; height: 138px; }
+    .home-layout .orbit-two { width: 210px; height: 94px; }
+    .home-layout .orbit-core { width: 62px; height: 62px; border-radius: 18px; font-size: 21px; }
+    .home-layout .node-one { top: 22px; left: calc(50% - 112px); }
+    .home-layout .node-two { top: 30px; right: calc(50% - 116px); }
+    .home-layout .node-three { right: calc(50% - 96px); bottom: 18px; }
     .auth-card { padding: 25px 21px; }
     .workspace-topbar { padding: 0 15px; }
     .workspace-actions { gap: 7px; }

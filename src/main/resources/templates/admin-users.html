@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>User accounts | RANKISA</title>
@@ -35,11 +36,15 @@
     <form method="post" th:action="@{/admin/simulations/generate}">
         <div class="simulation-dialog-heading"><p class="eyebrow">INTERNAL LEARNER EXAM</p><h2 id="generate-simulation-title">Generate an exam</h2><p id="generate-simulation-recipient">Choose how many answers should be pre-filled correctly.</p></div>
         <input type="hidden" name="learnerEmail" id="simulation-learner-email">
+        <label class="simulation-percent-label" for="simulation-exam-code">Certification exam</label>
+        <select class="account-type-select simulation-percent-select" name="examCode" id="simulation-exam-code" required>
+            <option th:each="certification : ${certifications}" th:value="${certification.code()}" th:text="${certification.title()}">Certification</option>
+        </select>
         <label class="simulation-percent-label" for="simulation-percent">Pre-filled correct answers</label>
         <select class="account-type-select simulation-percent-select" name="simulationPercent" id="simulation-percent" required>
             <option th:each="percent : ${#numbers.sequence(10, 90, 10)}" th:value="${percent}" th:text="${percent} + '%'" th:selected="${percent == 70}">70%</option>
         </select>
-        <p class="simulation-dialog-note">This creates a 60-question exam with the selected percentage of answers pre-filled correctly. The learner can review and change answers, then manually submit the exam. Passing score remains 70%. Generating again replaces the learner's current exam.</p>
+        <p class="simulation-dialog-note">This creates the selected certification's exam with the chosen percentage of answers pre-filled correctly. The learner can review and change answers, then manually submit the exam. Generating again replaces the learner's current simulation.</p>
         <div class="simulation-dialog-actions"><button class="button button-secondary" type="button" id="cancel-generate-simulation">Cancel</button><button class="button button-primary" type="submit">Generate exam</button></div>
     </form>
 </dialog>

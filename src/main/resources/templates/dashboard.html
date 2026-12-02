@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Your dashboard | RANKISA</title>
@@ -55,9 +56,9 @@
     </section>
     </div>
     <section class="certification-card simulation-card" th:if="${internalAccount and simulation != null}">
-        <div class="certification-copy"><span class="certification-icon simulation-icon">✳</span><p class="eyebrow">ADVANCED LEVEL</p><h2>Certified AI Professional (CAP) – Advanced Level</h2><p>60 questions, 90 minutes, and a 70% passing score. <strong th:text="${simulation.simulationPercent()} + '% of answers are pre-filled correctly'">70% of answers are pre-filled correctly</strong>. Review each question, change answers if you like, and submit when ready.</p></div>
-        <div class="certification-details"><div><strong>60</strong><span>Questions</span></div><div><strong>90 min</strong><span>Time limit</span></div><div><strong>70%</strong><span>Passing score</span></div></div>
-        <button class="auth-submit start-exam-link" type="button" th:if="${simulation.status() == 'READY'}" th:attr="data-start-action=@{/simulation/{id}/start(id=${simulation.id()})},data-questions=60,data-minutes=90,data-pass='42 / 60'">View Exam <span aria-hidden="true">→</span></button>
+        <div class="certification-copy"><span class="certification-icon simulation-icon">✳</span><p class="eyebrow" th:text="${simulationCertification.levelLabel()}">ADVANCED LEVEL</p><h2 th:text="${simulationCertification.title()}">Certification exam</h2><p><span th:text="${simulationCertification.questionCount()} + ' questions, ' + ${simulationCertification.durationMinutes()} + ' minutes, and a ' + ${simulationCertification.passPercent()} + '% passing score.'">60 questions, 90 minutes, and a 70% passing score.</span> <strong th:text="${simulation.simulationPercent()} + '% of answers are pre-filled correctly'">70% of answers are pre-filled correctly</strong>. Review each question, change answers if you like, and submit when ready.</p></div>
+        <div class="certification-details"><div><strong th:text="${simulationCertification.questionCount()}">60</strong><span>Questions</span></div><div><strong th:text="${simulationCertification.durationMinutes()} + ' min'">90 min</strong><span>Time limit</span></div><div><strong th:text="${simulationCertification.passPercent()} + '%'">70%</strong><span>Passing score</span></div></div>
+        <button class="auth-submit start-exam-link" type="button" th:if="${simulation.status() == 'READY'}" th:attr="data-start-action=@{/simulation/{id}/start(id=${simulation.id()})},data-questions=${simulationCertification.questionCount()},data-minutes=${simulationCertification.durationMinutes()},data-pass=${simulationCertification.passingScore(simulationCertification.questionCount()) + ' / ' + simulationCertification.questionCount()}">View Exam <span aria-hidden="true">→</span></button>
         <a class="auth-submit start-exam-link" th:href="@{/simulation/{id}(id=${simulation.id()})}" th:if="${simulation.status() == 'IN_PROGRESS'}">View Exam <span aria-hidden="true">→</span></a>
         <a class="auth-submit start-exam-link" th:href="@{/simulation/{id}(id=${simulation.id()})}" th:if="${simulation.status() == 'COMPLETED'}">View Result <span aria-hidden="true">→</span></a>
     </section>

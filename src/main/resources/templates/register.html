@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create account | RANKISA</title>
@@ -21,15 +22,24 @@
         <p>Create your learner account and get ready to demonstrate your skills.</p>
         <div class="auth-illustration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">AI</div><span class="orbit-node node-one">ML</span><span class="orbit-node node-two">✳</span><span class="orbit-node node-three">01</span></div>
         <div class="auth-proof"><span class="proof-icon">✓</span> One account for your certification journey</div>
+        <section class="auth-path" aria-label="Areas covered by the certifications">
+            <p class="eyebrow">A PATH THROUGH AI</p>
+            <h2>Learn the ideas. Build with confidence.</h2>
+            <div class="auth-path-items">
+                <div><span>01</span><strong>Understand AI</strong><small>ML &amp; data</small></div>
+                <div><span>02</span><strong>Explore generative AI</strong><small>Models &amp; agents</small></div>
+                <div><span>03</span><strong>Design AI systems</strong><small>Architecture &amp; responsible use</small></div>
+            </div>
+        </section>
     </section>
     <div class="home-main">
     <div th:replace="~{fragments/home-certifications :: list}"></div>
-    <section class="auth-card">
+    <section class="auth-card register-card">
         <div class="auth-card-heading"><p class="eyebrow">GET STARTED</p><h2>Create account</h2><p>Enter your name, email address, and a strong password.</p></div>
         <div class="notice notice-error" role="alert" th:if="${error}" th:text="${error}">Please check your details.</div>
         <form class="auth-form" method="post" th:action="@{/register}">
             <label for="first-name">First name</label>
-            <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="First name" maxlength="80" th:value="${firstName}" required autofocus>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="First name" maxlength="80" th:value="${firstName}" required>
             <label for="last-name">Last name</label>
             <input id="last-name" name="lastName" type="text" autocomplete="family-name" placeholder="Last name" maxlength="80" th:value="${lastName}" required>
             <label for="email">Email address</label>

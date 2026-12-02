@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Exam result details | RANKISA</title>
@@ -22,7 +23,7 @@
         <div class="exam-review-content">
             <section class="exam-review-summary">
                 <div>
-                    <p class="eyebrow">AI ENGINEER · <span th:text="${simulation.username()}">learner@rankisa.in</span></p>
+                    <p class="eyebrow"><span th:text="${certification.title()}">Certification</span> · <span th:text="${simulation.username()}">learner@rankisa.in</span></p>
                     <h1>Submitted exam result</h1>
                     <p class="result-status" th:text="${result.passed()} ? 'Passed' : 'Not passed'">Result status</p>
                 </div>

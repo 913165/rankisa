@@ -1,0 +1,782 @@
+[
+  {
+    "id": "caa-001",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Which description best matches artificial intelligence?",
+    "options": [
+      "Software that can perform tasks which usually need human judgment or perception",
+      "A faster kind of internet connection",
+      "A spreadsheet used only for accounting",
+      "The physical screen of a computer"
+    ],
+    "correctAnswer": "Software that can perform tasks which usually need human judgment or perception"
+  },
+  {
+    "id": "caa-002",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Which of these is an everyday example of AI?",
+    "options": [
+      "A music app suggesting songs similar to ones you already like",
+      "A paper notebook",
+      "A wall clock",
+      "A USB cable"
+    ],
+    "correctAnswer": "A music app suggesting songs similar to ones you already like"
+  },
+  {
+    "id": "caa-003",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Narrow AI is best described as a system that:",
+    "options": [
+      "Handles one kind of task, such as translation or image labeling",
+      "Can do every intellectual task a person can do",
+      "Works only when the computer is offline",
+      "Replaces the need for any data"
+    ],
+    "correctAnswer": "Handles one kind of task, such as translation or image labeling"
+  },
+  {
+    "id": "caa-004",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "Machine learning is a way for a computer to:",
+    "options": [
+      "Improve at a task by finding patterns in examples",
+      "Store files without using electricity",
+      "Print documents faster than a normal printer",
+      "Change its hardware while a program is running"
+    ],
+    "correctAnswer": "Improve at a task by finding patterns in examples"
+  },
+  {
+    "id": "caa-005",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "In supervised learning, each training example usually includes:",
+    "options": [
+      "An input and the correct answer for that input",
+      "Only a random number",
+      "The price of the computer",
+      "A password for the user"
+    ],
+    "correctAnswer": "An input and the correct answer for that input"
+  },
+  {
+    "id": "caa-006",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "A label in a dataset is:",
+    "options": [
+      "The known answer attached to an example",
+      "The brand name of the laptop",
+      "The color of the office walls",
+      "A backup copy of the operating system"
+    ],
+    "correctAnswer": "The known answer attached to an example"
+  },
+  {
+    "id": "caa-007",
+    "topic": "Data",
+    "level": "EASY",
+    "prompt": "Why does a machine learning model need data?",
+    "options": [
+      "It learns the patterns it will use from those examples",
+      "Data is required only to decorate the user interface",
+      "A model can learn a task with no examples at all",
+      "Data replaces the need to choose a task"
+    ],
+    "correctAnswer": "It learns the patterns it will use from those examples"
+  },
+  {
+    "id": "caa-008",
+    "topic": "Data",
+    "level": "EASY",
+    "prompt": "Which split is used to check how a model performs on examples it was not trained on?",
+    "options": [
+      "A test set",
+      "The recycle bin",
+      "The computer's clock",
+      "The printer queue"
+    ],
+    "correctAnswer": "A test set"
+  },
+  {
+    "id": "caa-009",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "Classification means the model is asked to:",
+    "options": [
+      "Choose a category, such as spam or not spam",
+      "Always output a paragraph of text",
+      "Turn the computer off",
+      "Measure the temperature of the room"
+    ],
+    "correctAnswer": "Choose a category, such as spam or not spam"
+  },
+  {
+    "id": "caa-010",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "Predicting a house price from its size is an example of:",
+    "options": [
+      "Regression, because the answer is a number",
+      "Classification, because price is a category name",
+      "Sorting emails into folders by hand",
+      "Encrypting a password"
+    ],
+    "correctAnswer": "Regression, because the answer is a number"
+  },
+  {
+    "id": "caa-011",
+    "topic": "Models",
+    "level": "EASY",
+    "prompt": "A trained model is:",
+    "options": [
+      "The result of learning, which can then make predictions on new inputs",
+      "The box the computer was shipped in",
+      "A list of employee names",
+      "The office Wi-Fi password"
+    ],
+    "correctAnswer": "The result of learning, which can then make predictions on new inputs"
+  },
+  {
+    "id": "caa-012",
+    "topic": "Models",
+    "level": "EASY",
+    "prompt": "Accuracy tells you:",
+    "options": [
+      "How often the model's answer matches the correct answer",
+      "How much the computer weighs",
+      "How many people work in the company",
+      "The font size of a document"
+    ],
+    "correctAnswer": "How often the model's answer matches the correct answer"
+  },
+  {
+    "id": "caa-013",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "A chatbot is a program that:",
+    "options": [
+      "Replies to a person in a conversation",
+      "Only prints photographs",
+      "Replaces a keyboard with a mouse",
+      "Measures internet speed"
+    ],
+    "correctAnswer": "Replies to a person in a conversation"
+  },
+  {
+    "id": "caa-014",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "A prompt is:",
+    "options": [
+      "The instruction or question a person gives to an AI system",
+      "The power button on a monitor",
+      "A type of computer virus",
+      "The serial number on a laptop"
+    ],
+    "correctAnswer": "The instruction or question a person gives to an AI system"
+  },
+  {
+    "id": "caa-015",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "A hallucination in generative AI means the system:",
+    "options": [
+      "States something that sounds confident but is not true",
+      "Turns off to save battery",
+      "Refuses every request",
+      "Prints the answer on paper automatically"
+    ],
+    "correctAnswer": "States something that sounds confident but is not true"
+  },
+  {
+    "id": "caa-016",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "Personal data used to train or test a model should be:",
+    "options": [
+      "Collected and used only with a proper legal basis and care",
+      "Posted publicly so anyone can download it",
+      "Shared with every employee by default",
+      "Stored in the subject line of an email"
+    ],
+    "correctAnswer": "Collected and used only with a proper legal basis and care"
+  },
+  {
+    "id": "caa-017",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "Bias in an AI system often starts when:",
+    "options": [
+      "The examples it learned from do not fairly represent the people it will affect",
+      "The monitor brightness is too high",
+      "The user types slowly",
+      "The model is given a name"
+    ],
+    "correctAnswer": "The examples it learned from do not fairly represent the people it will affect"
+  },
+  {
+    "id": "caa-018",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "A person should review an AI result before using it for an important decision because:",
+    "options": [
+      "The system can be wrong even when the answer looks polished",
+      "Review makes the computer slower on purpose",
+      "AI results are always secret",
+      "Review deletes the original question"
+    ],
+    "correctAnswer": "The system can be wrong even when the answer looks polished"
+  },
+  {
+    "id": "caa-019",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Which task is a better fit for a simple rules checklist than for machine learning?",
+    "options": [
+      "Rejecting a form when a required field is left blank",
+      "Recognizing dozens of animal species in photos",
+      "Translating casual speech between many languages",
+      "Recommending films from millions of viewing histories"
+    ],
+    "correctAnswer": "Rejecting a form when a required field is left blank"
+  },
+  {
+    "id": "caa-020",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "An input feature is:",
+    "options": [
+      "A piece of information the model uses, such as age or the text of a review",
+      "The logo on the company website",
+      "The name of the AI vendor only",
+      "The time zone setting of a phone"
+    ],
+    "correctAnswer": "A piece of information the model uses, such as age or the text of a review"
+  },
+  {
+    "id": "caa-021",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "Overfitting means a model:",
+    "options": [
+      "Memorizes the training examples and then does poorly on new examples",
+      "Is too small to open on a laptop",
+      "Always scores perfectly on every future example",
+      "Cannot be saved to disk"
+    ],
+    "correctAnswer": "Memorizes the training examples and then does poorly on new examples"
+  },
+  {
+    "id": "caa-022",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "Unsupervised learning is used when:",
+    "options": [
+      "The examples have no correct labels and the goal is to find groups or structure",
+      "Every example already has the final answer",
+      "The computer must be disconnected from power",
+      "The task is only to add two numbers"
+    ],
+    "correctAnswer": "The examples have no correct labels and the goal is to find groups or structure"
+  },
+  {
+    "id": "caa-023",
+    "topic": "Data",
+    "level": "INTERMEDIATE",
+    "prompt": "Why can a model that is accurate overall still be unfair?",
+    "options": [
+      "It may be accurate for one group and frequently wrong for another",
+      "Accuracy and fairness are the same measurement",
+      "Fairness depends only on the screen resolution",
+      "A high accuracy score hides every individual error by definition"
+    ],
+    "correctAnswer": "It may be accurate for one group and frequently wrong for another"
+  },
+  {
+    "id": "caa-024",
+    "topic": "Generative AI",
+    "level": "INTERMEDIATE",
+    "prompt": "Which prompt is more likely to produce a useful answer?",
+    "options": [
+      "Summarize this refund policy in five bullet points for a new support agent",
+      "Do the thing",
+      "Answer",
+      "Tell me everything about all laws in the world"
+    ],
+    "correctAnswer": "Summarize this refund policy in five bullet points for a new support agent"
+  },
+  {
+    "id": "caa-025",
+    "topic": "Generative AI",
+    "level": "INTERMEDIATE",
+    "prompt": "Before pasting a customer complaint into a public chatbot, you should:",
+    "options": [
+      "Remove names, account numbers, and other private details",
+      "Include the full card number so the answer is specific",
+      "Post the complaint on social media first",
+      "Send the customer's password with the text"
+    ],
+    "correctAnswer": "Remove names, account numbers, and other private details"
+  },
+  {
+    "id": "caa-026",
+    "topic": "Responsible AI",
+    "level": "INTERMEDIATE",
+    "prompt": "A good reason to keep a human in the loop for loan decisions is that:",
+    "options": [
+      "Someone accountable can question a harmful or unexplained rejection",
+      "Humans make automated systems unnecessary to test",
+      "A person can ignore the law if the model agrees",
+      "Human review removes the need to record why a decision was made"
+    ],
+    "correctAnswer": "Someone accountable can question a harmful or unexplained rejection"
+  },
+  {
+    "id": "caa-027",
+    "topic": "Models",
+    "level": "INTERMEDIATE",
+    "prompt": "A model trained only on photos of daytime streets may fail at night because:",
+    "options": [
+      "The new photos differ from the examples it learned from",
+      "Night photos use a different keyboard",
+      "Accuracy cannot be measured after sunset",
+      "Computers cannot store more than one image"
+    ],
+    "correctAnswer": "The new photos differ from the examples it learned from"
+  },
+  {
+    "id": "caa-028",
+    "topic": "AI fundamentals",
+    "level": "INTERMEDIATE",
+    "prompt": "Which statement about AI output is the most careful?",
+    "options": [
+      "Treat it as a draft that still needs checking against a trusted source",
+      "Treat every answer as a legal or medical fact",
+      "Assume a longer answer is always more correct",
+      "Publish it immediately if it sounds fluent"
+    ],
+    "correctAnswer": "Treat it as a draft that still needs checking against a trusted source"
+  },
+  {
+    "id": "caa-029",
+    "topic": "Data",
+    "level": "INTERMEDIATE",
+    "prompt": "Duplicate rows accidentally copied many times in a training set can:",
+    "options": [
+      "Make the model treat those repeated examples as more important than they are",
+      "Guarantee the model is fair",
+      "Remove the need for a test set",
+      "Prevent the model from making any prediction"
+    ],
+    "correctAnswer": "Make the model treat those repeated examples as more important than they are"
+  },
+  {
+    "id": "caa-030",
+    "topic": "Responsible AI",
+    "level": "INTERMEDIATE",
+    "prompt": "If an AI writing assistant invents a citation, the right next step is to:",
+    "options": [
+      "Check the source itself and remove the citation if it is not real",
+      "Keep it because invented sources are acceptable in a report",
+      "Add more invented citations so the list looks complete",
+      "Assume the citation is real because the grammar is correct"
+    ],
+    "correctAnswer": "Check the source itself and remove the citation if it is not real"
+  },
+  {
+    "id": "caa-031",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Which task is a computer vision task?",
+    "options": [
+      "Deciding whether a photo contains a stop sign",
+      "Adding a column of numbers in a calculator",
+      "Changing the desktop wallpaper by hand",
+      "Plugging in a monitor"
+    ],
+    "correctAnswer": "Deciding whether a photo contains a stop sign"
+  },
+  {
+    "id": "caa-032",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Speech recognition is used to:",
+    "options": [
+      "Turn spoken words into text",
+      "Increase the size of a hard drive",
+      "Charge a phone battery",
+      "Lock a door with a key"
+    ],
+    "correctAnswer": "Turn spoken words into text"
+  },
+  {
+    "id": "caa-033",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "Training a model means:",
+    "options": [
+      "Showing it examples so it can learn a pattern",
+      "Teaching a new employee to use email",
+      "Installing a printer driver",
+      "Deleting old files to free space"
+    ],
+    "correctAnswer": "Showing it examples so it can learn a pattern"
+  },
+  {
+    "id": "caa-034",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "A prediction is:",
+    "options": [
+      "The model's answer for a new input",
+      "The brand of keyboard attached to the computer",
+      "A backup of the operating system",
+      "The office address"
+    ],
+    "correctAnswer": "The model's answer for a new input"
+  },
+  {
+    "id": "caa-035",
+    "topic": "Data",
+    "level": "EASY",
+    "prompt": "A dataset is:",
+    "options": [
+      "A collection of examples used to teach or test a model",
+      "The plastic case around a laptop",
+      "A single password",
+      "The name of a meeting room"
+    ],
+    "correctAnswer": "A collection of examples used to teach or test a model"
+  },
+  {
+    "id": "caa-036",
+    "topic": "Data",
+    "level": "EASY",
+    "prompt": "Missing values in a dataset are a problem because:",
+    "options": [
+      "The model may learn from incomplete examples and make weaker predictions",
+      "They make the screen brighter",
+      "They automatically improve accuracy",
+      "They remove the need to label data"
+    ],
+    "correctAnswer": "The model may learn from incomplete examples and make weaker predictions"
+  },
+  {
+    "id": "caa-037",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "Generative AI can create new content such as:",
+    "options": [
+      "A draft email or a short summary",
+      "A physical laptop",
+      "Electricity for the office",
+      "A signed legal contract by itself"
+    ],
+    "correctAnswer": "A draft email or a short summary"
+  },
+  {
+    "id": "caa-038",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "A large language model works mainly with:",
+    "options": [
+      "Text, by predicting likely words from the words it has seen",
+      "Only printed photographs from a camera",
+      "The temperature of the room",
+      "The serial numbers of office chairs"
+    ],
+    "correctAnswer": "Text, by predicting likely words from the words it has seen"
+  },
+  {
+    "id": "caa-039",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "You should tell a customer when:",
+    "options": [
+      "An automated assistant, rather than a person, is answering them",
+      "The office lights are LED",
+      "The chatbot uses a blue icon",
+      "The answer contains more than one sentence"
+    ],
+    "correctAnswer": "An automated assistant, rather than a person, is answering them"
+  },
+  {
+    "id": "caa-040",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "An AI system used on job applications should be checked so it does not:",
+    "options": [
+      "Favor or reject people because of a protected characteristic",
+      "Save the applications in a folder",
+      "Show the job title to the reviewer",
+      "Allow a person to read the decision"
+    ],
+    "correctAnswer": "Favor or reject people because of a protected characteristic"
+  },
+  {
+    "id": "caa-041",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Which statement is true about AI and ordinary software?",
+    "options": [
+      "AI is a kind of software, not a different kind of computer",
+      "AI cannot run on a normal computer",
+      "Ordinary software cannot store any data",
+      "Only AI programs can be turned off"
+    ],
+    "correctAnswer": "AI is a kind of software, not a different kind of computer"
+  },
+  {
+    "id": "caa-042",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "A recommendation such as \"customers who bought this also bought\" is usually produced by:",
+    "options": [
+      "A model that learned patterns from past purchases",
+      "A person typing each suggestion by hand for every visitor",
+      "The computer's clock",
+      "The color of the Add to cart button"
+    ],
+    "correctAnswer": "A model that learned patterns from past purchases"
+  },
+  {
+    "id": "caa-043",
+    "topic": "Data",
+    "level": "EASY",
+    "prompt": "Labeling data means:",
+    "options": [
+      "Marking examples with the correct answer so a model can learn from them",
+      "Sticking a paper label on the computer",
+      "Renaming the company",
+      "Changing the screen language"
+    ],
+    "correctAnswer": "Marking examples with the correct answer so a model can learn from them"
+  },
+  {
+    "id": "caa-044",
+    "topic": "Models",
+    "level": "EASY",
+    "prompt": "If a spam filter marks a normal email as spam, that mistake is:",
+    "options": [
+      "A false positive: the filter incorrectly labels a normal email as spam",
+      "Proof that email can no longer be used",
+      "Something that cannot be counted",
+      "A hardware failure of the keyboard"
+    ],
+    "correctAnswer": "A false positive: the filter incorrectly labels a normal email as spam"
+  },
+  {
+    "id": "caa-045",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "Which use of a chatbot is appropriate for a basic work task?",
+    "options": [
+      "Asking it to turn bullet points into a first draft you will edit",
+      "Asking it to invent a customer's bank balance",
+      "Asking it to choose a medical treatment",
+      "Asking it to sign a contract for the company"
+    ],
+    "correctAnswer": "Asking it to turn bullet points into a first draft you will edit"
+  },
+  {
+    "id": "caa-046",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "A strong password should not be given to a chatbot because:",
+    "options": [
+      "The conversation may be stored and the password could be exposed",
+      "Chatbots cannot display letters",
+      "Passwords only work on paper",
+      "A chatbot deletes its own answers immediately in every product"
+    ],
+    "correctAnswer": "The conversation may be stored and the password could be exposed"
+  },
+  {
+    "id": "caa-047",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Automation and AI differ because automation:",
+    "options": [
+      "Follows fixed steps, while AI learns patterns that those steps did not list one by one",
+      "Cannot be used in an office",
+      "Always requires a camera",
+      "Is another name for a printer"
+    ],
+    "correctAnswer": "Follows fixed steps, while AI learns patterns that those steps did not list one by one"
+  },
+  {
+    "id": "caa-048",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "The output of a sentiment model for a product review is typically:",
+    "options": [
+      "A category such as positive, neutral, or negative",
+      "The customer's home address",
+      "The weight of the product box",
+      "The store's opening hours"
+    ],
+    "correctAnswer": "A category such as positive, neutral, or negative"
+  },
+  {
+    "id": "caa-049",
+    "topic": "Data",
+    "level": "EASY",
+    "prompt": "Why should training examples come from situations similar to real use?",
+    "options": [
+      "The model will be asked to handle those same kinds of situations later",
+      "Similar examples make the file smaller automatically",
+      "Real use never changes",
+      "Similarity removes the need to test the model"
+    ],
+    "correctAnswer": "The model will be asked to handle those same kinds of situations later"
+  },
+  {
+    "id": "caa-050",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "If you are unsure whether an AI answer is correct, you should:",
+    "options": [
+      "Check it against a trusted source before acting on it",
+      "Share it as a fact because it was produced quickly",
+      "Delete the question and keep the answer",
+      "Add exclamation marks to make it more reliable"
+    ],
+    "correctAnswer": "Check it against a trusted source before acting on it"
+  },
+  {
+    "id": "caa-051",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "A validation set is used to:",
+    "options": [
+      "Compare choices while building the model, before the final test",
+      "Replace the need for any training examples",
+      "Store customer passwords",
+      "Print the final report"
+    ],
+    "correctAnswer": "Compare choices while building the model, before the final test"
+  },
+  {
+    "id": "caa-052",
+    "topic": "Models",
+    "level": "INTERMEDIATE",
+    "prompt": "Underfitting means the model:",
+    "options": [
+      "Is too simple to capture the pattern, so it performs poorly even on the training examples",
+      "Has memorized every training example perfectly and fails only on new data",
+      "Cannot be given a name",
+      "Uses too many test examples by definition"
+    ],
+    "correctAnswer": "Is too simple to capture the pattern, so it performs poorly even on the training examples"
+  },
+  {
+    "id": "caa-053",
+    "topic": "Data",
+    "level": "INTERMEDIATE",
+    "prompt": "If 95 percent of training emails are not spam, a model can look accurate by:",
+    "options": [
+      "Marking almost everything as not spam and still missing most spam",
+      "Reading the emails aloud",
+      "Deleting the inbox",
+      "Refusing to make any prediction"
+    ],
+    "correctAnswer": "Marking almost everything as not spam and still missing most spam"
+  },
+  {
+    "id": "caa-054",
+    "topic": "Generative AI",
+    "level": "INTERMEDIATE",
+    "prompt": "Giving a chatbot a role, the audience, and a length limit is useful because:",
+    "options": [
+      "Those details steer the draft toward the result you actually need",
+      "The chatbot then becomes unable to make mistakes",
+      "The answer no longer needs to be read",
+      "Private data becomes safe to paste"
+    ],
+    "correctAnswer": "Those details steer the draft toward the result you actually need"
+  },
+  {
+    "id": "caa-055",
+    "topic": "Generative AI",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI summary of a meeting should be checked against the notes because it may:",
+    "options": [
+      "Omit a decision or add a point nobody said",
+      "Change the calendar of every employee automatically",
+      "Be unable to use full sentences",
+      "Always be shorter than one word"
+    ],
+    "correctAnswer": "Omit a decision or add a point nobody said"
+  },
+  {
+    "id": "caa-056",
+    "topic": "Responsible AI",
+    "level": "INTERMEDIATE",
+    "prompt": "Consent matters when collecting voice recordings because:",
+    "options": [
+      "People should know their voice will be used and for what purpose",
+      "Voice recordings cannot be stored",
+      "Consent replaces the need for accurate labels",
+      "A recording is anonymous even when it includes a name"
+    ],
+    "correctAnswer": "People should know their voice will be used and for what purpose"
+  },
+  {
+    "id": "caa-057",
+    "topic": "Responsible AI",
+    "level": "INTERMEDIATE",
+    "prompt": "A model card or short description of a model helps users because it explains:",
+    "options": [
+      "What the model is for, what data it saw, and where it may fail",
+      "The office floor plan",
+      "How to replace the computer battery",
+      "The names of every customer"
+    ],
+    "correctAnswer": "What the model is for, what data it saw, and where it may fail"
+  },
+  {
+    "id": "caa-058",
+    "topic": "Data",
+    "level": "INTERMEDIATE",
+    "prompt": "Changing a feature after the model is trained, such as recording age in months instead of years, can:",
+    "options": [
+      "Make predictions unreliable until the model is updated for the new input",
+      "Have no effect because models ignore units",
+      "Automatically double the accuracy",
+      "Remove bias from the training data"
+    ],
+    "correctAnswer": "Make predictions unreliable until the model is updated for the new input"
+  },
+  {
+    "id": "caa-059",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "Why is a single accuracy number not enough to choose a medical screening model?",
+    "options": [
+      "Missing a real case can matter much more than a false alarm, so both kinds of mistakes should be counted",
+      "Accuracy cannot be calculated for yes-or-no questions",
+      "Medical models are not allowed to be tested",
+      "A higher accuracy always means no patient is missed"
+    ],
+    "correctAnswer": "Missing a real case can matter much more than a false alarm, so both kinds of mistakes should be counted"
+  },
+  {
+    "id": "caa-060",
+    "topic": "AI fundamentals",
+    "level": "INTERMEDIATE",
+    "prompt": "A practical first step before adopting an AI tool for a team is to:",
+    "options": [
+      "Define the task, the data you are allowed to use, and how a person will check the result",
+      "Turn it on for every customer with no trial",
+      "Replace the written policy with the tool's default settings",
+      "Give it access to all passwords so answers are personalized"
+    ],
+    "correctAnswer": "Define the task, the data you are allowed to use, and how a person will check the result"
+  }
+]

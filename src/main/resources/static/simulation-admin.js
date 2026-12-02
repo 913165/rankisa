@@ -14,7 +14,7 @@
                 return;
             }
             emailInput.value = email;
-            recipient.textContent = `Choose the percentage of answers to pre-fill correctly for ${email}.`;
+            recipient.textContent = `Choose a certification exam and the percentage of answers to pre-fill correctly for ${email}.`;
             dialog.showModal();
         });
     });
