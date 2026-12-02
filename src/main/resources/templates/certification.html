@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${certification.code()} + ' | RANKISA'">Certification | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/account.css}">
+    <script th:src="@{/theme.js}" defer></script>
+</head>
+<body class="account-page pricing-page">
+<header class="topbar account-topbar">
+    <div class="topbar-start"><th:block th:if="${signedIn}"><a th:replace="~{fragments/brand :: brand(@{/dashboard}, 'RANKISA')}"></a></th:block><th:block th:unless="${signedIn}"><a th:replace="~{fragments/brand :: brand(@{/login}, 'RANKISA')}"></a></th:block><nav th:replace="~{fragments/main-nav :: mainNav}"></nav></div>
+    <div class="topbar-actions"><a class="signout-button" th:href="@{/dashboard}" th:if="${signedIn}">Dashboard</a><a class="signout-button" th:href="@{/login}" th:unless="${signedIn}">Sign in</a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></div>
+</header>
+<main class="pricing-main certification-detail">
+    <p class="eyebrow" th:text="${certification.levelLabel()}">BASIC LEVEL</p>
+    <h1 th:text="${certification.title()}">Certified AI Associate (CAA) – Basic Level</h1>
+    <p class="workspace-subtitle" th:text="${certification.summary()}">Foundational AI ideas.</p>
+    <section class="certification-card certification-detail-card">
+        <div class="certification-details">
+            <div><strong th:text="${certification.questionCount()}">60</strong><span>Questions</span></div>
+            <div><strong th:text="${certification.durationMinutes()} + ' min'">90 min</strong><span>Time limit</span></div>
+            <div><strong th:text="${certification.passPercent()} + '%'">70%</strong><span>Passing score</span></div>
+            <div><strong th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹999</strong><span>Exam fee</span></div>
+        </div>
+        <h2>What's covered</h2>
+        <ul class="covered-list">
+            <li th:each="topic : ${certification.covered()}" th:text="${topic}">Topic</li>
+        </ul>
+        <a class="guide-link" th:href="@{/pricing/{code}/guide(code=${certification.code()})}" th:download="|${certification.code()}-study-guide.pdf|">Download study guide (PDF)</a>
+        <a class="auth-submit start-exam-link" th:href="@{/dashboard}" th:if="${signedIn}">Go to dashboard <span aria-hidden="true">→</span></a>
+        <a class="auth-submit start-exam-link" th:href="@{/register}" th:unless="${signedIn}">Create account <span aria-hidden="true">→</span></a>
+    </section>
+</main>
+<footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
+</body>
+</html>

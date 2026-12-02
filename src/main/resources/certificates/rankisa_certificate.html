@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RANKISA Certificate of Achievement</title>
+<style>
+  :root{--navy:#092b59;--blue:#168bd2;--sky:#bfe9ff;--pale:#eff9ff;--gold:#d9a52b;--ink:#10294d;--royal:#1765c8}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eaf2f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+  .toolbar{display:flex;gap:10px;justify-content:center;align-items:center;padding:16px;flex-wrap:wrap}
+  .toolbar button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px 18px;font-weight:700;cursor:pointer}
+  .toolbar button.secondary{background:#fff;color:var(--navy);border:1px solid #b9d7ec}
+  .sheet{width:min(1400px,calc(100vw - 32px));aspect-ratio:1.414/1;margin:0 auto 24px;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fbfdff 58%,#eff9ff 100%);border:2px solid #c58e22;box-shadow:0 12px 40px #163c5a22}
+  .inner-border{position:absolute;inset:13px;border:1px solid #d8ad51;pointer-events:none;z-index:5}
+  .corner{position:absolute;width:55px;height:55px;border-color:var(--gold);border-style:solid;z-index:6}
+  .tl{top:13px;left:13px;border-width:2px 0 0 2px}.tr{top:13px;right:13px;border-width:2px 2px 0 0}.bl{bottom:13px;left:13px;border-width:0 0 2px 2px}.br{bottom:13px;right:13px;border-width:0 2px 2px 0}
+  .top-ribbon{position:absolute;top:-42px;left:-80px;width:560px;height:170px;background:linear-gradient(120deg,#8ddcff,#25a8e8 60%,#d9a52b 61%,#f6d77e 65%,transparent 66%);transform:rotate(-8deg);opacity:.95}
+  .side-pattern{position:absolute;right:-85px;top:300px;width:370px;height:380px;opacity:.35}
+  .side-pattern path{fill:none;stroke:#6dbde9;stroke-width:1.5}
+  .badge{position:absolute;top:5.5%;left:4.5%;width:18%;max-width:245px;z-index:3;filter:drop-shadow(0 8px 7px #17456a33)}
+  .brand{position:absolute;top:4.5%;left:24%;width:58%;text-align:center;z-index:2}
+  .certificate-logo{display:block;width:min(100%,430px);height:auto;margin:0 auto}
+  .tagline{font-size:clamp(9px,1.55vw,21px);font-weight:700;margin-top:10px;color:#142d51}
+  .tagline:before,.tagline:after{content:"";display:inline-block;width:7%;height:2px;background:var(--blue);vertical-align:middle;margin:0 14px}
+  .title{position:absolute;top:22%;left:22%;width:68%;text-align:center;z-index:2}
+  .title h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,6.1vw,86px);font-weight:400;letter-spacing:2px;line-height:1;margin:0;color:#071f43}
+  .subtitle{display:inline-block;margin-top:12px;padding:8px 48px;background:linear-gradient(100deg,#2ca9e8,#0866b3);color:white;font-size:clamp(13px,2.3vw,30px);letter-spacing:clamp(2px,.55vw,8px);font-weight:700;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
+  .presented{position:absolute;top:41%;left:22%;width:68%;text-align:center;font-size:clamp(13px,2.35vw,32px);z-index:2}
+  .recipient{position:absolute;top:48%;left:22%;width:68%;padding:0 2%;text-align:center;font-family:Georgia,serif;font-weight:bold;font-size:clamp(22px,3.2vw,46px);line-height:1.1;overflow-wrap:anywhere;color:#1762c2;z-index:2}
+  .rule{position:absolute;top:57%;left:28%;width:62%;height:3px;background:linear-gradient(90deg,#d69b24,#f6d77e,#d69b24);z-index:2}
+  .completion{position:absolute;top:59.5%;left:22%;width:68%;text-align:center;font-size:clamp(13px,2.2vw,29px);z-index:2}
+  .course{position:absolute;top:63%;left:28%;width:61%;padding:8px 12px;text-align:center;border:3px solid var(--gold);background:linear-gradient(90deg,#dff4ff,#fff,#dff4ff);font-size:clamp(15px,2.35vw,32px);line-height:1.12;font-weight:800;color:#092b59;overflow-wrap:anywhere;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);z-index:2}
+  .meta{position:absolute;left:9%;bottom:14%;font-size:clamp(11px,1.75vw,23px);font-weight:700;line-height:2.1;z-index:3}
+  .meta .line{display:inline-block;width:clamp(90px,16vw,220px);border-bottom:1.5px solid var(--navy);margin-left:12px;vertical-align:middle}
+  .seal{position:absolute;left:50%;bottom:7.8%;transform:translateX(-50%);width:15%;max-width:185px;z-index:2}
+  .authority{position:absolute;right:9%;bottom:14%;text-align:center;font-size:clamp(12px,1.9vw,25px);z-index:3}
+  .authority strong{display:block;font-size:1.35em;border-bottom:2px solid var(--gold);padding:0 20px 5px}
+  .waves{position:absolute;left:0;bottom:0;width:100%;height:18%;z-index:1}
+  .waves svg{width:100%;height:100%;display:block}
+  @media print{
+    @page{size:A4 landscape;margin:0}
+    body{background:#fff}.toolbar{display:none}.sheet{width:297mm;height:210mm;aspect-ratio:auto;margin:0;border:1.5mm solid #c58e22;box-shadow:none;break-inside:avoid}
+    .certificate-logo{width:95mm}.tagline{font-size:4mm}
+    .title h1{font-size:22mm}.subtitle{font-size:5.5mm}
+    .presented{font-size:5.2mm}.recipient{font-size:10mm}
+    .completion{font-size:4.8mm}.course{font-size:7.5mm;line-height:1.12;padding:2mm 3mm}
+    .meta{font-size:4mm}.meta .line{width:40mm}
+    .seal{width:15%;max-width:185px}
+    .authority{font-size:4.5mm}
+  }
+  @media(max-width:650px){.sheet{width:calc(100vw - 12px)}.tagline:before,.tagline:after{margin:0 5px}.subtitle{padding:5px 20px}.course{padding:6px}.meta{bottom:13%}.authority{bottom:13%}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+<main class="sheet" id="certificate">
+  <div class="top-ribbon"></div>
+  <div class="inner-border"></div><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <svg class="side-pattern" viewBox="0 0 370 380" aria-hidden="true">
+    <path d="M0 60 Q150 -20 370 90 M0 78 Q150 -2 370 108 M0 96 Q150 16 370 126 M0 114 Q150 34 370 144 M0 132 Q150 52 370 162 M0 150 Q150 70 370 180 M0 168 Q150 88 370 198 M0 186 Q150 106 370 216 M0 204 Q150 124 370 234 M0 222 Q150 142 370 252 M0 240 Q150 160 370 270 M0 258 Q150 178 370 288 M0 276 Q150 196 370 306"/>
+  </svg>
+  <!-- Original hexagonal certification emblem -->
+  <svg class="badge" viewBox="0 0 250 310" role="img" aria-label="Certified Professional badge">
+    <defs><linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#d69b22"/><stop offset="1" stop-color="#fff0a8"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123e73"/><stop offset="1" stop-color="#061c42"/></linearGradient></defs>
+    <path d="M67 205 L42 298 L99 267 L123 307 L139 210Z" fill="#087fc3" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M128 207 L150 307 L177 267 L222 294 L194 204Z" fill="#07599b" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M125 8 L218 62 L218 164 L125 220 L32 164 L32 62Z" fill="url(#gold)"/>
+    <path d="M125 20 L207 68 L207 157 L125 207 L43 157 L43 68Z" fill="url(#blue)" stroke="#fff0a8" stroke-width="3"/>
+    <path d="M125 37 L192 76 L192 149 L125 188 L58 149 L58 76Z" fill="none" stroke="#d9a52b" stroke-width="2"/>
+    <path d="M82 135 Q66 104 91 76 M168 135 Q184 104 159 76" fill="none" stroke="#f4c64f" stroke-width="3"/>
+    <path d="M78 129 l-12 -5 m18 -8 l-12 -7 m20 -7 l-10 -9 M172 129 l12 -5 m-18 -8 l12 -7 m-20 -7 l10 -9" stroke="#f4c64f" stroke-width="3" fill="none"/>
+    <text x="125" y="91" text-anchor="middle" font-size="31" fill="#ffdc65">★</text>
+    <text x="125" y="117" text-anchor="middle" font-size="16" font-weight="bold" fill="white">CERTIFIED</text>
+    <text x="125" y="138" text-anchor="middle" font-size="16" font-weight="bold" fill="white">PROFESSIONAL</text>
+    <text x="125" y="169" text-anchor="middle" font-size="17" fill="#ffdc65">★★★</text>
+  </svg>
+  <header class="brand">
+    <img class="certificate-logo" src="/rankisa_logo.svg" alt="RANKISA">
+    <div class="tagline">Reliable Assessment of Knowledge, Intelligence, Skills &amp; Achievement</div>
+  </header>
+  <section class="title"><h1>CERTIFICATE</h1><div class="subtitle">OF ACHIEVEMENT</div></section>
+  <div class="presented">This certificate is proudly presented by RANKISA to</div>
+  <div class="recipient" id="recipient">[ Your Name ]</div>
+  <div class="rule"></div>
+  <div class="completion">for successfully completing the certification examination</div>
+  <div class="course" id="course">AI Foundations Certification</div>
+  <div class="meta">Date <span class="line" id="date"></span><br>Certificate ID <span class="line" id="certificateId"></span></div>
+  <svg class="seal" viewBox="0 0 220 160" role="img" aria-label="Graduation emblem">
+    <g fill="none" stroke="#d9a52b" stroke-width="4"><path d="M45 137 C8 105 20 46 64 15 M55 143 C22 117 34 61 72 28 M175 137 C212 105 200 46 156 15 M165 143 C198 117 186 61 148 28"/></g>
+    <g fill="#d9a52b"><ellipse cx="43" cy="111" rx="6" ry="13" transform="rotate(-45 43 111)"/><ellipse cx="35" cy="91" rx="6" ry="12" transform="rotate(-35 35 91)"/><ellipse cx="39" cy="70" rx="6" ry="12" transform="rotate(-20 39 70)"/><ellipse cx="51" cy="49" rx="6" ry="12" transform="rotate(20 51 49)"/><ellipse cx="65" cy="31" rx="6" ry="12" transform="rotate(35 65 31)"/><ellipse cx="177" cy="111" rx="6" ry="13" transform="rotate(45 177 111)"/><ellipse cx="185" cy="91" rx="6" ry="12" transform="rotate(35 185 91)"/><ellipse cx="181" cy="70" rx="6" ry="12" transform="rotate(20 181 70)"/><ellipse cx="169" cy="49" rx="6" ry="12" transform="rotate(-20 169 49)"/><ellipse cx="155" cy="31" rx="6" ry="12" transform="rotate(-35 155 31)"/></g>
+    <path d="M62 56 L110 38 L158 56 L110 75Z" fill="#0b3a70" stroke="#d9a52b" stroke-width="2"/><path d="M80 64 V88 Q110 111 140 88 V64 L110 82Z" fill="#126eb1"/><path d="M158 56 V91" stroke="#d9a52b" stroke-width="3"/><circle cx="158" cy="95" r="4" fill="#d9a52b"/>
+    <text x="110" y="132" text-anchor="middle" font-size="20" fill="#d9a52b">★★★</text>
+  </svg>
+  <div class="authority"><strong>RANKISA</strong>Certification Authority</div>
+  <div class="waves"><svg viewBox="0 0 1400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38 C250 160 450 45 700 105 S1120 155 1400 20 V180 H0Z" fill="#bceaff"/><path d="M0 72 C260 175 430 75 700 120 S1120 175 1400 55 V180 H0Z" fill="#168bd2"/><path d="M0 115 C250 185 480 95 700 140 S1130 185 1400 95 V180 H0Z" fill="#07599b"/><path d="M0 35 C250 150 450 38 700 98 S1120 150 1400 18" fill="none" stroke="#f1c75d" stroke-width="7"/></svg></div>
+</main>
+<script>
+  // Replace these sample values with values from your application when generating a certificate.
+  const params = new URLSearchParams(location.search);
+  const fields = {name:'recipient', course:'course', date:'date', id:'certificateId'};
+  for (const [param, elementId] of Object.entries(fields)) {
+    const value = params.get(param);
+    if (value) document.getElementById(elementId).textContent = param === 'name' ? `[ ${value} ]` : value;
+  }
+</script>
+</body>
+</html>

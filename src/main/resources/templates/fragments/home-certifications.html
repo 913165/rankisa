@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="list" class="home-certifications">
+    <div class="home-cert-heading">
+        <p class="eyebrow">CERTIFICATIONS</p>
+        <h2>Explore our certifications</h2>
+    </div>
+    <div class="home-cert-list">
+    <article class="home-cert" th:each="certification : ${certifications}">
+        <div>
+            <p class="eyebrow" th:text="${certification.levelLabel()}">BASIC LEVEL</p>
+            <h3 th:text="${certification.title()}">Certified AI Associate (CAA) – Basic Level</h3>
+            <p th:text="${certification.summary()}">Foundational AI ideas.</p>
+        </div>
+        <dl>
+            <div><dt>Questions</dt><dd th:text="${certification.questionCount()}">60</dd></div>
+            <div><dt>Time</dt><dd th:text="${certification.durationMinutes()} + ' min'">90 min</dd></div>
+            <div><dt>Pass</dt><dd th:text="${certification.passPercent()} + '%'">70%</dd></div>
+            <div><dt>Fee</dt><dd th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹999</dd></div>
+        </dl>
+        <a th:href="@{/pricing/{code}(code=${certification.code()})}">View certification <span aria-hidden="true">→</span></a>
+    </article>
+    </div>
+</div>
+</body>
+</html>

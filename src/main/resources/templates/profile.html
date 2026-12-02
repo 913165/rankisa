@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit profile | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/account.css}">
+    <script th:src="@{/theme.js}" defer></script>
+</head>
+<body class="workspace-page">
+<header class="topbar workspace-topbar">
+    <div class="topbar-start"><a th:replace="~{fragments/brand :: brand(@{/dashboard}, 'RANKISA')}"></a><nav th:replace="~{fragments/main-nav :: mainNav}"></nav></div>
+    <div class="workspace-actions"><a class="profile-link" th:href="@{/dashboard}">Dashboard</a><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button><form method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form></div>
+</header>
+<main class="profile-main">
+    <p class="eyebrow">ACCOUNT SETTINGS</p>
+    <h1>Edit your profile</h1>
+    <p class="workspace-subtitle">Your name will appear on certificates you earn.</p>
+    <section class="auth-card profile-card">
+        <div class="notice notice-success" role="status" th:if="${param.updated != null}">Your profile has been updated.</div>
+        <div class="notice notice-error" role="alert" th:if="${error}" th:text="${error}">Please check your details.</div>
+        <form class="auth-form" method="post" th:action="@{/profile}">
+            <label for="first-name">First name</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" maxlength="80" th:value="${firstName}" required autofocus>
+            <label for="last-name">Last name</label>
+            <input id="last-name" name="lastName" type="text" autocomplete="family-name" maxlength="80" th:value="${lastName}" required>
+            <label for="email">Email address</label>
+            <input id="email" type="email" th:value="${email}" readonly>
+            <button class="auth-submit" type="submit">Save changes <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
+</body>
+</html>

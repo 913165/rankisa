@@ -1,0 +1,782 @@
+[
+  {
+    "id": "caia-001",
+    "topic": "Enterprise AI architecture",
+    "level": "EASY",
+    "prompt": "Enterprise AI architecture is mainly concerned with:",
+    "options": [
+      "How AI capabilities fit into the systems, data, and teams of an organization",
+      "Choosing the color of a chatbot icon",
+      "Replacing every business process with a single prompt",
+      "Storing passwords in the model weights"
+    ],
+    "correctAnswer": "How AI capabilities fit into the systems, data, and teams of an organization"
+  },
+  {
+    "id": "caia-002",
+    "topic": "Advanced LLM orchestration",
+    "level": "EASY",
+    "prompt": "LLM orchestration means:",
+    "options": [
+      "Coordinating model calls, tools, and steps so a larger task can be completed",
+      "Training a new foundation model from scratch for every request",
+      "Turning off logging in production",
+      "Sending the same prompt to one model with no surrounding system"
+    ],
+    "correctAnswer": "Coordinating model calls, tools, and steps so a larger task can be completed"
+  },
+  {
+    "id": "caia-003",
+    "topic": "Agentic AI systems",
+    "level": "EASY",
+    "prompt": "An AI agent differs from a single prompt completion because the agent can:",
+    "options": [
+      "Choose next steps and use tools while working toward a goal",
+      "Only return the first sentence of a document",
+      "Run without any input or goal",
+      "Guarantee that every action is correct"
+    ],
+    "correctAnswer": "Choose next steps and use tools while working toward a goal"
+  },
+  {
+    "id": "caia-004",
+    "topic": "Enterprise RAG",
+    "level": "EASY",
+    "prompt": "Retrieval-augmented generation answers a question by:",
+    "options": [
+      "Fetching relevant source material and then asking the model to use it",
+      "Ignoring company documents and relying only on model memory",
+      "Copying the user's question into a database with no model",
+      "Deleting the source documents after the first answer"
+    ],
+    "correctAnswer": "Fetching relevant source material and then asking the model to use it"
+  },
+  {
+    "id": "caia-005",
+    "topic": "GraphRAG",
+    "level": "EASY",
+    "prompt": "GraphRAG adds which structure to retrieval?",
+    "options": [
+      "A knowledge graph of entities and their relationships",
+      "A second password for each user",
+      "A requirement that the model never cites sources",
+      "A ban on using documents longer than one sentence"
+    ],
+    "correctAnswer": "A knowledge graph of entities and their relationships"
+  },
+  {
+    "id": "caia-006",
+    "topic": "Multi-agent architecture",
+    "level": "EASY",
+    "prompt": "A multi-agent system uses:",
+    "options": [
+      "More than one agent, often with different roles, to complete work",
+      "Exactly one prompt and no tools",
+      "Only human operators and no software",
+      "A single shared password for every agent"
+    ],
+    "correctAnswer": "More than one agent, often with different roles, to complete work"
+  },
+  {
+    "id": "caia-007",
+    "topic": "AI infrastructure and scalability",
+    "level": "EASY",
+    "prompt": "A scalable AI service is designed to:",
+    "options": [
+      "Handle more requests or larger workloads without a full redesign",
+      "Serve only one user at a time forever",
+      "Store every prompt in the browser only",
+      "Avoid monitoring because monitoring slows every system"
+    ],
+    "correctAnswer": "Handle more requests or larger workloads without a full redesign"
+  },
+  {
+    "id": "caia-008",
+    "topic": "AI security and governance",
+    "level": "EASY",
+    "prompt": "AI governance is the set of rules for:",
+    "options": [
+      "Who may use a system, for what purpose, and how risk is reviewed",
+      "Which font the model prefers",
+      "How fast a laptop fan should spin",
+      "Removing all human review from high-impact decisions"
+    ],
+    "correctAnswer": "Who may use a system, for what purpose, and how risk is reviewed"
+  },
+  {
+    "id": "caia-009",
+    "topic": "Production AI strategy",
+    "level": "EASY",
+    "prompt": "A production AI system is one that:",
+    "options": [
+      "Serves real users and is monitored, owned, and supported",
+      "Exists only as a slide in a strategy deck",
+      "Runs once on a laptop and is never measured",
+      "Has no owner after launch"
+    ],
+    "correctAnswer": "Serves real users and is monitored, owned, and supported"
+  },
+  {
+    "id": "caia-010",
+    "topic": "AI security and governance",
+    "level": "EASY",
+    "prompt": "A model endpoint should require authentication so that:",
+    "options": [
+      "Only approved callers can send prompts and consume the service",
+      "The model becomes unable to make mistakes",
+      "Source documents no longer need access control",
+      "Every anonymous visitor can change the system prompt"
+    ],
+    "correctAnswer": "Only approved callers can send prompts and consume the service"
+  },
+  {
+    "id": "caia-011",
+    "topic": "Enterprise AI architecture",
+    "level": "INTERMEDIATE",
+    "prompt": "A reference architecture for enterprise AI should name:",
+    "options": [
+      "The data sources, model services, orchestration, security boundaries, and human review points",
+      "Only the vendor logo",
+      "The personal goals of one engineer",
+      "A single prompt that covers every department"
+    ],
+    "correctAnswer": "The data sources, model services, orchestration, security boundaries, and human review points"
+  },
+  {
+    "id": "caia-012",
+    "topic": "Enterprise AI architecture",
+    "level": "INTERMEDIATE",
+    "prompt": "Putting a gateway in front of model providers helps an enterprise:",
+    "options": [
+      "Apply shared authentication, quotas, logging, and routing in one place",
+      "Hide usage so nobody can audit it",
+      "Remove the need for data-retention rules",
+      "Force every team to call a different private key from the browser"
+    ],
+    "correctAnswer": "Apply shared authentication, quotas, logging, and routing in one place"
+  },
+  {
+    "id": "caia-013",
+    "topic": "Advanced LLM orchestration",
+    "level": "INTERMEDIATE",
+    "prompt": "A workflow that classifies a request and then calls a specialist prompt is an example of:",
+    "options": [
+      "Routing inside an orchestrated LLM system",
+      "Training a new base model",
+      "Disabling retrieval",
+      "Storing embeddings in the user interface only"
+    ],
+    "correctAnswer": "Routing inside an orchestrated LLM system"
+  },
+  {
+    "id": "caia-014",
+    "topic": "Advanced LLM orchestration",
+    "level": "INTERMEDIATE",
+    "prompt": "Why should an orchestrator limit the number of tool calls an agent may make?",
+    "options": [
+      "A runaway loop can raise cost and latency and still fail to finish",
+      "Tools become more accurate when they are called without limit",
+      "Limits make the system prompt unnecessary",
+      "Unlimited calls are required for audit logs"
+    ],
+    "correctAnswer": "A runaway loop can raise cost and latency and still fail to finish"
+  },
+  {
+    "id": "caia-015",
+    "topic": "Agentic AI systems",
+    "level": "INTERMEDIATE",
+    "prompt": "Before an agent is allowed to send an email or change a record, a sound design is to:",
+    "options": [
+      "Require a policy check and, for risky actions, a human approval",
+      "Let the agent use any credential it can find",
+      "Skip logging so the action stays fast",
+      "Assume the model will never choose a harmful action"
+    ],
+    "correctAnswer": "Require a policy check and, for risky actions, a human approval"
+  },
+  {
+    "id": "caia-016",
+    "topic": "Agentic AI systems",
+    "level": "INTERMEDIATE",
+    "prompt": "Tool descriptions given to an agent should be:",
+    "options": [
+      "Precise about inputs, outputs, and what the tool is allowed to do",
+      "Empty, so the agent invents how to call them",
+      "Hidden from the developers who operate the system",
+      "The same text as the company privacy policy"
+    ],
+    "correctAnswer": "Precise about inputs, outputs, and what the tool is allowed to do"
+  },
+  {
+    "id": "caia-017",
+    "topic": "Enterprise RAG",
+    "level": "INTERMEDIATE",
+    "prompt": "Chunking documents for retrieval is a tradeoff because:",
+    "options": [
+      "Chunks that are too small lose context, and chunks that are too large dilute the match",
+      "Chunk size has no effect on what is retrieved",
+      "Larger chunks always reduce latency to zero",
+      "Only one chunk size works for every language and document"
+    ],
+    "correctAnswer": "Chunks that are too small lose context, and chunks that are too large dilute the match"
+  },
+  {
+    "id": "caia-018",
+    "topic": "Enterprise RAG",
+    "level": "INTERMEDIATE",
+    "prompt": "A RAG answer should cite its sources so that:",
+    "options": [
+      "A reviewer can check the claim against the retrieved document",
+      "The citation replaces the need for access control",
+      "The model is no longer allowed to refuse a question",
+      "The index can be deleted after every answer"
+    ],
+    "correctAnswer": "A reviewer can check the claim against the retrieved document"
+  },
+  {
+    "id": "caia-019",
+    "topic": "GraphRAG",
+    "level": "INTERMEDIATE",
+    "prompt": "GraphRAG is a better fit than plain chunk search when the question:",
+    "options": [
+      "Depends on relationships across many entities, not one local passage",
+      "Can be answered from a single sentence with no links",
+      "Asks only for the current time",
+      "Must avoid using any enterprise data"
+    ],
+    "correctAnswer": "Depends on relationships across many entities, not one local passage"
+  },
+  {
+    "id": "caia-020",
+    "topic": "GraphRAG",
+    "level": "INTERMEDIATE",
+    "prompt": "A knowledge graph used for GraphRAG becomes stale when:",
+    "options": [
+      "Source systems change and the graph is not updated to match",
+      "The graph stores the names of entities",
+      "Users ask questions during business hours",
+      "The model is instructed to cite a source"
+    ],
+    "correctAnswer": "Source systems change and the graph is not updated to match"
+  },
+  {
+    "id": "caia-021",
+    "topic": "Multi-agent architecture",
+    "level": "INTERMEDIATE",
+    "prompt": "A planner agent and a reviewer agent are separated so that:",
+    "options": [
+      "The reviewer can check the plan against policy before work proceeds",
+      "Neither agent needs a defined role",
+      "The system can skip all logs",
+      "Both agents must share the same unrestricted credentials"
+    ],
+    "correctAnswer": "The reviewer can check the plan against policy before work proceeds"
+  },
+  {
+    "id": "caia-022",
+    "topic": "Multi-agent architecture",
+    "level": "INTERMEDIATE",
+    "prompt": "Handing work between agents needs a shared contract that includes:",
+    "options": [
+      "The task state, the expected output, and which agent owns the next step",
+      "Only a friendly greeting",
+      "The private keys of every downstream system",
+      "A ban on recording failures"
+    ],
+    "correctAnswer": "The task state, the expected output, and which agent owns the next step"
+  },
+  {
+    "id": "caia-023",
+    "topic": "AI infrastructure and scalability",
+    "level": "INTERMEDIATE",
+    "prompt": "Caching repeated retrieval or model results is useful when:",
+    "options": [
+      "The same approved request is common and a fresh call would add cost and latency",
+      "Every request must bypass all previous answers even if identical",
+      "The cache is allowed to store secrets in a public bucket",
+      "Caching removes the need to invalidate stale data"
+    ],
+    "correctAnswer": "The same approved request is common and a fresh call would add cost and latency"
+  },
+  {
+    "id": "caia-024",
+    "topic": "AI infrastructure and scalability",
+    "level": "INTERMEDIATE",
+    "prompt": "A queue between the user request and a slow model job helps because:",
+    "options": [
+      "Bursts can be absorbed and workers can be scaled without dropping the request",
+      "Queues make model output impossible to trace",
+      "The user must wait with an open connection forever",
+      "Failed jobs are deleted with no retry or record"
+    ],
+    "correctAnswer": "Bursts can be absorbed and workers can be scaled without dropping the request"
+  },
+  {
+    "id": "caia-025",
+    "topic": "AI security and governance",
+    "level": "INTERMEDIATE",
+    "prompt": "Prompt injection is a risk in an enterprise assistant because:",
+    "options": [
+      "Untrusted text can try to override instructions or exfiltrate data through a tool",
+      "It only changes the font of the answer",
+      "It cannot occur if the model is large",
+      "Retrieved documents are always trusted more than the system prompt"
+    ],
+    "correctAnswer": "Untrusted text can try to override instructions or exfiltrate data through a tool"
+  },
+  {
+    "id": "caia-026",
+    "topic": "AI security and governance",
+    "level": "INTERMEDIATE",
+    "prompt": "An evaluation set for a production assistant should be owned and updated so that:",
+    "options": [
+      "Changes to prompts, models, or indexes can be checked against known cases",
+      "Nobody can tell whether a release got worse",
+      "The set is rebuilt from live customer secrets",
+      "Each team uses a different definition of a correct answer with no record"
+    ],
+    "correctAnswer": "Changes to prompts, models, or indexes can be checked against known cases"
+  },
+  {
+    "id": "caia-027",
+    "topic": "Production AI strategy",
+    "level": "INTERMEDIATE",
+    "prompt": "A production AI roadmap should start from:",
+    "options": [
+      "A business outcome, the data you may use, and how success will be measured",
+      "The newest model name, with no user or metric",
+      "A commitment to automate every decision on day one",
+      "A ban on talking to the teams who own the process"
+    ],
+    "correctAnswer": "A business outcome, the data you may use, and how success will be measured"
+  },
+  {
+    "id": "caia-028",
+    "topic": "Production AI strategy",
+    "level": "INTERMEDIATE",
+    "prompt": "A fallback path belongs in the design when:",
+    "options": [
+      "The model or a dependency can fail and the user still needs a safe next step",
+      "The model has never failed in a demo",
+      "Fallback paths make monitoring illegal",
+      "The only acceptable behavior is to invent an answer"
+    ],
+    "correctAnswer": "The model or a dependency can fail and the user still needs a safe next step"
+  },
+  {
+    "id": "caia-029",
+    "topic": "Enterprise RAG",
+    "level": "INTERMEDIATE",
+    "prompt": "Access control in enterprise RAG must be applied:",
+    "options": [
+      "At retrieval time, so a user cannot receive a chunk they are not allowed to read",
+      "Only in the marketing page that describes the product",
+      "After the answer is emailed to everyone",
+      "By asking the model to forget restricted text it has already seen"
+    ],
+    "correctAnswer": "At retrieval time, so a user cannot receive a chunk they are not allowed to read"
+  },
+  {
+    "id": "caia-030",
+    "topic": "Advanced LLM orchestration",
+    "level": "INTERMEDIATE",
+    "prompt": "Structured output from a model is preferred in an orchestrated flow when:",
+    "options": [
+      "The next step is software that must read fields, not free-form prose",
+      "A human will read a poem and nothing else consumes the result",
+      "The schema should change on every call with no validation",
+      "Invalid JSON should be passed straight into a payment tool"
+    ],
+    "correctAnswer": "The next step is software that must read fields, not free-form prose"
+  },
+  {
+    "id": "caia-031",
+    "topic": "Enterprise AI architecture",
+    "level": "ADVANCED",
+    "prompt": "An architect chooses a shared AI platform instead of a model call inside each product when:",
+    "options": [
+      "Many products need the same controls for identity, data handling, evaluation, and cost",
+      "Each product must be unable to reuse any component",
+      "Central logging would violate an explicit decision to have no audit trail",
+      "There is only one prototype and no plan to operate it"
+    ],
+    "correctAnswer": "Many products need the same controls for identity, data handling, evaluation, and cost"
+  },
+  {
+    "id": "caia-032",
+    "topic": "Enterprise AI architecture",
+    "level": "ADVANCED",
+    "prompt": "The main risk of letting every application embed its own copy of a vector index is:",
+    "options": [
+      "Access rules and document freshness diverge, so answers disagree and leaks are harder to close",
+      "Indexes cannot store text",
+      "A shared index is always slower for one small team",
+      "Duplicate indexes remove the need for embeddings"
+    ],
+    "correctAnswer": "Access rules and document freshness diverge, so answers disagree and leaks are harder to close"
+  },
+  {
+    "id": "caia-033",
+    "topic": "Enterprise AI architecture",
+    "level": "ADVANCED",
+    "prompt": "A bounded context for an AI capability should align with:",
+    "options": [
+      "The business domain that owns the data and the decision the model supports",
+      "Whichever team purchased the first GPU",
+      "A single global prompt used by finance, clinical, and legal systems",
+      "The physical location of the office kitchen"
+    ],
+    "correctAnswer": "The business domain that owns the data and the decision the model supports"
+  },
+  {
+    "id": "caia-034",
+    "topic": "Advanced LLM orchestration",
+    "level": "ADVANCED",
+    "prompt": "When a long task is split across several model calls, the orchestrator should persist:",
+    "options": [
+      "The step state and inputs so a failure can resume or be explained",
+      "Nothing, because retries should start from a blank context every time",
+      "Only the final sentence, even if earlier tool results mattered",
+      "The user's credentials in the prompt log"
+    ],
+    "correctAnswer": "The step state and inputs so a failure can resume or be explained"
+  },
+  {
+    "id": "caia-035",
+    "topic": "Advanced LLM orchestration",
+    "level": "ADVANCED",
+    "prompt": "A model router that sends easy requests to a smaller model and hard ones to a larger model must also:",
+    "options": [
+      "Measure quality by route, or cheap routes can silently degrade important answers",
+      "Hide the chosen model from all metrics",
+      "Use the larger model for health checks only",
+      "Skip evaluation because the router is deterministic"
+    ],
+    "correctAnswer": "Measure quality by route, or cheap routes can silently degrade important answers"
+  },
+  {
+    "id": "caia-036",
+    "topic": "Advanced LLM orchestration",
+    "level": "ADVANCED",
+    "prompt": "Idempotency matters for an orchestrated tool call that charges a customer because:",
+    "options": [
+      "A retry after a timeout must not create a second charge",
+      "Idempotency keys make the model more creative",
+      "Payment tools should be called inside the prompt with no record",
+      "A second charge is the standard way to confirm success"
+    ],
+    "correctAnswer": "A retry after a timeout must not create a second charge"
+  },
+  {
+    "id": "caia-037",
+    "topic": "Agentic AI systems",
+    "level": "ADVANCED",
+    "prompt": "Giving an agent a broad shell tool in production is dangerous mainly because:",
+    "options": [
+      "The agent can be steered into commands that read secrets or change systems outside the task",
+      "Shell tools cannot be logged",
+      "Agents are unable to call any tool more than once",
+      "A shell can only print the system prompt"
+    ],
+    "correctAnswer": "The agent can be steered into commands that read secrets or change systems outside the task"
+  },
+  {
+    "id": "caia-038",
+    "topic": "Agentic AI systems",
+    "level": "ADVANCED",
+    "prompt": "A sound permission model for agent tools is:",
+    "options": [
+      "Least privilege per task, with separate credentials and an allow-list of actions",
+      "One administrator token shared by every agent and user",
+      "Credentials pasted into the system prompt so they are easy to find",
+      "Write access to production on every read-only question"
+    ],
+    "correctAnswer": "Least privilege per task, with separate credentials and an allow-list of actions"
+  },
+  {
+    "id": "caia-039",
+    "topic": "Agentic AI systems",
+    "level": "ADVANCED",
+    "prompt": "An agent memory store should not keep raw secrets because:",
+    "options": [
+      "Later turns, logs, or another user session may surface them outside the original purpose",
+      "Memory can only store images",
+      "Secrets improve retrieval accuracy for every tenant",
+      "Encryption is impossible for text"
+    ],
+    "correctAnswer": "Later turns, logs, or another user session may surface them outside the original purpose"
+  },
+  {
+    "id": "caia-040",
+    "topic": "Agentic AI systems",
+    "level": "ADVANCED",
+    "prompt": "Stopping an agent when its plan no longer matches the user goal prevents:",
+    "options": [
+      "Continued tool use that optimizes a drifted objective",
+      "The user from reading the final answer",
+      "Any record of why the agent stopped",
+      "Use of a cheaper model on a later day"
+    ],
+    "correctAnswer": "Continued tool use that optimizes a drifted objective"
+  },
+  {
+    "id": "caia-041",
+    "topic": "Enterprise RAG",
+    "level": "ADVANCED",
+    "prompt": "Hybrid retrieval combines keyword and vector search because:",
+    "options": [
+      "Exact identifiers and paraphrased meaning fail in different cases, and together they miss fewer sources",
+      "Keyword search cannot run beside a vector index",
+      "Vectors replace the need for document permissions",
+      "Two retrievers double the license cost and nothing else"
+    ],
+    "correctAnswer": "Exact identifiers and paraphrased meaning fail in different cases, and together they miss fewer sources"
+  },
+  {
+    "id": "caia-042",
+    "topic": "Enterprise RAG",
+    "level": "ADVANCED",
+    "prompt": "If the retriever returns no sufficiently relevant context, the system should:",
+    "options": [
+      "Say it cannot answer from the approved sources instead of filling the gap from model memory",
+      "Invent a policy and cite a document that was not retrieved",
+      "Lower the threshold until any chunk is accepted",
+      "Ask a different tenant's index without an access check"
+    ],
+    "correctAnswer": "Say it cannot answer from the approved sources instead of filling the gap from model memory"
+  },
+  {
+    "id": "caia-043",
+    "topic": "Enterprise RAG",
+    "level": "ADVANCED",
+    "prompt": "Re-indexing must be tied to the source-of-record change feed because:",
+    "options": [
+      "Otherwise deleted or updated policies remain searchable and can be cited as current",
+      "A nightly full copy is illegal in every database",
+      "Embeddings never change when the text changes",
+      "The change feed replaces access control"
+    ],
+    "correctAnswer": "Otherwise deleted or updated policies remain searchable and can be cited as current"
+  },
+  {
+    "id": "caia-044",
+    "topic": "Enterprise RAG",
+    "level": "ADVANCED",
+    "prompt": "Tenant isolation for a multi-customer RAG platform fails if:",
+    "options": [
+      "Embeddings, caches, or prompts from one tenant can be read while serving another",
+      "Each tenant has a separate index and a separate cache key",
+      "Queries are filtered by tenant before retrieval",
+      "Logs redact document text and tenant identifiers"
+    ],
+    "correctAnswer": "Embeddings, caches, or prompts from one tenant can be read while serving another"
+  },
+  {
+    "id": "caia-045",
+    "topic": "GraphRAG",
+    "level": "ADVANCED",
+    "prompt": "An architect adds GraphRAG on top of chunk retrieval when:",
+    "options": [
+      "Questions need multi-hop facts, such as which supplier is linked to a delayed contract",
+      "Every answer is a single glossary definition",
+      "The organization has no entities that refer to each other",
+      "The graph would be built and then never queried"
+    ],
+    "correctAnswer": "Questions need multi-hop facts, such as which supplier is linked to a delayed contract"
+  },
+  {
+    "id": "caia-046",
+    "topic": "GraphRAG",
+    "level": "ADVANCED",
+    "prompt": "Entity resolution is required before GraphRAG is trustworthy because:",
+    "options": [
+      "The same real-world thing may appear under different names and would otherwise become separate nodes",
+      "Every source already uses one global identifier",
+      "Duplicate nodes make traversal cheaper and more accurate",
+      "Resolution removes the need to store relationships"
+    ],
+    "correctAnswer": "The same real-world thing may appear under different names and would otherwise become separate nodes"
+  },
+  {
+    "id": "caia-047",
+    "topic": "GraphRAG",
+    "level": "ADVANCED",
+    "prompt": "A graph community summary used in GraphRAG can mislead if:",
+    "options": [
+      "The summary was generated once and is not recomputed after the underlying facts change",
+      "The summary cites the nodes it was built from",
+      "Users can still open the source records",
+      "The graph query is limited to the user's permissions"
+    ],
+    "correctAnswer": "The summary was generated once and is not recomputed after the underlying facts change"
+  },
+  {
+    "id": "caia-048",
+    "topic": "GraphRAG",
+    "level": "ADVANCED",
+    "prompt": "Traversal depth in a graph query should be limited because:",
+    "options": [
+      "Unbounded hops explode the context and can pull in weakly related or restricted nodes",
+      "Every correct answer requires the entire graph",
+      "Limits make permissions impossible to apply",
+      "A depth of one cannot answer any relationship question"
+    ],
+    "correctAnswer": "Unbounded hops explode the context and can pull in weakly related or restricted nodes"
+  },
+  {
+    "id": "caia-049",
+    "topic": "Multi-agent architecture",
+    "level": "ADVANCED",
+    "prompt": "A supervisor pattern is preferable to a free-for-all agent mesh when:",
+    "options": [
+      "You need one place that assigns work, enforces a budget, and stops conflicting actions",
+      "Agents should message each other with no record of who decided",
+      "The task has no owner and no completion condition",
+      "Every agent must be able to overrule the safety policy"
+    ],
+    "correctAnswer": "You need one place that assigns work, enforces a budget, and stops conflicting actions"
+  },
+  {
+    "id": "caia-050",
+    "topic": "Multi-agent architecture",
+    "level": "ADVANCED",
+    "prompt": "Two agents writing the same customer record can corrupt it unless:",
+    "options": [
+      "Writes are serialized or use a version check so the later write does not erase the earlier one unnoticed",
+      "Both agents use different field names for the same fact with no reconciliation",
+      "The database is bypassed and each agent keeps a private copy",
+      "Concurrency is ignored because models answer one token at a time"
+    ],
+    "correctAnswer": "Writes are serialized or use a version check so the later write does not erase the earlier one unnoticed"
+  },
+  {
+    "id": "caia-051",
+    "topic": "Multi-agent architecture",
+    "level": "ADVANCED",
+    "prompt": "A debate between agents improves an answer only if:",
+    "options": [
+      "There is a judge, a ground-truth check, or a rubric; otherwise they can agree on a shared mistake",
+      "The agents use the same prompt and the same hidden chain of thought",
+      "Disagreement is deleted before anyone reads it",
+      "The longer argument is accepted with no source"
+    ],
+    "correctAnswer": "There is a judge, a ground-truth check, or a rubric; otherwise they can agree on a shared mistake"
+  },
+  {
+    "id": "caia-052",
+    "topic": "Multi-agent architecture",
+    "level": "ADVANCED",
+    "prompt": "Message schemas between agents should be versioned because:",
+    "options": [
+      "A changed field can otherwise be misread by an agent that was not deployed at the same time",
+      "Schemas make orchestration impossible",
+      "Version numbers replace integration tests",
+      "Agents cannot send text unless the schema changes daily"
+    ],
+    "correctAnswer": "A changed field can otherwise be misread by an agent that was not deployed at the same time"
+  },
+  {
+    "id": "caia-053",
+    "topic": "AI infrastructure and scalability",
+    "level": "ADVANCED",
+    "prompt": "Capacity planning for a model service should include:",
+    "options": [
+      "Tokens per request, concurrency, timeout budget, and the cost of the peak hour",
+      "Only the number of slides in the design review",
+      "The assumption that latency stays flat at any concurrency",
+      "A single user test run at night as the production forecast"
+    ],
+    "correctAnswer": "Tokens per request, concurrency, timeout budget, and the cost of the peak hour"
+  },
+  {
+    "id": "caia-054",
+    "topic": "AI infrastructure and scalability",
+    "level": "ADVANCED",
+    "prompt": "A regional deployment of an AI stack is justified when:",
+    "options": [
+      "Residency rules or latency require data and inference to stay in that region",
+      "One region is always enough for every regulation",
+      "Replication removes the need for a data inventory",
+      "Users in other regions should receive a different unreviewed model by accident"
+    ],
+    "correctAnswer": "Residency rules or latency require data and inference to stay in that region"
+  },
+  {
+    "id": "caia-055",
+    "topic": "AI infrastructure and scalability",
+    "level": "ADVANCED",
+    "prompt": "Backpressure from an overloaded model tier should:",
+    "options": [
+      "Slow or reject new work with a clear status, rather than accept a queue that grows without bound",
+      "Be hidden by retrying immediately in a tight loop on the client",
+      "Drop in-flight jobs without a trace",
+      "Disable authentication until the load falls"
+    ],
+    "correctAnswer": "Slow or reject new work with a clear status, rather than accept a queue that grows without bound"
+  },
+  {
+    "id": "caia-056",
+    "topic": "AI security and governance",
+    "level": "ADVANCED",
+    "prompt": "A red-team exercise for an enterprise assistant should try to:",
+    "options": [
+      "Override instructions, extract restricted data, and trigger disallowed tool use",
+      "Only check whether the logo loads",
+      "Publish live customer prompts in a public channel",
+      "Replace the production policy during the test with no rollback"
+    ],
+    "correctAnswer": "Override instructions, extract restricted data, and trigger disallowed tool use"
+  },
+  {
+    "id": "caia-057",
+    "topic": "AI security and governance",
+    "level": "ADVANCED",
+    "prompt": "Logging prompts for audit conflicts with privacy unless:",
+    "options": [
+      "Retention, access, and redaction are defined and secrets are kept out of the log",
+      "Every prompt is stored forever in a shared drive",
+      "Logs are readable by any employee because transparency requires it",
+      "The audit trail is the same store as the vector index"
+    ],
+    "correctAnswer": "Retention, access, and redaction are defined and secrets are kept out of the log"
+  },
+  {
+    "id": "caia-058",
+    "topic": "AI security and governance",
+    "level": "ADVANCED",
+    "prompt": "A model or vendor change is a governance event because:",
+    "options": [
+      "Quality, data handling, and subprocessors can change even when the application code does not",
+      "The vendor name is the only production metric",
+      "Contracts make evaluation unnecessary",
+      "A smaller model is always safer for every use case"
+    ],
+    "correctAnswer": "Quality, data handling, and subprocessors can change even when the application code does not"
+  },
+  {
+    "id": "caia-059",
+    "topic": "Production AI strategy",
+    "level": "ADVANCED",
+    "prompt": "An architect should reject full automation of a high-impact decision when:",
+    "options": [
+      "The cost of a wrong action is high and a person must be able to review or override it",
+      "The demo answered five sample questions correctly",
+      "The model returns a confidence number with no calibration",
+      "The business wants the feature launched the same day"
+    ],
+    "correctAnswer": "The cost of a wrong action is high and a person must be able to review or override it"
+  },
+  {
+    "id": "caia-060",
+    "topic": "Production AI strategy",
+    "level": "ADVANCED",
+    "prompt": "The release gate for a production RAG or agent change should fail when:",
+    "options": [
+      "Evaluation, safety checks, or the rollback plan do not meet the agreed bar",
+      "The prompt text changed by a single word and someone wants to skip review",
+      "A stakeholder prefers the new wording in one example",
+      "Latency improved and no other signal is available"
+    ],
+    "correctAnswer": "Evaluation, safety checks, or the rollback plan do not meet the agreed bar"
+  }
+]

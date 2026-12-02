@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<a th:fragment="brand(href, label)" class="brand" th:href="${href}" th:aria-label="${label}">
+    <span class="brand-row">
+        <img class="brand-logo brand-logo--light" th:src="@{/rankisa_logo.svg}" alt="" aria-hidden="true">
+        <img class="brand-logo brand-logo--dark" th:src="@{/rankisa_logo_dark.svg}" alt="" aria-hidden="true">
+    </span>
+    <span class="brand-tagline">Reliable Assessment of Knowledge, Intelligence, Skills &amp; Achievement</span>
+</a>
+</body>
+</html>

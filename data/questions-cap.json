@@ -1,0 +1,782 @@
+[
+  {
+    "id": "ai-001",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Which statement best describes artificial intelligence?",
+    "options": [
+      "Systems performing tasks that typically require human-like intelligence",
+      "A type of computer hardware that replaces a CPU",
+      "Any program that stores data in a database",
+      "A method for connecting computers to the internet"
+    ],
+    "correctAnswer": "Systems performing tasks that typically require human-like intelligence"
+  },
+  {
+    "id": "ai-002",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "In supervised learning, what does a training example typically contain?",
+    "options": [
+      "An input paired with a known target label or value",
+      "Only unlabeled inputs",
+      "A list of model hyperparameters",
+      "A reward signal without any observations"
+    ],
+    "correctAnswer": "An input paired with a known target label or value"
+  },
+  {
+    "id": "ai-003",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "Which task is a classification problem?",
+    "options": [
+      "Predicting whether an email is spam or not spam",
+      "Estimating tomorrow's temperature as a number",
+      "Grouping customers without known categories",
+      "Compressing an image file"
+    ],
+    "correctAnswer": "Predicting whether an email is spam or not spam"
+  },
+  {
+    "id": "ai-004",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "What is the main purpose of a test set?",
+    "options": [
+      "Estimate how well a trained model generalizes to unseen data",
+      "Tune model weights after every training step",
+      "Increase the size of the training set",
+      "Choose labels for unlabeled examples"
+    ],
+    "correctAnswer": "Estimate how well a trained model generalizes to unseen data"
+  },
+  {
+    "id": "ai-005",
+    "topic": "Deep learning",
+    "level": "EASY",
+    "prompt": "What is a neuron in an artificial neural network?",
+    "options": [
+      "A computation that combines inputs, weights, a bias, and an activation",
+      "A row in the training dataset",
+      "A physical processor core dedicated to AI",
+      "A label assigned to a hidden layer"
+    ],
+    "correctAnswer": "A computation that combines inputs, weights, a bias, and an activation"
+  },
+  {
+    "id": "ai-006",
+    "topic": "Deep learning",
+    "level": "EASY",
+    "prompt": "What is an epoch during model training?",
+    "options": [
+      "One complete pass through the training dataset",
+      "One prediction made by the model",
+      "The time required to download a dataset",
+      "A single feature in an input vector"
+    ],
+    "correctAnswer": "One complete pass through the training dataset"
+  },
+  {
+    "id": "ai-007",
+    "topic": "LLMs",
+    "level": "EASY",
+    "prompt": "What is a token in the context of a language model?",
+    "options": [
+      "A unit of text processed by the model, such as a word part",
+      "A cryptographic password stored by the model",
+      "A complete paragraph in every tokenizer",
+      "A GPU instruction"
+    ],
+    "correctAnswer": "A unit of text processed by the model, such as a word part"
+  },
+  {
+    "id": "ai-008",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "What is a common capability of generative AI?",
+    "options": [
+      "Creating new content such as text, images, or audio",
+      "Only sorting existing records alphabetically",
+      "Guaranteeing that all output is factually correct",
+      "Replacing the need for input data"
+    ],
+    "correctAnswer": "Creating new content such as text, images, or audio"
+  },
+  {
+    "id": "ai-009",
+    "topic": "Prompt engineering",
+    "level": "EASY",
+    "prompt": "Which prompt is most likely to produce a useful, specific answer?",
+    "options": [
+      "State the task, relevant context, constraints, and desired output format",
+      "Use the fewest possible words and omit the goal",
+      "Ask several unrelated questions without context",
+      "Request an answer without specifying the subject"
+    ],
+    "correctAnswer": "State the task, relevant context, constraints, and desired output format"
+  },
+  {
+    "id": "ai-010",
+    "topic": "Embeddings",
+    "level": "EASY",
+    "prompt": "What does a text embedding represent?",
+    "options": [
+      "Text as a numerical vector that captures aspects of its meaning",
+      "A human-readable summary of every source document",
+      "A guarantee that two texts are identical",
+      "A compressed image of the text"
+    ],
+    "correctAnswer": "Text as a numerical vector that captures aspects of its meaning"
+  },
+  {
+    "id": "ai-011",
+    "topic": "Vector databases",
+    "level": "EASY",
+    "prompt": "What is a common use of a vector database?",
+    "options": [
+      "Finding vectors similar to a query vector",
+      "Executing arbitrary model training on a GPU",
+      "Replacing all transactional databases",
+      "Converting source code into machine instructions"
+    ],
+    "correctAnswer": "Finding vectors similar to a query vector"
+  },
+  {
+    "id": "ai-012",
+    "topic": "RAG",
+    "level": "EASY",
+    "prompt": "What does retrieval-augmented generation (RAG) do?",
+    "options": [
+      "Retrieves relevant information to provide context for generation",
+      "Retrains a language model from scratch for each query",
+      "Replaces generation with keyword counting",
+      "Ensures a model never makes a mistake"
+    ],
+    "correctAnswer": "Retrieves relevant information to provide context for generation"
+  },
+  {
+    "id": "ai-013",
+    "topic": "AI agents",
+    "level": "EASY",
+    "prompt": "What is a typical feature of an AI agent?",
+    "options": [
+      "It can select actions or use tools toward a goal",
+      "It can only return a fixed, prewritten sentence",
+      "It must be a physical robot",
+      "It never needs observations or feedback"
+    ],
+    "correctAnswer": "It can select actions or use tools toward a goal"
+  },
+  {
+    "id": "ai-014",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "What is a practical way to reduce bias risk in a model?",
+    "options": [
+      "Evaluate performance across relevant user groups",
+      "Assume a large dataset is automatically unbiased",
+      "Remove all model evaluation",
+      "Use only overall accuracy in every case"
+    ],
+    "correctAnswer": "Evaluate performance across relevant user groups"
+  },
+  {
+    "id": "ai-015",
+    "topic": "Responsible AI",
+    "level": "EASY",
+    "prompt": "What does data minimization mean?",
+    "options": [
+      "Collect and retain only the data needed for a defined purpose",
+      "Collect as much personal data as possible",
+      "Keep all data forever in case it becomes useful",
+      "Remove all documentation about data"
+    ],
+    "correctAnswer": "Collect and retain only the data needed for a defined purpose"
+  },
+  {
+    "id": "ai-016",
+    "topic": "AI fundamentals",
+    "level": "EASY",
+    "prompt": "Which example is an AI perception task?",
+    "options": [
+      "Identifying objects in a photograph",
+      "Adding two fixed numbers in a calculator",
+      "Sorting a list of names alphabetically",
+      "Copying a file to another folder"
+    ],
+    "correctAnswer": "Identifying objects in a photograph"
+  },
+  {
+    "id": "ai-017",
+    "topic": "Machine learning",
+    "level": "EASY",
+    "prompt": "What is a feature in a machine-learning dataset?",
+    "options": [
+      "An input variable used by a model",
+      "The model's final evaluation report",
+      "A synonym for the target in every dataset",
+      "A random error added after prediction"
+    ],
+    "correctAnswer": "An input variable used by a model"
+  },
+  {
+    "id": "ai-018",
+    "topic": "LLMs",
+    "level": "EASY",
+    "prompt": "What is an LLM's context window?",
+    "options": [
+      "The amount of input and generated text it can consider in one interaction",
+      "The number of users logged into a service",
+      "The total number of models in a deployment",
+      "A setting that determines image resolution"
+    ],
+    "correctAnswer": "The amount of input and generated text it can consider in one interaction"
+  },
+  {
+    "id": "ai-019",
+    "topic": "Generative AI",
+    "level": "EASY",
+    "prompt": "What is a hallucination in a generative language model?",
+    "options": [
+      "A fluent output that includes unsupported or incorrect claims",
+      "An intentional refusal to answer",
+      "A method of retrieving source documents",
+      "A correct answer with citations"
+    ],
+    "correctAnswer": "A fluent output that includes unsupported or incorrect claims"
+  },
+  {
+    "id": "ai-020",
+    "topic": "Prompt engineering",
+    "level": "EASY",
+    "prompt": "Why might you ask a model to return valid JSON with a specified schema?",
+    "options": [
+      "To make the output easier for software to parse consistently",
+      "To ensure the model uses no tokens",
+      "To make the answer inherently more accurate",
+      "To disable all model safety behavior"
+    ],
+    "correctAnswer": "To make the output easier for software to parse consistently"
+  },
+  {
+    "id": "ai-021",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "A model performs very well on training data but poorly on new data. What is the most likely issue?",
+    "options": [
+      "Overfitting",
+      "Underfitting",
+      "Data normalization",
+      "High recall"
+    ],
+    "correctAnswer": "Overfitting"
+  },
+  {
+    "id": "ai-022",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "Why is a validation set commonly used?",
+    "options": [
+      "To compare model choices or tune hyperparameters without using the final test set",
+      "To replace the training data entirely",
+      "To provide labels at inference time",
+      "To guarantee a representative test set"
+    ],
+    "correctAnswer": "To compare model choices or tune hyperparameters without using the final test set"
+  },
+  {
+    "id": "ai-023",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "For a rare disease screening model, why can accuracy be misleading?",
+    "options": [
+      "A model predicting the majority class can have high accuracy but miss most positive cases",
+      "Accuracy cannot be calculated for classification",
+      "Accuracy always equals precision",
+      "Accuracy uses only false positives"
+    ],
+    "correctAnswer": "A model predicting the majority class can have high accuracy but miss most positive cases"
+  },
+  {
+    "id": "ai-024",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "What does precision measure for a positive class?",
+    "options": [
+      "The fraction of predicted positives that are actually positive",
+      "The fraction of actual positives that are found",
+      "The fraction of all predictions that are correct",
+      "The average size of prediction errors"
+    ],
+    "correctAnswer": "The fraction of predicted positives that are actually positive"
+  },
+  {
+    "id": "ai-025",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "What is data leakage?",
+    "options": [
+      "Information unavailable at prediction time improperly influencing training or evaluation",
+      "A model using too few parameters",
+      "A loss function decreasing during training",
+      "A database returning duplicate rows"
+    ],
+    "correctAnswer": "Information unavailable at prediction time improperly influencing training or evaluation"
+  },
+  {
+    "id": "ai-026",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "Why is feature scaling often useful for k-nearest neighbors?",
+    "options": [
+      "Distance calculations can otherwise be dominated by features with larger numeric scales",
+      "It converts a classification task into regression",
+      "It removes the need to choose a distance metric",
+      "It guarantees that the nearest neighbor is correct"
+    ],
+    "correctAnswer": "Distance calculations can otherwise be dominated by features with larger numeric scales"
+  },
+  {
+    "id": "ai-027",
+    "topic": "Machine learning",
+    "level": "INTERMEDIATE",
+    "prompt": "What is cross-validation useful for?",
+    "options": [
+      "Estimating performance across multiple train-validation splits",
+      "Making the training labels unnecessary",
+      "Ensuring every model has identical predictions",
+      "Preventing the need for a final test set in all cases"
+    ],
+    "correctAnswer": "Estimating performance across multiple train-validation splits"
+  },
+  {
+    "id": "ai-028",
+    "topic": "Deep learning",
+    "level": "INTERMEDIATE",
+    "prompt": "What is the role of backpropagation in neural-network training?",
+    "options": [
+      "Compute gradients of the loss with respect to model parameters",
+      "Choose the number of examples in the dataset",
+      "Convert labels into natural-language prompts",
+      "Retrieve similar vectors from storage"
+    ],
+    "correctAnswer": "Compute gradients of the loss with respect to model parameters"
+  },
+  {
+    "id": "ai-029",
+    "topic": "Deep learning",
+    "level": "INTERMEDIATE",
+    "prompt": "What does a learning rate control in gradient-based optimization?",
+    "options": [
+      "The step size used when updating parameters",
+      "The number of labels in the dataset",
+      "The model's context window",
+      "The fraction of examples reserved for testing"
+    ],
+    "correctAnswer": "The step size used when updating parameters"
+  },
+  {
+    "id": "ai-030",
+    "topic": "Deep learning",
+    "level": "INTERMEDIATE",
+    "prompt": "Why are activation functions used in neural networks?",
+    "options": [
+      "They enable nonlinear transformations",
+      "They sort training examples by label",
+      "They remove the need for model parameters",
+      "They guarantee convergence to a global optimum"
+    ],
+    "correctAnswer": "They enable nonlinear transformations"
+  },
+  {
+    "id": "ai-031",
+    "topic": "LLMs",
+    "level": "INTERMEDIATE",
+    "prompt": "In a transformer, what does self-attention help the model do?",
+    "options": [
+      "Relate different tokens in a sequence when computing representations",
+      "Store every training document verbatim",
+      "Choose the operating system for inference",
+      "Reduce every sequence to one token"
+    ],
+    "correctAnswer": "Relate different tokens in a sequence when computing representations"
+  },
+  {
+    "id": "ai-032",
+    "topic": "LLMs",
+    "level": "INTERMEDIATE",
+    "prompt": "What is temperature commonly used to adjust during text generation?",
+    "options": [
+      "The randomness or diversity of token selection",
+      "The size of the model's training dataset",
+      "The number of attention heads",
+      "The maximum storage of a vector index"
+    ],
+    "correctAnswer": "The randomness or diversity of token selection"
+  },
+  {
+    "id": "ai-033",
+    "topic": "LLMs",
+    "level": "INTERMEDIATE",
+    "prompt": "What does fine-tuning generally involve?",
+    "options": [
+      "Further training a pretrained model on task- or domain-specific examples",
+      "Searching documents without using a model",
+      "Changing only the user's prompt at inference",
+      "Converting all model weights into embeddings"
+    ],
+    "correctAnswer": "Further training a pretrained model on task- or domain-specific examples"
+  },
+  {
+    "id": "ai-034",
+    "topic": "LLMs",
+    "level": "INTERMEDIATE",
+    "prompt": "Why can a model's knowledge be out of date?",
+    "options": [
+      "Its training data may predate newer events and it may not access live sources",
+      "Tokenization prevents it from reading dates",
+      "Context windows automatically expire old facts",
+      "All models are retrained after each user query"
+    ],
+    "correctAnswer": "Its training data may predate newer events and it may not access live sources"
+  },
+  {
+    "id": "ai-035",
+    "topic": "Generative AI",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a diffusion model's common generation process?",
+    "options": [
+      "Learn to reverse a gradual noising process to generate data",
+      "Copy the nearest image without model inference",
+      "Predict database indexes from table names",
+      "Translate every image into a fixed class label"
+    ],
+    "correctAnswer": "Learn to reverse a gradual noising process to generate data"
+  },
+  {
+    "id": "ai-036",
+    "topic": "Generative AI",
+    "level": "INTERMEDIATE",
+    "prompt": "What does a generative model learn to do?",
+    "options": [
+      "Model patterns or distributions in data to produce new samples",
+      "Only assign predefined labels to inputs",
+      "Guarantee exact duplication of its training set",
+      "Eliminate uncertainty from all outputs"
+    ],
+    "correctAnswer": "Model patterns or distributions in data to produce new samples"
+  },
+  {
+    "id": "ai-037",
+    "topic": "Prompt engineering",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a useful reason to include a few examples in a prompt?",
+    "options": [
+      "They can demonstrate the desired task and answer format",
+      "They permanently update the model weights",
+      "They prevent the model from using its context window",
+      "They guarantee all future responses are correct"
+    ],
+    "correctAnswer": "They can demonstrate the desired task and answer format"
+  },
+  {
+    "id": "ai-038",
+    "topic": "Prompt engineering",
+    "level": "INTERMEDIATE",
+    "prompt": "A prompt asks for a summary of supplied text. What instruction best reduces unsupported additions?",
+    "options": [
+      "Limit the response to information present in the supplied text and indicate uncertainty",
+      "Ask for extra details from the model's imagination",
+      "Request a longer answer regardless of evidence",
+      "Omit the source text and ask for a guess"
+    ],
+    "correctAnswer": "Limit the response to information present in the supplied text and indicate uncertainty"
+  },
+  {
+    "id": "ai-039",
+    "topic": "Embeddings",
+    "level": "INTERMEDIATE",
+    "prompt": "When using cosine similarity, what is primarily compared?",
+    "options": [
+      "The angle between vector directions",
+      "The original document lengths only",
+      "The number of database rows",
+      "The exact byte sequence of two texts"
+    ],
+    "correctAnswer": "The angle between vector directions"
+  },
+  {
+    "id": "ai-040",
+    "topic": "Embeddings",
+    "level": "INTERMEDIATE",
+    "prompt": "Why should embedding models and vector indexes be kept compatible?",
+    "options": [
+      "Vectors from incompatible spaces may not have meaningful similarity comparisons",
+      "It ensures all documents have the same wording",
+      "It removes the need to store source text",
+      "It guarantees search results are always relevant"
+    ],
+    "correctAnswer": "Vectors from incompatible spaces may not have meaningful similarity comparisons"
+  },
+  {
+    "id": "ai-041",
+    "topic": "Vector databases",
+    "level": "INTERMEDIATE",
+    "prompt": "What is approximate nearest-neighbor search designed to trade off?",
+    "options": [
+      "Search speed and resource use against exact retrieval",
+      "Privacy against data ownership",
+      "Model training against prompt length",
+      "Recall against the number of database schemas"
+    ],
+    "correctAnswer": "Search speed and resource use against exact retrieval"
+  },
+  {
+    "id": "ai-042",
+    "topic": "RAG",
+    "level": "INTERMEDIATE",
+    "prompt": "Why is chunking used when preparing long documents for RAG?",
+    "options": [
+      "To create retrievable passages that fit model and retrieval constraints",
+      "To remove the need for an embedding model",
+      "To guarantee every passage contains the answer",
+      "To increase the language model's parameter count"
+    ],
+    "correctAnswer": "To create retrievable passages that fit model and retrieval constraints"
+  },
+  {
+    "id": "ai-043",
+    "topic": "RAG",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a useful way to assess whether a RAG retriever is finding relevant evidence?",
+    "options": [
+      "Measure retrieval relevance or recall against known relevant passages",
+      "Measure only the language model's response length",
+      "Count how many chunks were stored",
+      "Check whether every query returns the same passage"
+    ],
+    "correctAnswer": "Measure retrieval relevance or recall against known relevant passages"
+  },
+  {
+    "id": "ai-044",
+    "topic": "AI agents",
+    "level": "INTERMEDIATE",
+    "prompt": "Why should an agent's tool have a narrow, explicit interface?",
+    "options": [
+      "It limits actions to defined capabilities and makes behavior easier to validate",
+      "It ensures the agent never makes a bad decision",
+      "It gives the agent unrestricted access to the host",
+      "It removes the need for user authorization"
+    ],
+    "correctAnswer": "It limits actions to defined capabilities and makes behavior easier to validate"
+  },
+  {
+    "id": "ai-045",
+    "topic": "Responsible AI",
+    "level": "INTERMEDIATE",
+    "prompt": "What is the purpose of a model card?",
+    "options": [
+      "Document intended use, evaluation, limitations, and other model details",
+      "Store user passwords for model access",
+      "Replace all testing and monitoring",
+      "Describe only the model's source-code license"
+    ],
+    "correctAnswer": "Document intended use, evaluation, limitations, and other model details"
+  },
+  {
+    "id": "ai-046",
+    "topic": "Machine learning",
+    "level": "ADVANCED",
+    "prompt": "A dataset has multiple records per patient. How should you split it to estimate generalization to unseen patients?",
+    "options": [
+      "Group-split by patient so each patient's records stay in one partition",
+      "Randomly split individual records across all partitions",
+      "Put all positive records in the test set",
+      "Use the test set for repeated hyperparameter tuning"
+    ],
+    "correctAnswer": "Group-split by patient so each patient's records stay in one partition"
+  },
+  {
+    "id": "ai-047",
+    "topic": "Machine learning",
+    "level": "ADVANCED",
+    "prompt": "A model will be used to prioritize a limited number of cases for review. Which evaluation view is especially useful?",
+    "options": [
+      "Precision-recall or recall at the available review capacity",
+      "Training loss alone",
+      "The number of model parameters",
+      "Average input token count"
+    ],
+    "correctAnswer": "Precision-recall or recall at the available review capacity"
+  },
+  {
+    "id": "ai-048",
+    "topic": "Machine learning",
+    "level": "ADVANCED",
+    "prompt": "What does probability calibration evaluate?",
+    "options": [
+      "Whether predictions assigned a probability are correct at roughly that frequency",
+      "Whether the model has the fewest possible parameters",
+      "Whether each class has an equal number of examples",
+      "Whether model outputs are ordered alphabetically"
+    ],
+    "correctAnswer": "Whether predictions assigned a probability are correct at roughly that frequency"
+  },
+  {
+    "id": "ai-049",
+    "topic": "Machine learning",
+    "level": "ADVANCED",
+    "prompt": "A feature is only known after the outcome occurs. What is the key concern if it is used for prediction?",
+    "options": [
+      "It creates target leakage and cannot be available at decision time",
+      "It necessarily increases fairness",
+      "It converts the model into unsupervised learning",
+      "It guarantees a higher test-set sample size"
+    ],
+    "correctAnswer": "It creates target leakage and cannot be available at decision time"
+  },
+  {
+    "id": "ai-050",
+    "topic": "Deep learning",
+    "level": "ADVANCED",
+    "prompt": "Why can gradient clipping help train a recurrent or deep network?",
+    "options": [
+      "It limits excessively large gradients that can destabilize parameter updates",
+      "It makes all gradients exactly zero",
+      "It removes the need for an optimizer",
+      "It increases the number of labeled examples"
+    ],
+    "correctAnswer": "It limits excessively large gradients that can destabilize parameter updates"
+  },
+  {
+    "id": "ai-051",
+    "topic": "Deep learning",
+    "level": "ADVANCED",
+    "prompt": "What is the main purpose of dropout during training?",
+    "options": [
+      "Randomly deactivate units to discourage reliance on particular activations",
+      "Increase inference-time randomness by default",
+      "Replace the loss function with accuracy",
+      "Ensure every training example is seen exactly once"
+    ],
+    "correctAnswer": "Randomly deactivate units to discourage reliance on particular activations"
+  },
+  {
+    "id": "ai-052",
+    "topic": "Deep learning",
+    "level": "ADVANCED",
+    "prompt": "What is a key benefit of residual connections in very deep networks?",
+    "options": [
+      "They provide shortcut paths that can improve gradient flow",
+      "They guarantee that every layer learns a unique feature",
+      "They eliminate the need for nonlinear activations",
+      "They automatically balance class frequencies"
+    ],
+    "correctAnswer": "They provide shortcut paths that can improve gradient flow"
+  },
+  {
+    "id": "ai-053",
+    "topic": "LLMs",
+    "level": "ADVANCED",
+    "prompt": "Why can increasing an LLM's context window still leave a retrieval problem unsolved?",
+    "options": [
+      "More context does not guarantee relevant evidence is selected or used correctly",
+      "A larger context window prevents tokenization",
+      "Context length directly determines factual accuracy",
+      "Retrieval is only possible with models having no context window"
+    ],
+    "correctAnswer": "More context does not guarantee relevant evidence is selected or used correctly"
+  },
+  {
+    "id": "ai-054",
+    "topic": "LLMs",
+    "level": "ADVANCED",
+    "prompt": "What does constrained decoding with a schema primarily aim to do?",
+    "options": [
+      "Restrict generated outputs to a specified structure or grammar",
+      "Improve the model's training data quality",
+      "Make every claim factually grounded",
+      "Increase the vector embedding dimension"
+    ],
+    "correctAnswer": "Restrict generated outputs to a specified structure or grammar"
+  },
+  {
+    "id": "ai-055",
+    "topic": "LLMs",
+    "level": "ADVANCED",
+    "prompt": "What is a common benefit of parameter-efficient fine-tuning methods such as LoRA?",
+    "options": [
+      "Adapt a model by training a relatively small set of added parameters",
+      "Retrain every parameter using more memory than full fine-tuning",
+      "Avoid the need for any training examples",
+      "Convert a decoder model into a database"
+    ],
+    "correctAnswer": "Adapt a model by training a relatively small set of added parameters"
+  },
+  {
+    "id": "ai-056",
+    "topic": "Generative AI",
+    "level": "ADVANCED",
+    "prompt": "What is a common privacy risk when deploying a generative model trained on sensitive data?",
+    "options": [
+      "The model may memorize or reveal information under some conditions",
+      "The model necessarily deletes all sensitive examples",
+      "Inference outputs cannot contain training information",
+      "Privacy risk exists only in image models"
+    ],
+    "correctAnswer": "The model may memorize or reveal information under some conditions"
+  },
+  {
+    "id": "ai-057",
+    "topic": "Prompt engineering",
+    "level": "ADVANCED",
+    "prompt": "An application accepts user prompts and retrieves internal documents. What is a sound defense against prompt injection in retrieved content?",
+    "options": [
+      "Treat retrieved text as untrusted data and enforce tool permissions outside model instructions",
+      "Assume system prompts always override malicious text",
+      "Give retrieved passages direct authority to execute tools",
+      "Disable access controls when the model is confident"
+    ],
+    "correctAnswer": "Treat retrieved text as untrusted data and enforce tool permissions outside model instructions"
+  },
+  {
+    "id": "ai-058",
+    "topic": "Embeddings",
+    "level": "ADVANCED",
+    "prompt": "A semantic search system performs poorly on exact product codes. Which change is most appropriate to consider?",
+    "options": [
+      "Combine semantic vector retrieval with lexical or exact-match search",
+      "Increase generation temperature",
+      "Remove product codes from the corpus",
+      "Use cosine similarity as a text tokenizer"
+    ],
+    "correctAnswer": "Combine semantic vector retrieval with lexical or exact-match search"
+  },
+  {
+    "id": "ai-059",
+    "topic": "Vector databases",
+    "level": "ADVANCED",
+    "prompt": "What should a vector index do when the embedding model changes to an incompatible vector space?",
+    "options": [
+      "Re-embed the corpus and rebuild or update the index consistently",
+      "Keep old and new vectors mixed without metadata",
+      "Change only the query vector dimension",
+      "Replace all vectors with document IDs"
+    ],
+    "correctAnswer": "Re-embed the corpus and rebuild or update the index consistently"
+  },
+  {
+    "id": "ai-060",
+    "topic": "RAG",
+    "level": "ADVANCED",
+    "prompt": "A RAG answer includes citations. What is the strongest way to verify grounding?",
+    "options": [
+      "Check that each cited passage supports the specific claim it is attached to",
+      "Check that citations use a consistent font",
+      "Ensure the answer contains at least three citations",
+      "Trust citations because the model generated them"
+    ],
+    "correctAnswer": "Check that each cited passage supports the specific claim it is attached to"
+  }
+]

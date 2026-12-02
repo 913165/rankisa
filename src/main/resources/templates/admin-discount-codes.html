@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Discount codes | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/admin.css}">
+    <script th:src="@{/theme.js}" defer></script>
+</head>
+<body class="admin-page">
+<aside class="admin-sidebar">
+    <a th:replace="~{fragments/brand :: brand(@{/admin}, 'RANKISA admin')}"></a>
+    <div class="sidebar-label">ADMINISTRATION</div>
+    <nav class="admin-menu" aria-label="Admin menu">
+        <a class="admin-menu-link" th:href="@{/admin}"><span class="menu-icon">▦</span> Overview</a>
+        <a class="admin-menu-link" th:href="@{/admin/users}"><span class="menu-icon">♙</span> User accounts</a>
+        <a class="admin-menu-link is-active" th:href="@{/admin/discount-codes}"><span class="menu-icon">%</span> Discount codes</a>
+        <a class="admin-menu-link" th:href="@{/admin/payments}"><span class="menu-icon">₹</span> Payments</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="admin-role"><span class="admin-role-dot"></span> Administrator</span><form method="post" th:action="@{/logout}"><button class="sidebar-signout" type="submit">Sign out <span>↗</span></button></form></div>
+</aside>
+<main class="admin-main">
+    <header class="admin-topbar"><div><p class="eyebrow">ADMIN CONSOLE / DISCOUNTS</p><h1>Discount codes</h1></div><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></header>
+    <section class="admin-panel">
+        <div class="admin-panel-heading"><div><h2>Create a code</h2><p>A 100% code lets the learner start without paying. A smaller discount reduces the fee.</p></div></div>
+        <div class="notice notice-error" role="alert" th:if="${discountError}" th:text="${discountError}">The code could not be created.</div>
+        <div class="notice notice-success account-save-notice" role="status" th:if="${discountMessage}" th:text="${discountMessage}">Discount code created.</div>
+        <form class="discount-create-form" method="post" th:action="@{/admin/discount-codes}">
+            <label for="discount-code">Code<input id="discount-code" name="code" maxlength="40" required placeholder="WELCOME100"></label>
+            <label for="discount-percent">Percent off<input id="discount-percent" name="discountPercent" type="number" min="1" max="100" value="100" required></label>
+            <label for="discount-limit">Maximum uses<input id="discount-limit" name="maxRedemptions" type="number" min="1" placeholder="Unlimited"></label>
+            <button class="button button-primary" type="submit">Create code</button>
+        </form>
+    </section>
+    <section class="admin-panel account-list-panel">
+        <div class="admin-panel-heading"><div><h2>Existing codes</h2><p>Deactivate a code to stop new redemptions. Learners who already paid or redeemed keep their access.</p></div><span class="account-count" th:text="${codes.size()} + ' codes'">0 codes</span></div>
+        <div class="account-table-wrap"><table class="account-table discount-code-table"><thead><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            <tr th:each="discount : ${codes}"><td><span class="discount-code-value" th:text="${discount.code()}">WELCOME100</span></td><td th:text="${discount.discountPercent()} + '%'">100%</td><td th:text="${discount.maxRedemptions() == null} ? ${discount.redemptionCount()} + ' / unlimited' : ${discount.redemptionCount()} + ' / ' + ${discount.maxRedemptions()}">0 / unlimited</td><td><span class="account-status" th:classappend="${discount.active()} ? ' is-enabled' : ' is-disabled'" th:text="${discount.active()} ? 'Active' : 'Inactive'">Active</span></td><td><form method="post" th:action="@{/admin/discount-codes/{code}/active(code=${discount.code()})}"><input type="hidden" name="active" th:value="${!discount.active()}"><button class="button button-review" type="submit" th:text="${discount.active()} ? 'Deactivate' : 'Activate'">Deactivate</button></form></td></tr>
+            <tr th:if="${codes.isEmpty()}"><td class="empty-table" colspan="5">No discount codes have been created yet.</td></tr>
+        </tbody></table></div>
+    </section>
+</main>
+</body>
+</html>

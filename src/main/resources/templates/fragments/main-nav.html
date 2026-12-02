@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="mainNav" class="top-nav" aria-label="Main">
+    <a th:each="certification : ${certifications}"
+       th:href="@{/pricing/{code}(code=${certification.code()})}"
+       th:title="${certification.title()}">
+        <span th:text="${certification.code()}">CAA</span>
+        <span class="nav-level" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(certification.levelLabel(), ' LEVEL', '')))}">Basic</span>
+    </a>
+</nav>
+</body>
+</html>
