@@ -6,23 +6,19 @@ The application uses PostgreSQL and UTC for consistent database connections and 
 
 ## Docker
 
-Build the application image from the project root:
+### PostgreSQL with Docker Compose
+
+This Compose file runs PostgreSQL 19 only; it does not start the RANKISA application. Data is persisted in the `rankisa_pgdata` volume, and UTC is configured. The database port is bound to the Ubuntu host's loopback interface (`127.0.0.1:5432` by default), so the application running on that host and local tools can connect without exposing PostgreSQL externally. Set `POSTGRES_PORT` in `.env` to choose another host port.
 
 ```sh
-docker build -t rankisa .
+cp .env.example .env
+chmod 600 .env
+# Edit .env and replace the example database password.
+docker compose config
+docker compose up -d
 ```
 
-Run it with your PostgreSQL database reachable from the container. For a database running on the same host, use `host.docker.internal` instead of `localhost` in the JDBC URL. A named Docker volume stores the application log at `/app/logs/rankisa.log` across container restarts:
-
-```sh
-docker volume create rankisa-logs
-docker run --name rankisa -p 8080:8080 --env-file .env \
-  -v rankisa-logs:/app/logs \
-  -e DATABASE_URL=jdbc:postgresql://host.docker.internal:5432/rankisa \
-  rankisa
-```
-
-The `.env` file is not included in the image. Configure `DATABASE_URL`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD` there, along with any mail and admin settings required by your deployment. The container listens on port `8080`; PostgreSQL must be provided separately. On Ubuntu, inspect the file inside the container with `docker exec rankisa tail -f /app/logs/rankisa.log`; it is also stored in the `rankisa-logs` Docker volume. The Logback size-based rolling policy rotates at 10 MB and retains at most five log files total: the active file and four numbered backups. For non-Docker runs, the default path is `logs/rankisa.log` relative to the application working directory. Override the active log path with `LOGGING_FILE_NAME`.
+Keep `.env` private and never commit it. The app should connect to this database using `jdbc:postgresql://localhost:${POSTGRES_PORT:-5432}/${POSTGRES_DB}` and the `POSTGRES_USER`/`POSTGRES_PASSWORD` values. Connect to psql inside the container with `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'`.
 
 ## Outgoing email
 

@@ -1,0 +1,1 @@
+docker run --name rankisa-postgres -e POSTGRES_USER=rankisa -e POSTGRES_PASSWORD=rankisa -e POSTGRES_DB=rankisa -e TZ=UTC -p 5432:5432 -d postgres:19
