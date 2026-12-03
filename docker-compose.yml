@@ -1,1 +1,29 @@
-docker run --name rankisa-postgres -e POSTGRES_USER=rankisa -e POSTGRES_PASSWORD=rankisa -e POSTGRES_DB=rankisa -e TZ=UTC -p 5432:5432 -d postgres:19
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rankisa-app
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://${HOST_DATABASE_HOST:-host.docker.internal}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      DATABASE_USERNAME: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      TZ: UTC
+      LOGGING_FILE_NAME: /app/logs/rankisa.log
+      RANKISA_PUBLIC_BASE_URL: ${RANKISA_PUBLIC_BASE_URL:?Set RANKISA_PUBLIC_BASE_URL in .env}
+      RANKISA_MAIL_USERNAME: ${RANKISA_MAIL_USERNAME:?Set RANKISA_MAIL_USERNAME in .env}
+      RANKISA_MAIL_APP_PASSWORD: ${RANKISA_MAIL_APP_PASSWORD:?Set RANKISA_MAIL_APP_PASSWORD in .env}
+      RANKISA_MAIL_FROM: ${RANKISA_MAIL_FROM:?Set RANKISA_MAIL_FROM in .env}
+      RANKISA_ADMIN_EMAIL: ${RANKISA_ADMIN_EMAIL:?Set RANKISA_ADMIN_EMAIL in .env}
+      RANKISA_ADMIN_PASSWORD: ${RANKISA_ADMIN_PASSWORD:?Set RANKISA_ADMIN_PASSWORD in .env}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:80"
+    volumes:
+      - rankisa_logs:/app/logs
+
+volumes:
+  rankisa_logs:

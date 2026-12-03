@@ -4,6 +4,9 @@ target/
 !/data/questions-caa.json
 !/data/questions-cap.json
 !/data/questions-caia.json
+!/data/questions-cgas.json
+!/data/CERTIFICATE/
+!/data/CERTIFICATE/**
 !/data/guide/
 /user.txt
 /.env

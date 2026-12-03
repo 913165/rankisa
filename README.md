@@ -20,19 +20,19 @@ Set `SPRING_PROFILES_ACTIVE` in the environment to choose a profile. Without an 
 
 ## Docker
 
-### PostgreSQL with Docker Compose
+### Ubuntu app deployment with Docker Compose
 
-This Compose file runs PostgreSQL 19 only; it does not start the RANKISA application. Data is persisted in the `rankisa_pgdata` volume, and UTC is configured. The database port is bound to the Ubuntu host's loopback interface (`127.0.0.1:5432` by default), so the application running on that host and local tools can connect without exposing PostgreSQL externally. Set `POSTGRES_PORT` in `.env` to choose another host port.
+The Compose file starts the RANKISA application in the `prod` profile (port `80` inside the container) and connects it to the PostgreSQL 19 container you already run separately with `docker run`. It does not create, stop, replace, or migrate your database container. The app binds to `127.0.0.1:8080` on the Ubuntu host by default for use behind Nginx or another TLS reverse proxy, and the `rankisa_logs` volume persists the rolling log files.
 
 ```sh
 cp .env.example .env
 chmod 600 .env
-# Edit .env and replace the example database password.
+# Set values to match your existing PostgreSQL container and replace all example secrets/settings.
 docker compose config
 docker compose up -d
 ```
 
-Keep `.env` private and never commit it. The app should connect to this database using `jdbc:postgresql://localhost:${POSTGRES_PORT:-5432}/${POSTGRES_DB}` and the `POSTGRES_USER`/`POSTGRES_PASSWORD` values. Connect to psql inside the container with `docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'`.
+`HOST_DATABASE_HOST` defaults to `host.docker.internal`; Compose maps that name to the Ubuntu host so the app container can reach PostgreSQL published on host port `5432`. Set `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_PORT` to match the existing database container. Keep `.env` private and never commit it. Ensure port `5432` is blocked in your cloud firewall/security group; Docker-published ports may bypass Ubuntu UFW rules. The existing PostgreSQL run command has no data volume, so do not remove its container unless you have backed up its database. Follow app startup with `docker compose logs -f app`; read the persisted file with `docker compose exec app tail -f /app/logs/rankisa.log`. To update the app after code changes, run `docker compose up -d --build`.
 
 ## Outgoing email
 
