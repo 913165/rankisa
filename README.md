@@ -4,6 +4,20 @@
 
 The application uses PostgreSQL and UTC for consistent database connections and date/time handling. Create a PostgreSQL database named `rankisa` and a user with access to it; the default connection is `jdbc:postgresql://localhost:5432/rankisa` with username and password `rankisa`. Override the connection with `DATABASE_URL`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD` environment variables. Database tables are initialized from `src/main/resources/schema.sql` at startup.
 
+## Spring profiles
+
+The base settings are in `src/main/resources/application.yml`. Use the `dev` profile (`src/main/resources/application-dev.yml`) for port `8080`, or the `prod` profile (`src/main/resources/application-prod.yml`) for port `80`:
+
+```sh
+# Development
+SPRING_PROFILES_ACTIVE=dev java -jar target/RANKISA-0.0.1-SNAPSHOT.jar
+
+# Production
+SPRING_PROFILES_ACTIVE=prod java -jar target/RANKISA-0.0.1-SNAPSHOT.jar
+```
+
+Set `SPRING_PROFILES_ACTIVE` in the environment to choose a profile. Without an explicit profile, Spring Boot uses its default port `8080`.
+
 ## Docker
 
 ### PostgreSQL with Docker Compose

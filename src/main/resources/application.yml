@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: "RANKISA"
+  config:
+    import: "optional:file:.env[.properties]"
+  datasource:
+    url: "${DATABASE_URL:jdbc:postgresql://localhost:5432/rankisa}"
+    username: "${DATABASE_USERNAME:rankisa}"
+    password: "${DATABASE_PASSWORD:rankisa}"
+  sql:
+    init:
+      mode: "always"
+  mail:
+    host: "smtp.gmail.com"
+    port: 587
+    username: "${RANKISA_MAIL_USERNAME:rankisaadmin@gmail.com}"
+    password: "${RANKISA_MAIL_APP_PASSWORD:}"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+logging:
+  file:
+    name: "${LOGGING_FILE_NAME:logs/rankisa.log}"
+rankisa:
+  mail:
+    from: "${RANKISA_MAIL_FROM:${spring.mail.username}}"
+  public-base-url: "${RANKISA_PUBLIC_BASE_URL:http://localhost:8080}"
+  admin:
+    email: "${RANKISA_ADMIN_EMAIL:}"
+    password: "${RANKISA_ADMIN_PASSWORD:}"
+  test-user:
+    email: "${RANKISA_TEST_USER_EMAIL:}"
+    password: "${RANKISA_TEST_USER_PASSWORD:}"
+    previous-email: "${RANKISA_TEST_USER_PREVIOUS_EMAIL:}"
+  exam:
+    fee-rupees: "${RANKISA_EXAM_FEE_RUPEES:1999}"
+    caa:
+      fee-rupees: "${RANKISA_CAA_FEE_RUPEES:999}"
+    cap:
+      fee-rupees: "${RANKISA_CAP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    caia:
+      fee-rupees: "${RANKISA_CAIA_FEE_RUPEES:2999}"
+    cgas:
+      fee-rupees: "${RANKISA_CGAS_FEE_RUPEES:999}"

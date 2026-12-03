@@ -18,6 +18,6 @@ COPY --from=build /workspace/target/RANKISA-*.jar /app/app.jar
 COPY --from=build /workspace/data/ /app/data/
 RUN mkdir -p /app/logs
 
-EXPOSE 8080
+EXPOSE 80 8080
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
