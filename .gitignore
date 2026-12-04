@@ -5,6 +5,7 @@ target/
 !/data/questions-cap.json
 !/data/questions-caia.json
 !/data/questions-cgas.json
+!/data/questions-caap.json
 !/data/CERTIFICATE/
 !/data/CERTIFICATE/**
 !/data/guide/

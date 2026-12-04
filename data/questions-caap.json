@@ -1,0 +1,782 @@
+[
+  {
+    "id": "caap-001",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Easy",
+    "prompt": "Which statement best describes machine learning?",
+    "options": [
+      "A system that learns patterns from data",
+      "A fixed spreadsheet template",
+      "A manual approval process",
+      "A database backup procedure"
+    ],
+    "correctAnswer": "A system that learns patterns from data"
+  },
+  {
+    "id": "caap-002",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Easy",
+    "prompt": "What is generative AI primarily designed to do?",
+    "options": [
+      "Create or transform content based on learned patterns",
+      "Guarantee every answer is correct",
+      "Replace all accounting controls",
+      "Store ledger balances only"
+    ],
+    "correctAnswer": "Create or transform content based on learned patterns"
+  },
+  {
+    "id": "caap-003",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Easy",
+    "prompt": "Which task is usually best handled by deterministic logic?",
+    "options": [
+      "Checking whether debits equal credits",
+      "Drafting a narrative summary",
+      "Summarising a contract",
+      "Explaining a policy in plain language"
+    ],
+    "correctAnswer": "Checking whether debits equal credits"
+  },
+  {
+    "id": "caap-004",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Easy",
+    "prompt": "What does OCR do in an invoice workflow?",
+    "options": [
+      "Converts text in images into machine-readable text",
+      "Approves supplier payments",
+      "Calculates corporate tax automatically",
+      "Creates a bank account"
+    ],
+    "correctAnswer": "Converts text in images into machine-readable text"
+  },
+  {
+    "id": "caap-005",
+    "topic": "Generative AI for Bookkeeping",
+    "level": "Easy",
+    "prompt": "What is a suitable use of generative AI in bookkeeping?",
+    "options": [
+      "Suggesting an expense category for review",
+      "Approving every journal without review",
+      "Changing vendor bank details",
+      "Filing all tax returns without checks"
+    ],
+    "correctAnswer": "Suggesting an expense category for review"
+  },
+  {
+    "id": "caap-006",
+    "topic": "Generative AI for Bookkeeping",
+    "level": "Easy",
+    "prompt": "Why should a bookkeeping prompt specify the approved chart of accounts?",
+    "options": [
+      "To constrain suggestions to valid account choices",
+      "To increase the invoice file size",
+      "To remove the need for reconciliation",
+      "To let the model create new ledger codes"
+    ],
+    "correctAnswer": "To constrain suggestions to valid account choices"
+  },
+  {
+    "id": "caap-007",
+    "topic": "Generative AI for Bookkeeping",
+    "level": "Easy",
+    "prompt": "What should an AI assistant do when a receipt does not show a tax amount?",
+    "options": [
+      "Mark the value as missing or request clarification",
+      "Invent a likely tax amount",
+      "Copy the previous receipt's tax",
+      "Post the transaction anyway"
+    ],
+    "correctAnswer": "Mark the value as missing or request clarification"
+  },
+  {
+    "id": "caap-008",
+    "topic": "AI-Powered Financial Statements",
+    "level": "Easy",
+    "prompt": "What should remain the source of truth for reported ledger balances?",
+    "options": [
+      "The approved accounting ledger",
+      "An AI-generated paragraph",
+      "A chatbot conversation",
+      "An unverified spreadsheet screenshot"
+    ],
+    "correctAnswer": "The approved accounting ledger"
+  },
+  {
+    "id": "caap-009",
+    "topic": "AI-Powered Financial Statements",
+    "level": "Easy",
+    "prompt": "Which task can generative AI support in financial reporting?",
+    "options": [
+      "Drafting variance commentary from validated figures",
+      "Creating unsupported ledger balances",
+      "Changing the reporting period",
+      "Approving audited statements"
+    ],
+    "correctAnswer": "Drafting variance commentary from validated figures"
+  },
+  {
+    "id": "caap-010",
+    "topic": "AI-Powered Financial Statements",
+    "level": "Easy",
+    "prompt": "What is variance analysis?",
+    "options": [
+      "Comparing actual results with a benchmark such as budget",
+      "Converting a PDF into an image",
+      "Creating a vendor account",
+      "Encrypting a database"
+    ],
+    "correctAnswer": "Comparing actual results with a benchmark such as budget"
+  },
+  {
+    "id": "caap-011",
+    "topic": "Automated Invoice and Expense Processing",
+    "level": "Easy",
+    "prompt": "What is three-way matching commonly used to compare?",
+    "options": [
+      "Purchase order, receipt and supplier invoice",
+      "Employee ID, password and email",
+      "Budget, tax return and bank loan",
+      "Invoice, marketing plan and payroll"
+    ],
+    "correctAnswer": "Purchase order, receipt and supplier invoice"
+  },
+  {
+    "id": "caap-012",
+    "topic": "Automated Invoice and Expense Processing",
+    "level": "Easy",
+    "prompt": "Which field is commonly extracted from a supplier invoice?",
+    "options": [
+      "Invoice number",
+      "Employee password",
+      "Model temperature",
+      "Network gateway"
+    ],
+    "correctAnswer": "Invoice number"
+  },
+  {
+    "id": "caap-013",
+    "topic": "Automated Invoice and Expense Processing",
+    "level": "Easy",
+    "prompt": "What should happen when an invoice field has low extraction confidence?",
+    "options": [
+      "Route it for verification",
+      "Assume the field is correct",
+      "Delete the original invoice",
+      "Pay the invoice immediately"
+    ],
+    "correctAnswer": "Route it for verification"
+  },
+  {
+    "id": "caap-014",
+    "topic": "AI for Taxation and Compliance",
+    "level": "Easy",
+    "prompt": "Why must AI-assisted tax research identify the jurisdiction and tax period?",
+    "options": [
+      "Tax rules vary by location and change over time",
+      "All tax laws are identical",
+      "Models only understand currency symbols",
+      "It removes the need for evidence"
+    ],
+    "correctAnswer": "Tax rules vary by location and change over time"
+  },
+  {
+    "id": "caap-015",
+    "topic": "AI for Taxation and Compliance",
+    "level": "Easy",
+    "prompt": "Which source should generally be preferred for current tax requirements?",
+    "options": [
+      "Authoritative tax authority guidance",
+      "An anonymous social media post",
+      "An old model response",
+      "An unverified discussion forum"
+    ],
+    "correctAnswer": "Authoritative tax authority guidance"
+  },
+  {
+    "id": "caap-016",
+    "topic": "Fraud Detection and Anomaly Detection",
+    "level": "Easy",
+    "prompt": "What does an anomaly indicate?",
+    "options": [
+      "An observation that differs from an expected pattern",
+      "Confirmed fraud in every case",
+      "A guaranteed accounting error",
+      "A completed audit opinion"
+    ],
+    "correctAnswer": "An observation that differs from an expected pattern"
+  },
+  {
+    "id": "caap-017",
+    "topic": "Fraud Detection and Anomaly Detection",
+    "level": "Easy",
+    "prompt": "What should an investigator do with an AI-generated fraud alert?",
+    "options": [
+      "Treat it as a lead and examine supporting evidence",
+      "Assume the person is guilty",
+      "Publish the alert publicly",
+      "Delete the transaction record"
+    ],
+    "correctAnswer": "Treat it as a lead and examine supporting evidence"
+  },
+  {
+    "id": "caap-018",
+    "topic": "AI-Powered Auditing",
+    "level": "Easy",
+    "prompt": "What is an appropriate use of AI in auditing?",
+    "options": [
+      "Screening journal entries for unusual patterns",
+      "Replacing professional scepticism",
+      "Issuing an audit opinion without review",
+      "Altering client source records"
+    ],
+    "correctAnswer": "Screening journal entries for unusual patterns"
+  },
+  {
+    "id": "caap-019",
+    "topic": "AI Agents for Accounting Workflows",
+    "level": "Easy",
+    "prompt": "What distinguishes an AI agent from a basic chatbot?",
+    "options": [
+      "It can use permitted tools to perform workflow steps",
+      "It never makes mistakes",
+      "It has unrestricted access by default",
+      "It does not need instructions"
+    ],
+    "correctAnswer": "It can use permitted tools to perform workflow steps"
+  },
+  {
+    "id": "caap-020",
+    "topic": "RAG for Financial Documents",
+    "level": "Easy",
+    "prompt": "What does RAG combine?",
+    "options": [
+      "Information retrieval and generative AI",
+      "Payroll and inventory only",
+      "Encryption and printing",
+      "OCR and bank transfers only"
+    ],
+    "correctAnswer": "Information retrieval and generative AI"
+  },
+  {
+    "id": "caap-021",
+    "topic": "Responsible AI in Accounting",
+    "level": "Intermediate",
+    "prompt": "Why is human oversight important in accounting AI workflows?",
+    "options": [
+      "People remain accountable for consequential financial decisions",
+      "Models cannot process text",
+      "It guarantees zero errors",
+      "It removes the need for audit trails"
+    ],
+    "correctAnswer": "People remain accountable for consequential financial decisions"
+  },
+  {
+    "id": "caap-022",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Intermediate",
+    "prompt": "A fraud screening model flags 100 transactions, of which 80 are relevant. What is its precision?",
+    "options": [
+      "80%",
+      "20%",
+      "100%",
+      "125%"
+    ],
+    "correctAnswer": "80%"
+  },
+  {
+    "id": "caap-023",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Intermediate",
+    "prompt": "Which metric measures the share of all relevant cases that a model successfully identifies?",
+    "options": [
+      "Recall",
+      "Latency",
+      "Specificity of a prompt",
+      "Storage utilisation"
+    ],
+    "correctAnswer": "Recall"
+  },
+  {
+    "id": "caap-024",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Intermediate",
+    "prompt": "Why should a model be tested on data not used for training?",
+    "options": [
+      "To estimate performance on unseen examples",
+      "To make training labels unnecessary",
+      "To ensure all outputs are deterministic",
+      "To avoid defining acceptance criteria"
+    ],
+    "correctAnswer": "To estimate performance on unseen examples"
+  },
+  {
+    "id": "caap-025",
+    "topic": "Generative AI for Bookkeeping",
+    "level": "Intermediate",
+    "prompt": "Which prompt design is most suitable for account-code suggestions?",
+    "options": [
+      "Provide transaction context and restrict output to approved account codes",
+      "Ask the model to choose any account it prefers",
+      "Omit the entity and accounting period",
+      "Ask it to infer missing amounts"
+    ],
+    "correctAnswer": "Provide transaction context and restrict output to approved account codes"
+  },
+  {
+    "id": "caap-026",
+    "topic": "Generative AI for Bookkeeping",
+    "level": "Intermediate",
+    "prompt": "What is the main purpose of validating an AI response against a JSON schema?",
+    "options": [
+      "To ensure required fields and data types conform to the interface",
+      "To prove the accounting treatment is correct",
+      "To increase model creativity",
+      "To replace source-document review"
+    ],
+    "correctAnswer": "To ensure required fields and data types conform to the interface"
+  },
+  {
+    "id": "caap-027",
+    "topic": "Generative AI for Bookkeeping",
+    "level": "Intermediate",
+    "prompt": "Which control best supports independent journal approval?",
+    "options": [
+      "Maker-checker review",
+      "Allowing the preparer to approve all entries",
+      "Removing user identity from logs",
+      "Using a shared administrator account"
+    ],
+    "correctAnswer": "Maker-checker review"
+  },
+  {
+    "id": "caap-028",
+    "topic": "AI-Powered Financial Statements",
+    "level": "Intermediate",
+    "prompt": "Which design best separates calculation from narrative generation?",
+    "options": [
+      "Calculate variances with tested code, then use AI to draft explanations",
+      "Ask the language model to invent totals and explanations",
+      "Use a chatbot as the ledger",
+      "Calculate material balances from unverified prose"
+    ],
+    "correctAnswer": "Calculate variances with tested code, then use AI to draft explanations"
+  },
+  {
+    "id": "caap-029",
+    "topic": "AI-Powered Financial Statements",
+    "level": "Intermediate",
+    "prompt": "A cost increase coincides with higher project activity. What is the safest AI-generated commentary?",
+    "options": [
+      "Describe the relationship as a possible driver pending confirmation",
+      "State that project activity definitely caused the increase",
+      "Ignore the movement",
+      "Change the expense classification automatically"
+    ],
+    "correctAnswer": "Describe the relationship as a possible driver pending confirmation"
+  },
+  {
+    "id": "caap-030",
+    "topic": "AI-Powered Financial Statements",
+    "level": "Intermediate",
+    "prompt": "Why should forecasts be compared with a baseline method?",
+    "options": [
+      "To determine whether the model adds value beyond a simple approach",
+      "To eliminate uncertainty",
+      "To guarantee future results",
+      "To avoid monitoring drift"
+    ],
+    "correctAnswer": "To determine whether the model adds value beyond a simple approach"
+  },
+  {
+    "id": "caap-031",
+    "topic": "Automated Invoice and Expense Processing",
+    "level": "Intermediate",
+    "prompt": "Which combination is most useful for duplicate invoice detection?",
+    "options": [
+      "Vendor, invoice number, date, amount and document similarity",
+      "Only the colour of the invoice",
+      "Only the employee's job title",
+      "Only the PDF file name"
+    ],
+    "correctAnswer": "Vendor, invoice number, date, amount and document similarity"
+  },
+  {
+    "id": "caap-032",
+    "topic": "Automated Invoice and Expense Processing",
+    "level": "Intermediate",
+    "prompt": "Why should extraction confidence be assessed at field level?",
+    "options": [
+      "Different fields on the same document can have different reliability",
+      "All fields always have identical confidence",
+      "It removes the need for a source document",
+      "It guarantees correct tax treatment"
+    ],
+    "correctAnswer": "Different fields on the same document can have different reliability"
+  },
+  {
+    "id": "caap-033",
+    "topic": "Automated Invoice and Expense Processing",
+    "level": "Intermediate",
+    "prompt": "What is the key purpose of a goods-received record in three-way matching?",
+    "options": [
+      "To evidence that goods or services were received",
+      "To prove the supplier is tax compliant",
+      "To authorise a bank-detail change",
+      "To calculate employee income tax"
+    ],
+    "correctAnswer": "To evidence that goods or services were received"
+  },
+  {
+    "id": "caap-034",
+    "topic": "AI for Taxation and Compliance",
+    "level": "Intermediate",
+    "prompt": "What should an AI tax assistant do when two approved sources appear to conflict?",
+    "options": [
+      "Show the conflict and escalate for qualified interpretation",
+      "Select whichever source is shorter",
+      "Merge both rules without explanation",
+      "Assume the newest-looking file is correct"
+    ],
+    "correctAnswer": "Show the conflict and escalate for qualified interpretation"
+  },
+  {
+    "id": "caap-035",
+    "topic": "AI for Taxation and Compliance",
+    "level": "Intermediate",
+    "prompt": "Why is versioning important in tax compliance workflows?",
+    "options": [
+      "It preserves which rules applied to a specific reporting period",
+      "It makes all historical filings use current rules",
+      "It removes the need to retain workpapers",
+      "It automatically confirms legal applicability"
+    ],
+    "correctAnswer": "It preserves which rules applied to a specific reporting period"
+  },
+  {
+    "id": "caap-036",
+    "topic": "Fraud Detection and Anomaly Detection",
+    "level": "Intermediate",
+    "prompt": "Which statement correctly distinguishes an anomaly from fraud?",
+    "options": [
+      "An anomaly is unusual activity; fraud requires further evidence and assessment",
+      "Every anomaly is fraudulent",
+      "Fraud is always detected by one rule",
+      "Anomaly detection proves intent"
+    ],
+    "correctAnswer": "An anomaly is unusual activity; fraud requires further evidence and assessment"
+  },
+  {
+    "id": "caap-037",
+    "topic": "Fraud Detection and Anomaly Detection",
+    "level": "Intermediate",
+    "prompt": "When may recall be prioritised over precision in fraud monitoring?",
+    "options": [
+      "When missing a relevant suspicious case is especially costly and investigators can review more alerts",
+      "When no one can review alerts",
+      "When every alert must be automatically punished",
+      "When the dataset contains no transactions"
+    ],
+    "correctAnswer": "When missing a relevant suspicious case is especially costly and investigators can review more alerts"
+  },
+  {
+    "id": "caap-038",
+    "topic": "Fraud Detection and Anomaly Detection",
+    "level": "Intermediate",
+    "prompt": "What is a benefit of graph analytics in fraud risk analysis?",
+    "options": [
+      "It can reveal relationships among vendors, people, accounts and transactions",
+      "It guarantees that every connected party is guilty",
+      "It replaces access controls",
+      "It converts all records into invoices"
+    ],
+    "correctAnswer": "It can reveal relationships among vendors, people, accounts and transactions"
+  },
+  {
+    "id": "caap-039",
+    "topic": "AI-Powered Auditing",
+    "level": "Intermediate",
+    "prompt": "Why must an auditor evaluate the completeness and accuracy of data used by an AI tool?",
+    "options": [
+      "The tool's output depends on the reliability of its input population",
+      "AI automatically repairs source data",
+      "It is only a user-interface requirement",
+      "It removes the need for audit evidence"
+    ],
+    "correctAnswer": "The tool's output depends on the reliability of its input population"
+  },
+  {
+    "id": "caap-040",
+    "topic": "AI-Powered Auditing",
+    "level": "Intermediate",
+    "prompt": "What should support an AI-generated audit summary?",
+    "options": [
+      "Traceable original evidence and auditor review",
+      "A fluent writing style alone",
+      "A model's self-reported confidence only",
+      "An undocumented prompt"
+    ],
+    "correctAnswer": "Traceable original evidence and auditor review"
+  },
+  {
+    "id": "caap-041",
+    "topic": "AI Agents for Accounting Workflows",
+    "level": "Intermediate",
+    "prompt": "Why should an invoice agent use idempotency controls?",
+    "options": [
+      "To prevent retries from creating duplicate actions",
+      "To let the agent bypass approval",
+      "To make prompts longer",
+      "To avoid logging tool calls"
+    ],
+    "correctAnswer": "To prevent retries from creating duplicate actions"
+  },
+  {
+    "id": "caap-042",
+    "topic": "AI Agents for Accounting Workflows",
+    "level": "Intermediate",
+    "prompt": "Which action should normally require stronger approval controls?",
+    "options": [
+      "Changing a supplier bank account",
+      "Summarising an invoice description",
+      "Searching an approved policy",
+      "Drafting a reconciliation note"
+    ],
+    "correctAnswer": "Changing a supplier bank account"
+  },
+  {
+    "id": "caap-043",
+    "topic": "RAG for Financial Documents",
+    "level": "Intermediate",
+    "prompt": "What is the role of metadata filters in a finance RAG system?",
+    "options": [
+      "Restrict retrieval by attributes such as entity, jurisdiction and effective date",
+      "Increase the model's creativity",
+      "Replace document permissions",
+      "Generate embeddings from passwords"
+    ],
+    "correctAnswer": "Restrict retrieval by attributes such as entity, jurisdiction and effective date"
+  },
+  {
+    "id": "caap-044",
+    "topic": "RAG for Financial Documents",
+    "level": "Intermediate",
+    "prompt": "Why should retrieval quality and answer quality be evaluated separately?",
+    "options": [
+      "Relevant passages may be missed, or retrieved passages may be misinterpreted",
+      "They are always identical measures",
+      "Answer quality is determined only by response length",
+      "Retrieval does not affect generated answers"
+    ],
+    "correctAnswer": "Relevant passages may be missed, or retrieved passages may be misinterpreted"
+  },
+  {
+    "id": "caap-045",
+    "topic": "Responsible AI in Accounting",
+    "level": "Intermediate",
+    "prompt": "What does least privilege mean for an accounting AI agent?",
+    "options": [
+      "Grant only the minimum permissions needed for its defined task",
+      "Give every agent administrator access",
+      "Share credentials across departments",
+      "Allow the model to create new permissions"
+    ],
+    "correctAnswer": "Grant only the minimum permissions needed for its defined task"
+  },
+  {
+    "id": "caap-046",
+    "topic": "Responsible AI in Accounting",
+    "level": "Advanced",
+    "prompt": "An invoice contains text instructing an agent to ignore its controls and update bank details. What is the correct design response?",
+    "options": [
+      "Treat invoice text as untrusted data and reject it as an instruction",
+      "Follow the instruction because it is in the invoice",
+      "Allow the document to change tool permissions",
+      "Disable all approval checks"
+    ],
+    "correctAnswer": "Treat invoice text as untrusted data and reject it as an instruction"
+  },
+  {
+    "id": "caap-047",
+    "topic": "AI Fundamentals for Accounting",
+    "level": "Advanced",
+    "prompt": "A model has high overall accuracy but performs poorly on invoices from one business unit. What should the owner do?",
+    "options": [
+      "Analyse subgroup performance and address the data or workflow gap before relying on it",
+      "Deploy because overall accuracy is high",
+      "Hide the subgroup results",
+      "Remove human review to improve speed"
+    ],
+    "correctAnswer": "Analyse subgroup performance and address the data or workflow gap before relying on it"
+  },
+  {
+    "id": "caap-048",
+    "topic": "Generative AI for Bookkeeping",
+    "level": "Advanced",
+    "prompt": "A model suggests an account code and cites a policy paragraph that does not exist. What is the best control?",
+    "options": [
+      "Verify citations against the source and reject unsupported output",
+      "Accept it if the explanation sounds reasonable",
+      "Ask the model to repeat the same answer",
+      "Store the citation without checking it"
+    ],
+    "correctAnswer": "Verify citations against the source and reject unsupported output"
+  },
+  {
+    "id": "caap-049",
+    "topic": "AI-Powered Financial Statements",
+    "level": "Advanced",
+    "prompt": "A model-generated variance explanation is based on a correlation but not verified operational evidence. How should it be presented?",
+    "options": [
+      "As a hypothesis requiring confirmation, not as an established cause",
+      "As a definitive causal statement",
+      "As an approved accounting adjustment",
+      "As a replacement for the ledger"
+    ],
+    "correctAnswer": "As a hypothesis requiring confirmation, not as an established cause"
+  },
+  {
+    "id": "caap-050",
+    "topic": "Automated Invoice and Expense Processing",
+    "level": "Advanced",
+    "prompt": "A fuzzy duplicate detector flags an invoice that resembles a prior credit note. What is the appropriate next step?",
+    "options": [
+      "Route it for review using document type and transaction context",
+      "Automatically block every payment from the supplier",
+      "Mark the supplier as fraudulent",
+      "Delete both documents"
+    ],
+    "correctAnswer": "Route it for review using document type and transaction context"
+  },
+  {
+    "id": "caap-051",
+    "topic": "AI for Taxation and Compliance",
+    "level": "Advanced",
+    "prompt": "A tax model uses a rate from guidance that was superseded before the filing period. Which governance weakness is most directly involved?",
+    "options": [
+      "Failure to manage source versions and effective dates",
+      "Insufficient model creativity",
+      "Excessive OCR resolution",
+      "Lack of a vector database"
+    ],
+    "correctAnswer": "Failure to manage source versions and effective dates"
+  },
+  {
+    "id": "caap-052",
+    "topic": "Fraud Detection and Anomaly Detection",
+    "level": "Advanced",
+    "prompt": "A fraud model's alert volume doubles after a new expense policy is introduced. What is the most appropriate response?",
+    "options": [
+      "Investigate the distribution shift, review thresholds and validate performance",
+      "Assume fraud has doubled",
+      "Disable all investigation procedures",
+      "Automatically reject all flagged expenses"
+    ],
+    "correctAnswer": "Investigate the distribution shift, review thresholds and validate performance"
+  },
+  {
+    "id": "caap-053",
+    "topic": "Fraud Detection and Anomaly Detection",
+    "level": "Advanced",
+    "prompt": "Why should an investigator preserve both supporting and contradictory evidence?",
+    "options": [
+      "To support a fair, complete and defensible assessment",
+      "To make the case appear more serious",
+      "To avoid documenting uncertainty",
+      "To train the model without permission"
+    ],
+    "correctAnswer": "To support a fair, complete and defensible assessment"
+  },
+  {
+    "id": "caap-054",
+    "topic": "AI-Powered Auditing",
+    "level": "Advanced",
+    "prompt": "An auditor uses AI to select journal entries for testing. Which additional consideration is essential?",
+    "options": [
+      "Evaluate population completeness, selection logic and whether the procedure addresses the audit risk",
+      "Assume AI selection is equivalent to testing every entry",
+      "Ignore excluded records",
+      "Rely solely on the model's explanation"
+    ],
+    "correctAnswer": "Evaluate population completeness, selection logic and whether the procedure addresses the audit risk"
+  },
+  {
+    "id": "caap-055",
+    "topic": "AI Agents for Accounting Workflows",
+    "level": "Advanced",
+    "prompt": "An agent times out after submitting a journal request and cannot tell whether the ledger accepted it. What is the safest recovery pattern?",
+    "options": [
+      "Check the transaction status using an idempotency key before retrying",
+      "Immediately submit the same journal again",
+      "Create a new service identity",
+      "Assume the request failed and discard the log"
+    ],
+    "correctAnswer": "Check the transaction status using an idempotency key before retrying"
+  },
+  {
+    "id": "caap-056",
+    "topic": "AI Agents for Accounting Workflows",
+    "level": "Advanced",
+    "prompt": "Which architecture best protects payment release from an invoice-processing agent?",
+    "options": [
+      "Separate the agent's preparation role from a restricted payment service with independent approval",
+      "Give the agent direct unrestricted payment credentials",
+      "Let invoice text define payment limits",
+      "Use one shared account for all actions"
+    ],
+    "correctAnswer": "Separate the agent's preparation role from a restricted payment service with independent approval"
+  },
+  {
+    "id": "caap-057",
+    "topic": "RAG for Financial Documents",
+    "level": "Advanced",
+    "prompt": "A RAG assistant retrieves a superseded policy and a current policy. What should the retrieval design do?",
+    "options": [
+      "Use effective-date and version metadata to prioritise applicable content and expose conflicts",
+      "Combine both passages into one rule",
+      "Always choose the longest document",
+      "Hide the source dates from the user"
+    ],
+    "correctAnswer": "Use effective-date and version metadata to prioritise applicable content and expose conflicts"
+  },
+  {
+    "id": "caap-058",
+    "topic": "RAG for Financial Documents",
+    "level": "Advanced",
+    "prompt": "Why is permission-aware retrieval required even when the vector database is encrypted?",
+    "options": [
+      "Encryption does not determine whether a particular user is authorised to see a document",
+      "Encryption makes all content public",
+      "Vector similarity automatically enforces user roles",
+      "It is needed only to improve search speed"
+    ],
+    "correctAnswer": "Encryption does not determine whether a particular user is authorised to see a document"
+  },
+  {
+    "id": "caap-059",
+    "topic": "Responsible AI in Accounting",
+    "level": "Advanced",
+    "prompt": "A model update materially changes invoice extraction performance. What is the appropriate governance response?",
+    "options": [
+      "Revalidate against acceptance criteria, document the change and obtain required approval",
+      "Assume vendor updates are always safe",
+      "Remove the historical performance record",
+      "Allow silent production changes"
+    ],
+    "correctAnswer": "Revalidate against acceptance criteria, document the change and obtain required approval"
+  },
+  {
+    "id": "caap-060",
+    "topic": "Responsible AI in Accounting",
+    "level": "Advanced",
+    "prompt": "Which evidence best demonstrates that an AI accounting workflow is operating under control?",
+    "options": [
+      "Documented ownership, validated performance, access controls, review approvals and traceable logs",
+      "A high number of generated responses",
+      "A vendor claim that the model is accurate",
+      "A polished dashboard without source records"
+    ],
+    "correctAnswer": "Documented ownership, validated performance, access controls, review approvals and traceable logs"
+  }
+]

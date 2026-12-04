@@ -2,6 +2,7 @@ package com.example.rankisa.service;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -12,6 +13,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -39,12 +41,14 @@ public class QuestionBankService {
                                @Value("${rankisa.questions.caa-file:data/questions-caa.json}") String associateBankPath,
                                @Value("${rankisa.questions.cap-file:data/questions-cap.json}") String professionalBankPath,
                                @Value("${rankisa.questions.caia-file:data/questions-caia.json}") String architectBankPath,
-                               @Value("${rankisa.questions.cgas-file:data/questions-cgas.json}") String generativeAiSpecialistBankPath) {
+                               @Value("${rankisa.questions.cgas-file:data/questions-cgas.json}") String generativeAiSpecialistBankPath,
+                               @Value("${rankisa.questions.caap-file:data/questions-caap.json}") String accountingProfessionalBankPath) {
         this.questionsByExam = Map.of(
                 "CAA", readBank(objectMapper, Path.of(associateBankPath), 60, ASSOCIATE_LEVEL_COUNTS),
                 "CAP", readBank(objectMapper, Path.of(professionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS),
                 "CAIA", readBank(objectMapper, Path.of(architectBankPath), 60, ARCHITECT_LEVEL_COUNTS),
-                "CGAS", readBank(objectMapper, Path.of(generativeAiSpecialistBankPath), 60, SPECIALIST_LEVEL_COUNTS));
+                "CGAS", readBank(objectMapper, Path.of(generativeAiSpecialistBankPath), 60, SPECIALIST_LEVEL_COUNTS),
+                "CAAP", readBank(objectMapper, Path.of(accountingProfessionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS));
     }
 
     public List<Question> questions() {
@@ -126,6 +130,11 @@ public class QuestionBankService {
     public enum Level {
         EASY,
         INTERMEDIATE,
-        ADVANCED
+        ADVANCED;
+
+        @JsonCreator
+        public static Level fromJson(String value) {
+            return value == null ? null : valueOf(value.trim().toUpperCase(Locale.ROOT));
+        }
     }
 }

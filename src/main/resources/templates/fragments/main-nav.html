@@ -1,13 +1,43 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-<nav th:fragment="mainNav" class="top-nav" aria-label="Main">
-    <a th:each="certification : ${certifications}"
-       th:href="@{/pricing/{code}(code=${certification.code()})}"
-       th:title="${certification.title()}">
-        <span th:text="${certification.code()}">CAA</span>
-        <span class="nav-level" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(certification.levelLabel(), ' LEVEL', '')))}">Basic</span>
-    </a>
+<nav th:fragment="mainNav" class="top-nav" aria-label="Main navigation">
+    <details class="nav-menu" name="main-navigation">
+        <summary>AI &amp; Technology</summary>
+        <div class="nav-menu-items">
+            <a th:each="certification : ${certifications}"
+               th:if="${certification.code() != 'CAAP'}"
+               th:href="@{/pricing/{code}(code=${certification.code()})}"
+               th:title="${certification.title()}"
+               th:text="${certification.title()}">CAA Basic</a>
+        </div>
+    </details>
+    <details class="nav-menu" name="main-navigation">
+        <summary>AI for Business &amp; Professionals</summary>
+        <div class="nav-menu-items">
+            <a th:each="certification : ${certifications}"
+               th:if="${certification.code() == 'CAAP'}"
+               th:href="@{/pricing/{code}(code=${certification.code()})}"
+               th:title="${certification.title()}"
+               th:text="${certification.title()}">Certified AI Accounting Professional (CAAP)</a>
+        </div>
+    </details>
+    <a class="nav-link" th:href="@{/pricing}">Pricing</a>
+    <details class="nav-menu" name="main-navigation">
+        <summary>Resources</summary>
+        <div class="nav-menu-items">
+            <a th:each="certification : ${certifications}"
+               th:href="@{/pricing/{code}/guide(code=${certification.code()})}"
+               th:text="${certification.code() + ' Study Guide'}">CAA Study Guide</a>
+        </div>
+    </details>
+    <details class="nav-menu" name="main-navigation">
+        <summary>Contact</summary>
+        <div class="nav-menu-items contact-menu-content">
+            Contact support rankisaadmin@gmail.com · 9833682890
+        </div>
+    </details>
+    <script th:src="@{/navigation.js}" defer></script>
 </nav>
 </body>
 </html>

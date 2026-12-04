@@ -113,6 +113,8 @@ class RankisaApplicationTests {
     void loadsAllQuestionsAndExpectedDifficultyDistributionFromJson() {
         var questions = questionBankService.questions();
 
+        Assertions.assertTrue(accountController.certifications().stream()
+                .anyMatch(certification -> "CAAP".equals(certification.code())));
         Assertions.assertEquals(60, questions.size());
         Assertions.assertEquals(60, questionBankService.questions("CAA").size());
         Assertions.assertEquals(Map.of(
@@ -135,6 +137,12 @@ class RankisaApplicationTests {
                 QuestionBankService.Level.EASY, 20L,
                 QuestionBankService.Level.INTERMEDIATE, 25L,
                 QuestionBankService.Level.ADVANCED, 15L), questionBankService.questions("CGAS").stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+        Assertions.assertEquals(60, questionBankService.questions("CAAP").size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 20L,
+                QuestionBankService.Level.INTERMEDIATE, 25L,
+                QuestionBankService.Level.ADVANCED, 15L), questionBankService.questions("CAAP").stream()
                 .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
         Assertions.assertTrue(questions.stream().allMatch(question ->
                 question.options().size() == 4

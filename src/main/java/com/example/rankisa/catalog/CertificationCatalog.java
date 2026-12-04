@@ -13,9 +13,10 @@ public class CertificationCatalog {
             @Value("${rankisa.exam.caa.fee-rupees:999}") int associateFeeRupees,
             @Value("${rankisa.exam.cap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int professionalFeeRupees,
             @Value("${rankisa.exam.caia.fee-rupees:2999}") int architectFeeRupees,
-            @Value("${rankisa.exam.cgas.fee-rupees:1999}") int generativeAiSpecialistFeeRupees) {
+            @Value("${rankisa.exam.cgas.fee-rupees:1999}") int generativeAiSpecialistFeeRupees,
+            @Value("${rankisa.exam.caap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int accountingProfessionalFeeRupees) {
         if (associateFeeRupees < 0 || professionalFeeRupees < 0 || architectFeeRupees < 0
-                || generativeAiSpecialistFeeRupees < 0) {
+                || generativeAiSpecialistFeeRupees < 0 || accountingProfessionalFeeRupees < 0) {
             throw new IllegalArgumentException("Certification fees cannot be negative.");
         }
         this.certifications = List.of(
@@ -57,7 +58,18 @@ public class CertificationCatalog {
                                 "Fine-tuning and selecting models for a task",
                                 "AI agents, tool calling, and multimodal AI",
                                 "Evaluation and responsible AI"),
-                        60, 90, 70, generativeAiSpecialistFeeRupees));
+                        60, 90, 70, generativeAiSpecialistFeeRupees),
+                new Certification("CAAP", "Certified AI Accounting Professional (CAAP)", "PROFESSIONAL LEVEL",
+                        "Apply AI to accounting workflows, financial statements, bookkeeping, invoicing, tax compliance, auditing, and fraud detection.",
+                        List.of(
+                                "AI fundamentals for accounting",
+                                "Generative AI for bookkeeping and financial statements",
+                                "Automated invoice and expense processing",
+                                "AI for taxation and compliance",
+                                "Fraud detection and AI-powered auditing",
+                                "AI agents and RAG for accounting workflows",
+                                "Responsible AI in accounting"),
+                        60, 90, 70, accountingProfessionalFeeRupees));
     }
 
     public List<Certification> all() {

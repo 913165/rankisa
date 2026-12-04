@@ -46,3 +46,5 @@ rankisa:
       fee-rupees: "${RANKISA_CAIA_FEE_RUPEES:2999}"
     cgas:
       fee-rupees: "${RANKISA_CGAS_FEE_RUPEES:999}"
+    caap:
+      fee-rupees: "${RANKISA_CAAP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
