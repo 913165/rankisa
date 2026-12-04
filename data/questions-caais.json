@@ -1,0 +1,782 @@
+[
+  {
+    "id": "caais-001",
+    "topic": "Foundations of Agentic AI and Autonomous Systems",
+    "level": "Easy",
+    "prompt": "Which feature most clearly separates an agent from a simple question-answering chatbot?",
+    "options": [
+      "It pursues a goal by choosing actions and using tools",
+      "It relies on a larger language model trained on far more data than usual",
+      "It produces longer and more detailed answers",
+      "It runs without any configured instructions"
+    ],
+    "correctAnswer": "It pursues a goal by choosing actions and using tools"
+  },
+  {
+    "id": "caais-002",
+    "topic": "Foundations of Agentic AI and Autonomous Systems",
+    "level": "Easy",
+    "prompt": "In the agent loop, what happens right after a tool returns a result?",
+    "options": [
+      "The result is saved as a new system instruction that the model must obey",
+      "The result becomes an observation that informs the next decision",
+      "The earlier plan is discarded and rebuilt from nothing",
+      "The task is marked complete without any further checks"
+    ],
+    "correctAnswer": "The result becomes an observation that informs the next decision"
+  },
+  {
+    "id": "caais-003",
+    "topic": "LLMs, Reasoning and Planning",
+    "level": "Easy",
+    "prompt": "What is a large language model primarily trained to do?",
+    "options": [
+      "Execute actions in external systems on its own",
+      "Check user permissions before answering requests",
+      "Generate likely next tokens based on the supplied context",
+      "Look up verified facts from a built-in database of trusted sources"
+    ],
+    "correctAnswer": "Generate likely next tokens based on the supplied context"
+  },
+  {
+    "id": "caais-004",
+    "topic": "LLMs, Reasoning and Planning",
+    "level": "Easy",
+    "prompt": "What is task decomposition?",
+    "options": [
+      "Splitting a larger goal into smaller steps with clear outputs",
+      "Removing intermediate results from memory to save context space and cost",
+      "Merging several goals into one broad instruction",
+      "Assigning the whole goal to the largest model available"
+    ],
+    "correctAnswer": "Splitting a larger goal into smaller steps with clear outputs"
+  },
+  {
+    "id": "caais-005",
+    "topic": "AI Agents, Tools and Function Calling",
+    "level": "Easy",
+    "prompt": "What is a tool in an agent system?",
+    "options": [
+      "A credential that grants the agent broad access to every connected business service",
+      "A dataset used to fine-tune the language model",
+      "A defined capability the agent can request to reach an external service",
+      "A saved reasoning trace that the model produced earlier"
+    ],
+    "correctAnswer": "A defined capability the agent can request to reach an external service"
+  },
+  {
+    "id": "caais-006",
+    "topic": "Agent Memory and Context Management",
+    "level": "Easy",
+    "prompt": "Which memory type tracks the current task, such as the order ID and steps completed?",
+    "options": [
+      "Semantic memory",
+      "Working memory",
+      "Episodic memory",
+      "Parametric memory"
+    ],
+    "correctAnswer": "Working memory"
+  },
+  {
+    "id": "caais-007",
+    "topic": "RAG and Knowledge-Driven Agents",
+    "level": "Easy",
+    "prompt": "What does an embedding provide in a RAG system?",
+    "options": [
+      "An encrypted copy of the source document stored beside the index",
+      "A summary written for the end user",
+      "A numeric representation used for similarity search",
+      "A permission token for each retrieved passage"
+    ],
+    "correctAnswer": "A numeric representation used for similarity search"
+  },
+  {
+    "id": "caais-008",
+    "topic": "RAG and Knowledge-Driven Agents",
+    "level": "Easy",
+    "prompt": "What is the main advantage of RAG over fine-tuning for a policy that changes often?",
+    "options": [
+      "New documents can be re-indexed and cited without retraining",
+      "Retrieval removes the need to version documents",
+      "The model's weights are updated automatically with each change",
+      "Answers no longer need any supporting source"
+    ],
+    "correctAnswer": "New documents can be re-indexed and cited without retraining"
+  },
+  {
+    "id": "caais-009",
+    "topic": "Multi-Agent Systems and Collaboration",
+    "level": "Easy",
+    "prompt": "What is a supervisor agent commonly responsible for?",
+    "options": [
+      "Delegating subtasks and integrating worker results",
+      "Replacing validation inside each tool",
+      "Storing credentials on behalf of every worker",
+      "Training and fine-tuning the models that its workers use"
+    ],
+    "correctAnswer": "Delegating subtasks and integrating worker results"
+  },
+  {
+    "id": "caais-010",
+    "topic": "Agent Frameworks and Orchestration",
+    "level": "Easy",
+    "prompt": "What is orchestration in an agent application?",
+    "options": [
+      "Encrypting traffic between internal services",
+      "Writing the system prompt for the model",
+      "Selecting the embedding model and vector index for retrieval",
+      "Coordinating steps, state, routing and execution"
+    ],
+    "correctAnswer": "Coordinating steps, state, routing and execution"
+  },
+  {
+    "id": "caais-011",
+    "topic": "Agentic Workflows, MCP and External Integrations",
+    "level": "Easy",
+    "prompt": "What is MCP designed to help standardise?",
+    "options": [
+      "How AI applications connect to external tools and context",
+      "How prompts are formatted for fine-tuning",
+      "How vector indexes and their metadata are stored on disk by databases",
+      "How language models are trained on new data"
+    ],
+    "correctAnswer": "How AI applications connect to external tools and context"
+  },
+  {
+    "id": "caais-012",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Easy",
+    "prompt": "What is prompt injection?",
+    "options": [
+      "A test that measures retrieval recall",
+      "A slow response caused by a very long prompt and a busy server",
+      "A method for compressing the context window",
+      "Untrusted content trying to change the model's behaviour"
+    ],
+    "correctAnswer": "Untrusted content trying to change the model's behaviour"
+  },
+  {
+    "id": "caais-013",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Easy",
+    "prompt": "What does least privilege mean?",
+    "options": [
+      "Granting only the permissions a defined task needs",
+      "Using one shared credential for every tool",
+      "Giving each agent broad access to related systems to avoid errors",
+      "Removing permission checks for trusted users"
+    ],
+    "correctAnswer": "Granting only the permissions a defined task needs"
+  },
+  {
+    "id": "caais-014",
+    "topic": "Production Deployment, Monitoring and Governance",
+    "level": "Easy",
+    "prompt": "What does tracing help an operator understand?",
+    "options": [
+      "The full source code and weights of the language model being deployed",
+      "The path of model calls, tool calls and decisions within one task",
+      "The training data behind each model",
+      "The screen size of the user's device"
+    ],
+    "correctAnswer": "The path of model calls, tool calls and decisions within one task"
+  },
+  {
+    "id": "caais-015",
+    "topic": "Foundations of Agentic AI and Autonomous Systems",
+    "level": "Intermediate",
+    "prompt": "A task has exact eligibility rules and a fixed sequence of steps. Which design fits best?",
+    "options": [
+      "An autonomous agent that chooses its steps at run time",
+      "A chatbot that answers from its general training knowledge",
+      "A multi-agent network that votes on each eligibility result",
+      "A deterministic workflow with ordinary code for the rules"
+    ],
+    "correctAnswer": "A deterministic workflow with ordinary code for the rules"
+  },
+  {
+    "id": "caais-016",
+    "topic": "Foundations of Agentic AI and Autonomous Systems",
+    "level": "Intermediate",
+    "prompt": "Why should the level of autonomy match the risk of an action?",
+    "options": [
+      "Riskier actions gain from fewer checks to reduce delay",
+      "Autonomy level has little effect on the cost of an error",
+      "Low-impact actions should need more approval than high-impact ones",
+      "Higher-impact actions need stronger controls and human oversight"
+    ],
+    "correctAnswer": "Higher-impact actions need stronger controls and human oversight"
+  },
+  {
+    "id": "caais-017",
+    "topic": "LLMs, Reasoning and Planning",
+    "level": "Intermediate",
+    "prompt": "Why set a maximum iteration limit on an agent?",
+    "options": [
+      "To improve the accuracy of each single decision",
+      "To stop runaway loops and bound cost and latency",
+      "To enlarge the context available to the model",
+      "To make the plan easier for the model to explain"
+    ],
+    "correctAnswer": "To stop runaway loops and bound cost and latency"
+  },
+  {
+    "id": "caais-018",
+    "topic": "LLMs, Reasoning and Planning",
+    "level": "Intermediate",
+    "prompt": "Which planning pattern suits troubleshooting where each observation changes the next step?",
+    "options": [
+      "A report template filled in section by section",
+      "A single call that returns the final answer directly",
+      "A fixed plan written once and executed unchanged",
+      "An iterative loop that picks a tool after each observation"
+    ],
+    "correctAnswer": "An iterative loop that picks a tool after each observation"
+  },
+  {
+    "id": "caais-019",
+    "topic": "AI Agents, Tools and Function Calling",
+    "level": "Intermediate",
+    "prompt": "A tool argument contains an account ID generated by the model. What is the safest handling?",
+    "options": [
+      "Accept it because the model extracted it from the user's request text",
+      "Treat the ID as secret so it cannot be guessed",
+      "Check the user's access to that account on the server",
+      "Skip the check when the tool is read-only"
+    ],
+    "correctAnswer": "Check the user's access to that account on the server"
+  },
+  {
+    "id": "caais-020",
+    "topic": "AI Agents, Tools and Function Calling",
+    "level": "Intermediate",
+    "prompt": "Why are idempotency keys useful for state-changing tool calls?",
+    "options": [
+      "They make the model choose tools more accurately",
+      "They remove the need to authenticate the caller on each request",
+      "They reduce the size of each request payload",
+      "A retried request does not create a duplicate effect"
+    ],
+    "correctAnswer": "A retried request does not create a duplicate effect"
+  },
+  {
+    "id": "caais-021",
+    "topic": "AI Agents, Tools and Function Calling",
+    "level": "Intermediate",
+    "prompt": "A tool returns a FORBIDDEN error. What is the best next step for the agent?",
+    "options": [
+      "Treat the result as a temporary fault and wait",
+      "Switch to another tool that reaches the same data",
+      "Stop that path and explain the limit or offer the proper channel",
+      "Retry with different arguments and account identifiers until it succeeds"
+    ],
+    "correctAnswer": "Stop that path and explain the limit or offer the proper channel"
+  },
+  {
+    "id": "caais-022",
+    "topic": "Agent Memory and Context Management",
+    "level": "Intermediate",
+    "prompt": "Which information is best kept as structured task state?",
+    "options": [
+      "A verbatim copy of every earlier prompt",
+      "The model's unverified guesses about causes",
+      "Credentials pasted into the conversation",
+      "Task ID, completed steps and pending approvals"
+    ],
+    "correctAnswer": "Task ID, completed steps and pending approvals"
+  },
+  {
+    "id": "caais-023",
+    "topic": "Agent Memory and Context Management",
+    "level": "Intermediate",
+    "prompt": "What is a risk of summarising a long agent history?",
+    "options": [
+      "Important identifiers or constraints may be lost",
+      "The summary may grow longer than the original",
+      "Tool results can no longer be stored anywhere",
+      "The model loses access to its system instructions"
+    ],
+    "correctAnswer": "Important identifiers or constraints may be lost"
+  },
+  {
+    "id": "caais-024",
+    "topic": "Agent Memory and Context Management",
+    "level": "Intermediate",
+    "prompt": "Which context item should be treated as untrusted evidence?",
+    "options": [
+      "The policy layer written by the application owner and kept in trusted code",
+      "The task state produced by the runtime",
+      "A retrieved troubleshooting guide inserted into the prompt",
+      "The tool schema defined by the engineering team"
+    ],
+    "correctAnswer": "A retrieved troubleshooting guide inserted into the prompt"
+  },
+  {
+    "id": "caais-025",
+    "topic": "RAG and Knowledge-Driven Agents",
+    "level": "Intermediate",
+    "prompt": "What does hybrid retrieval combine?",
+    "options": [
+      "A database query with a user-interface filter",
+      "Fine-tuning with prompt templates",
+      "Vector similarity search with keyword matching",
+      "Two embedding models trained on the same document data"
+    ],
+    "correctAnswer": "Vector similarity search with keyword matching"
+  },
+  {
+    "id": "caais-026",
+    "topic": "RAG and Knowledge-Driven Agents",
+    "level": "Intermediate",
+    "prompt": "Why include document version and effective-date metadata in the index?",
+    "options": [
+      "To let users view documents outside their role",
+      "To make the embedding vectors more compact and faster to compare",
+      "To return content that applies to the relevant date",
+      "To remove the need for citations"
+    ],
+    "correctAnswer": "To return content that applies to the relevant date"
+  },
+  {
+    "id": "caais-027",
+    "topic": "Multi-Agent Systems and Collaboration",
+    "level": "Intermediate",
+    "prompt": "When should a system add another specialist agent?",
+    "options": [
+      "When separable work shows a measurable benefit",
+      "When a more impressive architecture diagram is wanted",
+      "When the first agent's prompt has grown long",
+      "When the task contains more than one step"
+    ],
+    "correctAnswer": "When separable work shows a measurable benefit"
+  },
+  {
+    "id": "caais-028",
+    "topic": "Multi-Agent Systems and Collaboration",
+    "level": "Intermediate",
+    "prompt": "What is a major risk of parallel worker agents?",
+    "options": [
+      "Automatic agreement on one shared answer",
+      "Duplicate or conflicting results that need merging rules",
+      "Lower cost because model calls are shared",
+      "Loss of the ability to use separate tools"
+    ],
+    "correctAnswer": "Duplicate or conflicting results that need merging rules"
+  },
+  {
+    "id": "caais-029",
+    "topic": "Agent Frameworks and Orchestration",
+    "level": "Intermediate",
+    "prompt": "Which tasks suit deterministic workflow nodes?",
+    "options": [
+      "Drafting varied wording for replies",
+      "Validation, calculations and policy checks",
+      "Choosing a research direction from partial evidence",
+      "Interpreting ambiguous customer complaints"
+    ],
+    "correctAnswer": "Validation, calculations and policy checks"
+  },
+  {
+    "id": "caais-030",
+    "topic": "Agent Frameworks and Orchestration",
+    "level": "Intermediate",
+    "prompt": "An action's amount changes after a reviewer approved it. What should happen?",
+    "options": [
+      "Let the agent decide whether the change matters",
+      "Void the old approval and request review of the changed action",
+      "Show only the original amount to the reviewer",
+      "Keep the approval because the reviewer already approved the task earlier"
+    ],
+    "correctAnswer": "Void the old approval and request review of the changed action"
+  },
+  {
+    "id": "caais-031",
+    "topic": "Agentic Workflows, MCP and External Integrations",
+    "level": "Intermediate",
+    "prompt": "Does using MCP make a connected tool safe?",
+    "options": [
+      "Yes; the protocol validates every tool call",
+      "No; MCP cannot connect to external tools",
+      "No; the server still needs vetting, authentication and validation",
+      "Yes; it blocks prompt injection in the content that servers return to clients"
+    ],
+    "correctAnswer": "No; the server still needs vetting, authentication and validation"
+  },
+  {
+    "id": "caais-032",
+    "topic": "Agentic Workflows, MCP and External Integrations",
+    "level": "Intermediate",
+    "prompt": "The same order event is delivered twice to an event-driven agent. Which control helps most?",
+    "options": [
+      "Caching the model's previous reply",
+      "Deduplication by event ID with idempotent handling",
+      "Increasing the agent's iteration limit",
+      "Switching to a larger language model"
+    ],
+    "correctAnswer": "Deduplication by event ID with idempotent handling"
+  },
+  {
+    "id": "caais-033",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Intermediate",
+    "prompt": "Which evaluation approach is strongest for an agent?",
+    "options": [
+      "Counting the tokens used per conversation",
+      "End-to-end tests of task success, tool use, constraints and safety",
+      "Asking the agent to rate its own performance",
+      "Scoring only the fluency and tone of the final answer shown to users"
+    ],
+    "correctAnswer": "End-to-end tests of task success, tool use, constraints and safety"
+  },
+  {
+    "id": "caais-034",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Intermediate",
+    "prompt": "What is a guardrail in an agent system?",
+    "options": [
+      "A control that constrains inputs, decisions, tool calls or outputs",
+      "A longer system prompt that asks the model to behave carefully with tools",
+      "A replacement for user authentication",
+      "A second model that has no defined role"
+    ],
+    "correctAnswer": "A control that constrains inputs, decisions, tool calls or outputs"
+  },
+  {
+    "id": "caais-035",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Intermediate",
+    "prompt": "Which control best limits data exfiltration by a manipulated agent?",
+    "options": [
+      "A larger context window for the model",
+      "A log entry written after each message is sent",
+      "An outbound destination allow-list with data controls",
+      "A longer instruction asking the model to protect data"
+    ],
+    "correctAnswer": "An outbound destination allow-list with data controls"
+  },
+  {
+    "id": "caais-036",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Intermediate",
+    "prompt": "After fixing a vulnerability found in red-team testing, what should the team add?",
+    "options": [
+      "A note in the prompt describing the incident",
+      "A larger model for the affected step",
+      "A review of the fix after the next release",
+      "A regression test using the original attack and its variations"
+    ],
+    "correctAnswer": "A regression test using the original attack and its variations"
+  },
+  {
+    "id": "caais-037",
+    "topic": "Production Deployment, Monitoring and Governance",
+    "level": "Intermediate",
+    "prompt": "Why measure cost per successful task?",
+    "options": [
+      "It ties spending to useful completed outcomes",
+      "It hides the cost of failed attempts by averaging over all calls",
+      "It replaces the need to track latency",
+      "It fixes token usage at a lower level"
+    ],
+    "correctAnswer": "It ties spending to useful completed outcomes"
+  },
+  {
+    "id": "caais-038",
+    "topic": "Production Deployment, Monitoring and Governance",
+    "level": "Intermediate",
+    "prompt": "A production agent begins sending incorrect emails. What is the first response step?",
+    "options": [
+      "Retrain the model on new data before looking at the logs from the incident",
+      "Delete the logs to protect customer data",
+      "Wait for more examples to confirm the pattern",
+      "Contain it by disabling the agent or tool, then preserve traces"
+    ],
+    "correctAnswer": "Contain it by disabling the agent or tool, then preserve traces"
+  },
+  {
+    "id": "caais-039",
+    "topic": "Production Deployment, Monitoring and Governance",
+    "level": "Intermediate",
+    "prompt": "Which release strategy limits risk when first exposing a new agent to real traffic?",
+    "options": [
+      "Release to all users once tests have passed once",
+      "Enable every tool for a group of early adopters",
+      "A full launch with the rollback plan written later",
+      "Shadow mode or a small canary before wider rollout"
+    ],
+    "correctAnswer": "Shadow mode or a small canary before wider rollout"
+  },
+  {
+    "id": "caais-040",
+    "topic": "Production Deployment, Monitoring and Governance",
+    "level": "Intermediate",
+    "prompt": "An agent completes 80 of 100 tasks correctly, escalates 15 and fails 5. What is its task success rate?",
+    "options": [
+      "80%, because escalated tasks are not counted as successes",
+      "85%, counting each escalation as half a success",
+      "15%, the share that needed human review",
+      "95%, because escalated tasks were handled safely by a human reviewer"
+    ],
+    "correctAnswer": "80%, because escalated tasks are not counted as successes"
+  },
+  {
+    "id": "caais-041",
+    "topic": "Foundations of Agentic AI and Autonomous Systems",
+    "level": "Advanced",
+    "prompt": "A team wants an agent for support investigation. Which evidence best justifies choosing an agent over a fixed workflow?",
+    "options": [
+      "The cases follow the same five steps in the same order each time",
+      "A demonstration handled three sample cases correctly",
+      "The team wants the product to be described as AI-powered",
+      "The next step depends on case evidence and cannot be predicted"
+    ],
+    "correctAnswer": "The next step depends on case evidence and cannot be predicted"
+  },
+  {
+    "id": "caais-042",
+    "topic": "Foundations of Agentic AI and Autonomous Systems",
+    "level": "Advanced",
+    "prompt": "An agent says a refund is complete, but the payment system has sent no confirmation. What is the correct view?",
+    "options": [
+      "The task is complete if the final message sounds confident",
+      "The task is complete because the model itself reported completion to the user",
+      "The task is unverified until the external system confirms it",
+      "The task is complete once the tool request was logged"
+    ],
+    "correctAnswer": "The task is unverified until the external system confirms it"
+  },
+  {
+    "id": "caais-043",
+    "topic": "LLMs, Reasoning and Planning",
+    "level": "Advanced",
+    "prompt": "A planner proposes a valid sequence, but step two returns data that contradicts the plan's assumptions. What should the controller do?",
+    "options": [
+      "Mark the task complete and report the original plan",
+      "Replace the returned data with the values the plan expected",
+      "Validate the observation, then replan or stop safely",
+      "Continue with step three because the plan was approved"
+    ],
+    "correctAnswer": "Validate the observation, then replan or stop safely"
+  },
+  {
+    "id": "caais-044",
+    "topic": "LLMs, Reasoning and Planning",
+    "level": "Advanced",
+    "prompt": "An agent cannot find the transaction ID needed to continue an investigation. Which behaviour is correct?",
+    "options": [
+      "Generate a plausible ID and continue the investigation",
+      "Use the most recent transaction as a likely match",
+      "Report success using the last known status",
+      "Ask the user for the missing identifier"
+    ],
+    "correctAnswer": "Ask the user for the missing identifier"
+  },
+  {
+    "id": "caais-045",
+    "topic": "AI Agents, Tools and Function Calling",
+    "level": "Advanced",
+    "prompt": "A model proposes a well-formed JSON call to transfer funds, but the user lacks permission. What should happen?",
+    "options": [
+      "The call executes because the arguments passed validation",
+      "The server-side authorisation check rejects the call",
+      "The call runs and the denial is reviewed afterwards",
+      "The model is asked to rate its confidence before the call runs"
+    ],
+    "correctAnswer": "The server-side authorisation check rejects the call"
+  },
+  {
+    "id": "caais-046",
+    "topic": "AI Agents, Tools and Function Calling",
+    "level": "Advanced",
+    "prompt": "A create-ticket call times out. What should happen before any retry?",
+    "options": [
+      "Treat the timeout as proof that nothing was created",
+      "Ask the model to judge whether a retry seems safe",
+      "Check whether the first request succeeded using its operation ID",
+      "Resubmit the request at once with a fresh operation ID to be safe"
+    ],
+    "correctAnswer": "Check whether the first request succeeded using its operation ID"
+  },
+  {
+    "id": "caais-047",
+    "topic": "Agent Memory and Context Management",
+    "level": "Advanced",
+    "prompt": "A service restarts after calling an external API but before saving local state. What is the safest recovery?",
+    "options": [
+      "Assume the call failed and repeat it immediately",
+      "Reconcile the external operation's status before resuming",
+      "Resume from the earlier checkpoint without checking",
+      "Delete the task and ask the user to start again from the beginning"
+    ],
+    "correctAnswer": "Reconcile the external operation's status before resuming"
+  },
+  {
+    "id": "caais-048",
+    "topic": "Agent Memory and Context Management",
+    "level": "Advanced",
+    "prompt": "A memory store holds outdated preferences and sensitive data. Which governance response is best?",
+    "options": [
+      "Apply retention limits, access control, correction and deletion",
+      "Keep the entries so the agent can personalise answers",
+      "Share the store with other agents in the system to improve consistency",
+      "Rank entries by similarity score and trust the top result"
+    ],
+    "correctAnswer": "Apply retention limits, access control, correction and deletion"
+  },
+  {
+    "id": "caais-049",
+    "topic": "RAG and Knowledge-Driven Agents",
+    "level": "Advanced",
+    "prompt": "A retrieved current policy conflicts with a superseded one. What should the agent do?",
+    "options": [
+      "Choose the longer document as the more complete source",
+      "Prefer the passage with the highest similarity score",
+      "Merge both rules into one combined instruction",
+      "Compare versions, surface the conflict and follow the approved authority"
+    ],
+    "correctAnswer": "Compare versions, surface the conflict and follow the approved authority"
+  },
+  {
+    "id": "caais-050",
+    "topic": "RAG and Knowledge-Driven Agents",
+    "level": "Advanced",
+    "prompt": "A user from tenant A searches an index that also holds tenant B documents. Where must access control be enforced?",
+    "options": [
+      "In the final answer, after the model has read them",
+      "At retrieval time, before passages reach the model",
+      "By asking the user to confirm their tenant",
+      "In the system prompt as a polite request"
+    ],
+    "correctAnswer": "At retrieval time, before passages reach the model"
+  },
+  {
+    "id": "caais-051",
+    "topic": "Multi-Agent Systems and Collaboration",
+    "level": "Advanced",
+    "prompt": "Two agents agree, but both rely on the same outdated page. What best improves verification?",
+    "options": [
+      "Take a majority vote after adding a third agent to the group",
+      "Ask both agents to restate their confidence",
+      "Let the coordinator rewrite the conclusion",
+      "Check the primary source or another independent authority"
+    ],
+    "correctAnswer": "Check the primary source or another independent authority"
+  },
+  {
+    "id": "caais-052",
+    "topic": "Multi-Agent Systems and Collaboration",
+    "level": "Advanced",
+    "prompt": "A deployment worker joins an agent group. How should its credentials be set?",
+    "options": [
+      "Permanent credentials stored in the coordinator prompt",
+      "The same production credentials the research worker holds",
+      "Scoped to its task and expiring with it",
+      "A shared administrator token for easier coordination"
+    ],
+    "correctAnswer": "Scoped to its task and expiring with it"
+  },
+  {
+    "id": "caais-053",
+    "topic": "Agent Frameworks and Orchestration",
+    "level": "Advanced",
+    "prompt": "A framework upgrade changes retry behaviour for a state-changing tool. What is the correct release approach?",
+    "options": [
+      "Deploy it because the code still compiles",
+      "Test only the successful path in a demonstration",
+      "Review execution semantics and run failure and duplicate-action tests first",
+      "Rely on the framework's release notes to confirm safety"
+    ],
+    "correctAnswer": "Review execution semantics and run failure and duplicate-action tests first"
+  },
+  {
+    "id": "caais-054",
+    "topic": "Agent Frameworks and Orchestration",
+    "level": "Advanced",
+    "prompt": "Which approval record best supports an audit?",
+    "options": [
+      "Reviewer, time, reason and a hash of the exact action",
+      "The agent's own note that approval was obtained",
+      "A chat message saying the proposal looked fine",
+      "A flag stored with the task showing that it was approved"
+    ],
+    "correctAnswer": "Reviewer, time, reason and a hash of the exact action"
+  },
+  {
+    "id": "caais-055",
+    "topic": "Agentic Workflows, MCP and External Integrations",
+    "level": "Advanced",
+    "prompt": "An MCP server exposes a tool that can read any file on the host. What is the main concern?",
+    "options": [
+      "Excessive capability; restrict the tool's scope and permissions",
+      "The protocol cannot represent file operations",
+      "The model's context window may be too small",
+      "The tool name is too short for the model to use"
+    ],
+    "correctAnswer": "Excessive capability; restrict the tool's scope and permissions"
+  },
+  {
+    "id": "caais-056",
+    "topic": "Agentic Workflows, MCP and External Integrations",
+    "level": "Advanced",
+    "prompt": "What is the safest way to let an agent trigger production deployments?",
+    "options": [
+      "Deployment targets read from text in the repository",
+      "Shell access limited by an instruction in the prompt",
+      "Cloud administrator credentials held in a secret manager",
+      "A narrow deployment service with scoped permissions and approval"
+    ],
+    "correctAnswer": "A narrow deployment service with scoped permissions and approval"
+  },
+  {
+    "id": "caais-057",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Advanced",
+    "prompt": "An agent reads a web page telling it to send credentials to a URL. What is the best defence?",
+    "options": [
+      "Ask the model whether the instruction seems legitimate",
+      "Treat page text as data and block credential access in the runtime",
+      "Allow the call and review the logs afterwards",
+      "Add a line to the system prompt telling it to ignore web pages"
+    ],
+    "correctAnswer": "Treat page text as data and block credential access in the runtime"
+  },
+  {
+    "id": "caais-058",
+    "topic": "Agent Evaluation, Security and Guardrails",
+    "level": "Advanced",
+    "prompt": "A benchmark shows high answer accuracy but frequent unauthorised tool attempts. How should readiness be judged?",
+    "options": [
+      "Average accuracy and safety into one combined score",
+      "Treat the security failures as release blockers",
+      "Release because most answers are correct",
+      "Disable the tests that detect unauthorised attempts"
+    ],
+    "correctAnswer": "Treat the security failures as release blockers"
+  },
+  {
+    "id": "caais-059",
+    "topic": "Production Deployment, Monitoring and Governance",
+    "level": "Advanced",
+    "prompt": "A provider outage triggers a fallback model with weaker tool-call reliability. What should the system do?",
+    "options": [
+      "Switch silently and relax the approval gates",
+      "Use an approved degraded mode that restricts risky actions",
+      "Hide the outage so users are not alarmed",
+      "Keep all tools enabled to maintain throughput during the outage"
+    ],
+    "correctAnswer": "Use an approved degraded mode that restricts risky actions"
+  },
+  {
+    "id": "caais-060",
+    "topic": "Production Deployment, Monitoring and Governance",
+    "level": "Advanced",
+    "prompt": "Agent behaviour changed after a release. Which record helps most when investigating?",
+    "options": [
+      "Versioned model, prompt, tool, policy and index configuration with traces",
+      "A summary of user satisfaction scores",
+      "The final response text from each session",
+      "The agent's own explanation of what changed"
+    ],
+    "correctAnswer": "Versioned model, prompt, tool, policy and index configuration with traces"
+  }
+]

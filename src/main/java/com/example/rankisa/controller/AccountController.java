@@ -7,6 +7,7 @@ import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.QuestionBankService;
 import com.example.rankisa.service.UserAccountService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -16,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mail.MailException;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -64,6 +66,14 @@ public class AccountController {
     @ModelAttribute("certifications")
     public List<CertificationCatalog.Certification> certifications() {
         return catalog.all();
+    }
+
+    @ModelAttribute
+    public void resolveCsrfToken(HttpServletRequest request) {
+        CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
+        if (csrfToken != null) {
+            csrfToken.getToken();
+        }
     }
 
     @GetMapping("/pricing")

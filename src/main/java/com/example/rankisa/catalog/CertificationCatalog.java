@@ -12,11 +12,13 @@ public class CertificationCatalog {
     public CertificationCatalog(
             @Value("${rankisa.exam.caa.fee-rupees:999}") int associateFeeRupees,
             @Value("${rankisa.exam.cap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int professionalFeeRupees,
-            @Value("${rankisa.exam.caia.fee-rupees:2999}") int architectFeeRupees,
+            @Value("${rankisa.exam.caia.fee-rupees:1999}") int architectFeeRupees,
             @Value("${rankisa.exam.cgas.fee-rupees:1999}") int generativeAiSpecialistFeeRupees,
+            @Value("${rankisa.exam.caais.fee-rupees:1999}") int agenticAiSpecialistFeeRupees,
             @Value("${rankisa.exam.caap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int accountingProfessionalFeeRupees) {
         if (associateFeeRupees < 0 || professionalFeeRupees < 0 || architectFeeRupees < 0
-                || generativeAiSpecialistFeeRupees < 0 || accountingProfessionalFeeRupees < 0) {
+                || generativeAiSpecialistFeeRupees < 0 || agenticAiSpecialistFeeRupees < 0
+                || accountingProfessionalFeeRupees < 0) {
             throw new IllegalArgumentException("Certification fees cannot be negative.");
         }
         this.certifications = List.of(
@@ -59,6 +61,17 @@ public class CertificationCatalog {
                                 "AI agents, tool calling, and multimodal AI",
                                 "Evaluation and responsible AI"),
                         60, 90, 70, generativeAiSpecialistFeeRupees),
+                new Certification("CAAIS", "Certified Agentic AI Specialist (CAAIS)", "SPECIALIST LEVEL",
+                        "Design, evaluate, secure, and operate agentic AI systems that plan tasks, use tools, and coordinate workflows.",
+                        List.of(
+                                "Foundations of agentic AI and autonomous systems",
+                                "LLM reasoning, planning, and task decomposition",
+                                "AI agents, tools, function calling, and external integrations",
+                                "Agent memory, context management, and RAG",
+                                "Multi-agent systems and orchestration",
+                                "Evaluation, security guardrails, and governance",
+                                "Production deployment, monitoring, and reliability"),
+                        60, 90, 70, agenticAiSpecialistFeeRupees),
                 new Certification("CAAP", "Certified AI Accounting Professional (CAAP)", "PROFESSIONAL LEVEL",
                         "Apply AI to accounting workflows, financial statements, bookkeeping, invoicing, tax compliance, auditing, and fraud detection.",
                         List.of(

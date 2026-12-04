@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS exam_simulations (
     completed_at BIGINT,
     created_at BIGINT NOT NULL,
     CONSTRAINT fk_exam_simulations_users FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE,
-    CONSTRAINT ck_exam_simulations_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAP')),
+    CONSTRAINT ck_exam_simulations_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP')),
     CONSTRAINT ck_exam_simulations_percent CHECK (simulation_percent BETWEEN 10 AND 90),
     CONSTRAINT ck_exam_simulations_status CHECK (status IN ('READY', 'IN_PROGRESS', 'COMPLETED'))
 );
@@ -46,7 +46,7 @@ ALTER TABLE exam_simulations ALTER COLUMN exam_code SET DEFAULT 'CAP';
 ALTER TABLE exam_simulations ALTER COLUMN exam_code SET NOT NULL;
 ALTER TABLE exam_simulations DROP CONSTRAINT IF EXISTS ck_exam_simulations_code;
 ALTER TABLE exam_simulations ADD CONSTRAINT ck_exam_simulations_code
-    CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAP'));
+    CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP'));
 
 CREATE INDEX IF NOT EXISTS ix_exam_simulations_username ON exam_simulations(username, created_at);
 
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS exam_attempts (
     passed BOOLEAN NOT NULL DEFAULT FALSE,
     CONSTRAINT exam_attempts_pkey PRIMARY KEY (username, exam_code),
     CONSTRAINT fk_exam_attempts_users FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE,
-    CONSTRAINT ck_exam_attempts_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAP')),
+    CONSTRAINT ck_exam_attempts_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP')),
     CONSTRAINT ck_exam_attempts_used CHECK (attempts_used >= 0),
     CONSTRAINT ck_exam_attempts_max CHECK (max_attempts BETWEEN 1 AND 20)
 );
@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS exam_attempts (
 ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS max_attempts INT NOT NULL DEFAULT 2;
 ALTER TABLE exam_attempts DROP CONSTRAINT IF EXISTS ck_exam_attempts_code;
 ALTER TABLE exam_attempts ADD CONSTRAINT ck_exam_attempts_code
-    CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAP'));
+    CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP'));
 ALTER TABLE exam_attempts DROP CONSTRAINT IF EXISTS ck_exam_attempts_used;
 ALTER TABLE exam_attempts ADD CONSTRAINT ck_exam_attempts_used CHECK (attempts_used >= 0);
 ALTER TABLE exam_attempts DROP CONSTRAINT IF EXISTS ck_exam_attempts_max;
@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS exam_access (
     CONSTRAINT ck_exam_access_status CHECK (status IN ('PENDING', 'AWAITING_REVIEW', 'PAID')),
     CONSTRAINT ck_exam_access_amount CHECK (amount_due >= 0),
     CONSTRAINT ck_exam_access_percent CHECK (discount_percent IS NULL OR discount_percent BETWEEN 1 AND 100),
-    CONSTRAINT ck_exam_access_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAP'))
+    CONSTRAINT ck_exam_access_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP'))
 );
 
 ALTER TABLE exam_access ADD COLUMN IF NOT EXISTS exam_code VARCHAR(20);
@@ -122,4 +122,4 @@ ALTER TABLE exam_access ADD CONSTRAINT exam_access_pkey PRIMARY KEY (username, e
 ALTER TABLE exam_access DROP CONSTRAINT IF EXISTS ck_exam_access_status;
 ALTER TABLE exam_access ADD CONSTRAINT ck_exam_access_status CHECK (status IN ('PENDING', 'AWAITING_REVIEW', 'PAID'));
 ALTER TABLE exam_access DROP CONSTRAINT IF EXISTS ck_exam_access_code;
-ALTER TABLE exam_access ADD CONSTRAINT ck_exam_access_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAP'));
+ALTER TABLE exam_access ADD CONSTRAINT ck_exam_access_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP'));

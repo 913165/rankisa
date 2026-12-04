@@ -43,8 +43,10 @@ rankisa:
     cap:
       fee-rupees: "${RANKISA_CAP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
     caia:
-      fee-rupees: "${RANKISA_CAIA_FEE_RUPEES:2999}"
+      fee-rupees: "${RANKISA_CAIA_FEE_RUPEES:1999}"
     cgas:
       fee-rupees: "${RANKISA_CGAS_FEE_RUPEES:999}"
+    caais:
+      fee-rupees: "${RANKISA_CAAIS_FEE_RUPEES:1999}"
     caap:
       fee-rupees: "${RANKISA_CAAP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"

@@ -166,6 +166,33 @@ class RankisaApplicationTests {
     }
 
     @Test
+    void agenticAiSpecialistUsesTheProvidedStudyGuideAndQuestionBank() {
+        var certification = certificationCatalog.require("CAAIS");
+
+        Assertions.assertEquals("Certified Agentic AI Specialist (CAAIS)", certification.title());
+        Assertions.assertEquals("SPECIALIST LEVEL", certification.levelLabel());
+        Assertions.assertEquals(1999, certification.feeRupees());
+        Assertions.assertEquals(60, questionBankService.questions(certification.code()).size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 14L,
+                QuestionBankService.Level.INTERMEDIATE, 26L,
+                QuestionBankService.Level.ADVANCED, 20L), questionBankService.questions("CAAIS").stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+        Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "caais-study-guide.pdf")));
+
+        var guide = accountController.studyGuide("CAAIS");
+        Assertions.assertEquals(org.springframework.http.HttpStatus.OK, guide.getStatusCode());
+        Assertions.assertEquals(org.springframework.http.MediaType.APPLICATION_PDF, guide.getHeaders().getContentType());
+        Assertions.assertEquals("attachment; filename=\"CAAIS-study-guide.pdf\"",
+                guide.getHeaders().getFirst("Content-Disposition"));
+    }
+
+    @Test
+    void aiArchitectProfessionalCertificationIsPricedAt1999Rupees() {
+        Assertions.assertEquals(1999, certificationCatalog.require("CAIA").feeRupees());
+    }
+
+    @Test
     void configuredAdminPasswordIsSynchronizedWhenItChanges() throws Exception {
         UserDetails admin = userDetailsManager.loadUserByUsername("admin@rankisa.in");
         userDetailsManager.updateUser(User.withUserDetails(admin)
