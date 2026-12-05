@@ -39,6 +39,7 @@ import java.util.stream.Collectors;
 import static org.mockito.Mockito.verify;
 
 @SpringBootTest(properties = {
+        "rankisa.payment.mode=mock",
         "rankisa.admin.email=admin@rankisa.in",
         "rankisa.admin.password=sam123#",
         "rankisa.test-user.email=datatest@rankisa.in",

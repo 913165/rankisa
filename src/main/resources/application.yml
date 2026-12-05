@@ -27,9 +27,9 @@ logging:
     name: "${LOGGING_FILE_NAME:logs/rankisa.log}"
 rankisa:
   payment:
-    mode: "${RANKISA_PAYMENT_MODE:mock}"
+    mode: "${RANKISA_PAYMENT_MODE:payu}"
     payu:
-      environment: "${PAYU_ENVIRONMENT:test}"
+      environment: "${PAYU_ENVIRONMENT:production}"
       merchant-key: "${PAYU_MERCHANT_KEY:}"
       merchant-salt: "${PAYU_MERCHANT_SALT:}"
   mail:
