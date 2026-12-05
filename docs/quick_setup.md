@@ -1,75 +1,46 @@
-# RANKISA — Ubuntu Quick Setup
 
-These steps run the Spring Boot app directly on Ubuntu (not with Docker Compose).
-Run commands from the project root.
+# Floor21 — Minimal Ubuntu Runtime Setup
 
-## 1. Configure the environment
+## 1. PostgreSQL (Docker)
 
-Create or edit `.env` with the database, mail, admin, and payment settings. Use
-the exact variable names from `.env.example`; for PayU testing, use the test
-merchant key and salt with `PAYU_ENVIRONMENT=test`. Never commit `.env`.
+From the project root:
 
 ```bash
-chmod 600 .env
+docker compose up -d postgres
 ```
 
-## 2. Start PostgreSQL
 
-This repository's Compose file does not define a `postgres` service. If the
-existing database container is named `rankisa-postgres`, start it without
-deleting or recreating it:
+
+## 2. Find process using port 80
+
+See what is listening on port 80:
 
 ```bash
-docker start rankisa-postgres
+lsof -iTCP:80 -sTCP:LISTEN
+sudo lsof -nP -iTCP:443 -sTCP:LISTEN
 ```
 
-Confirm PostgreSQL is reachable on `localhost:5432` and that the database
-credentials in `.env` match it. For a new database, use the project's
-`postgres_setup.md` and configure persistent storage before storing real data.
+## 3. Kill process on port 80
 
-## 3. Check HTTPS port and certificate
-
-The `prod` profile listens on port `443` and expects a PKCS12 certificate at
-`/etc/letsencrypt/keystores/rankisa.p12`. Make sure that file exists and is
-readable by the app before starting it:
+Kill whatever is occupying port 80:
 
 ```bash
-sudo ss -ltnp '( sport = :443 )'
-sudo test -r /etc/letsencrypt/keystores/rankisa.p12
+sudo kill -9 $(sudo lsof -t -i:80 -i:443)
 ```
 
-Do not kill an unidentified process or use `kill -9` to free the port. Identify
-the owning service first and stop it through its service manager only if it is
-safe to do so. Port `80` is not used by this profile.
+# chmod command
 
-## 4. Build and start RANKISA
+```
+chmod -R 777 *
+```
+
+
+# Start Floor21
 
 ```bash
-chmod +x mvnw
-./mvnw -B -DskipTests package
-mkdir -p logs
-SPRING_PROFILES_ACTIVE=prod nohup java -jar target/RANKISA-0.0.1-SNAPSHOT.jar \
-  >> logs/console.log 2>&1 &
-echo $! > rankisa.pid
+nohup ./mvnw spring-boot:run -Dspring-boot.run.profiles=prod,ssl -q > /dev/null 2>&1 &
 ```
-
-The `prod` profile already enables HTTPS; there is no separate `ssl` profile.
-The process must be allowed to bind to port `443`. Prefer a managed service
-account and a TLS reverse proxy if you do not want the Java process to run with
-privileged port access.
-
-## 5. Check logs
-
+# Watch logs
 ```bash
-tail -f logs/console.log
+tail -f logs/floor21.log
 ```
-
-The application log is also written to `logs/rankisa.log`. To stop the process
-started above, use its recorded PID:
-
-```bash
-kill "$(cat rankisa.pid)"
-```
-
-Do not use `chmod -R 777`; it makes project files and secrets writable by every
-local user. Use narrowly scoped permissions such as `chmod 600 .env` instead.
