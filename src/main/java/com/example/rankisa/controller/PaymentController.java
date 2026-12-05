@@ -99,6 +99,6 @@ public class PaymentController {
             throw new IllegalArgumentException("PayU returned a successful status to the failure callback.");
         }
         paymentService.fail(payment.transactionId(), "PayU payment was not successful.");
-        return "redirect:/dashboard?paymentFailed";
+        return "redirect:/dashboard?paymentFailed=" + payment.examCode();
     }
 }
