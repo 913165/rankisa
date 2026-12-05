@@ -1,0 +1,782 @@
+[
+  {
+    "id": "caifp-001",
+    "topic": "AI foundations for finance",
+    "level": "EASY",
+    "prompt": "Which description best fits machine learning as used in finance?",
+    "options": [
+      "Spreadsheets that recalculate each formula when a user changes one of the input cells, which would save time for the team",
+      "Software that stores and retrieves ledger records from a database in a fixed layout",
+      "Models that learn patterns from historical data to predict outcomes such as default risk or fraud likelihood",
+      "A set of fixed rules written by analysts that stays fixed without a manual edit"
+    ],
+    "correctAnswer": "Models that learn patterns from historical data to predict outcomes such as default risk or fraud likelihood"
+  },
+  {
+    "id": "caifp-002",
+    "topic": "AI foundations for finance",
+    "level": "EASY",
+    "prompt": "What is a hallucination in generative AI?",
+    "options": [
+      "A temporary outage in which the system stops answering until the service is restarted",
+      "Fluent, confident output that contains invented or unsupported facts or figures",
+      "A security attack in which outsiders copy the files that were used to train the model",
+      "A setting that makes the tool respond more slowly when the prompt is very long"
+    ],
+    "correctAnswer": "Fluent, confident output that contains invented or unsupported facts or figures"
+  },
+  {
+    "id": "caifp-003",
+    "topic": "Generative AI and prompting for finance work",
+    "level": "EASY",
+    "prompt": "Which prompt is most likely to give a finance team a useful first draft of a variance commentary?",
+    "options": [
+      "Draft a 150-word commentary on the attached budget versus actual table for the CFO, covering the three largest variances and likely causes",
+      "Write something about our results this quarter that sounds good for senior management",
+      "Explain the numbers in the report and make it as helpful as it can be for whoever reads it",
+      "Variance commentary, make it better than the one we wrote for the previous quarter"
+    ],
+    "correctAnswer": "Draft a 150-word commentary on the attached budget versus actual table for the CFO, covering the three largest variances and likely causes"
+  },
+  {
+    "id": "caifp-004",
+    "topic": "Generative AI and prompting for finance work",
+    "level": "EASY",
+    "prompt": "Why should confidential financial data not be pasted into a public AI tool?",
+    "options": [
+      "The tool will refuse to read any table that contains figures from a company ledger",
+      "The tool will change the numbers so that they match what is typical for the industry",
+      "The tool needs a long delay to process data that has not been formatted as a document, as this is the usual first step taken",
+      "It may be stored or exposed outside the organisation's control, which can breach confidentiality and data rules"
+    ],
+    "correctAnswer": "It may be stored or exposed outside the organisation's control, which can breach confidentiality and data rules"
+  },
+  {
+    "id": "caifp-005",
+    "topic": "AI in accounting and the financial close",
+    "level": "EASY",
+    "prompt": "Which accounting task is well suited to AI automation?",
+    "options": [
+      "Extracting data from supplier invoices and matching it to purchase orders and goods receipts",
+      "Deciding which accounting policy the organisation should adopt for a new type of contract, so that the work is finished sooner",
+      "Signing the financial statements on behalf of the directors before they are published",
+      "Agreeing the scope of the external audit with the regulator in each jurisdiction"
+    ],
+    "correctAnswer": "Extracting data from supplier invoices and matching it to purchase orders and goods receipts"
+  },
+  {
+    "id": "caifp-006",
+    "topic": "AI in accounting and the financial close",
+    "level": "EASY",
+    "prompt": "What does three-way matching compare before a supplier invoice is paid?",
+    "options": [
+      "The bank statement, the payroll report and the annual budget for the department",
+      "The purchase order, the goods receipt and the supplier invoice",
+      "The trial balance, the cash flow forecast and the tax return for the year",
+      "The supplier contract, the audit report and the credit rating of the supplier"
+    ],
+    "correctAnswer": "The purchase order, the goods receipt and the supplier invoice"
+  },
+  {
+    "id": "caifp-007",
+    "topic": "AI in FP&A: forecasting and planning",
+    "level": "EASY",
+    "prompt": "Which measure shows the average forecast error as a percentage of actual values?",
+    "options": [
+      "Return on equity (ROE)",
+      "Days sales outstanding (DSO)",
+      "Mean absolute percentage error (MAPE)",
+      "Earnings before interest and tax (EBIT)"
+    ],
+    "correctAnswer": "Mean absolute percentage error (MAPE)"
+  },
+  {
+    "id": "caifp-008",
+    "topic": "AI in FP&A: forecasting and planning",
+    "level": "EASY",
+    "prompt": "What is scenario analysis in financial planning?",
+    "options": [
+      "Recording each transaction in the ledger on the day that it takes place in the business",
+      "Checking that each invoice has been approved by the right manager before payment",
+      "Comparing the company's share price with the price of its closest competitor each day",
+      "Testing how results change under different assumptions such as demand, price or cost"
+    ],
+    "correctAnswer": "Testing how results change under different assumptions such as demand, price or cost"
+  },
+  {
+    "id": "caifp-009",
+    "topic": "AI in banking and lending",
+    "level": "EASY",
+    "prompt": "What does a credit scoring model estimate?",
+    "options": [
+      "The likelihood that a borrower will fail to repay a loan on the agreed terms",
+      "The market value of the property that the borrower plans to buy with the loan",
+      "The interest rate that the central bank will set at its next policy meeting",
+      "The number of branches that a bank should open in a particular region"
+    ],
+    "correctAnswer": "The likelihood that a borrower will fail to repay a loan on the agreed terms"
+  },
+  {
+    "id": "caifp-010",
+    "topic": "AI in banking and lending",
+    "level": "EASY",
+    "prompt": "Why should a lender be able to explain an AI-based decision to decline an application?",
+    "options": [
+      "Explanations are needed mainly to help the bank sell more products to declined applicants, as this is the usual first step taken",
+      "Explanation is optional because customers cannot change the result of a model decision",
+      "Applicants and regulators expect reasons, and explanation supports fairness checks and the right to challenge",
+      "Explanations make the model more accurate because customers can correct its data later"
+    ],
+    "correctAnswer": "Applicants and regulators expect reasons, and explanation supports fairness checks and the right to challenge"
+  },
+  {
+    "id": "caifp-011",
+    "topic": "AI in fraud, AML and compliance",
+    "level": "EASY",
+    "prompt": "What is a false positive in fraud detection?",
+    "options": [
+      "A fraudulent transaction that the system fails to detect and lets through unchecked",
+      "A fraud alert that is closed by the analyst once the customer has been contacted",
+      "A genuine transaction that the system wrongly flags as fraud",
+      "A report on fraud losses that is sent to the regulator at the end of the quarter"
+    ],
+    "correctAnswer": "A genuine transaction that the system wrongly flags as fraud"
+  },
+  {
+    "id": "caifp-012",
+    "topic": "AI in fraud, AML and compliance",
+    "level": "EASY",
+    "prompt": "What is the main aim of AML transaction monitoring?",
+    "options": [
+      "To detect unusual activity that may indicate money laundering so that it can be investigated and reported",
+      "To set the interest rate that applies to each customer's savings account each month",
+      "To check that each customer has paid the fees that are due under their account terms, because it needs less effort from managers",
+      "To measure how many customers use the mobile banking application in a typical week"
+    ],
+    "correctAnswer": "To detect unusual activity that may indicate money laundering so that it can be investigated and reported"
+  },
+  {
+    "id": "caifp-013",
+    "topic": "AI in investing, trading and risk",
+    "level": "EASY",
+    "prompt": "What does diversification aim to do in an investment portfolio?",
+    "options": [
+      "Reduce risk by spreading money across assets that do not all move together",
+      "Increase the return on each asset by holding a large amount of one single stock",
+      "Promise that the portfolio will not lose value when markets fall sharply",
+      "Remove the need to review the portfolio against the investor's goals over time"
+    ],
+    "correctAnswer": "Reduce risk by spreading money across assets that do not all move together"
+  },
+  {
+    "id": "caifp-014",
+    "topic": "AI in investing, trading and risk",
+    "level": "EASY",
+    "prompt": "What is algorithmic trading?",
+    "options": [
+      "Trading that takes place mainly on the first day of each calendar month",
+      "Trading carried out by a broker who phones clients to confirm each order",
+      "Trading in shares of companies that develop software and artificial intelligence",
+      "Using programmed rules or models to place orders in the market automatically"
+    ],
+    "correctAnswer": "Using programmed rules or models to place orders in the market automatically"
+  },
+  {
+    "id": "caifp-015",
+    "topic": "AI in audit, controls and reporting",
+    "level": "EASY",
+    "prompt": "What does continuous auditing mean?",
+    "options": [
+      "Auditing the same department each week with the same checklist and the same team",
+      "Asking management to confirm the accounts at the end of each year without testing",
+      "Testing transactions and controls on an ongoing basis using automated analytics instead of only periodic samples",
+      "Replacing the external auditor with software that signs the audit opinion directly, and that would keep the cost down"
+    ],
+    "correctAnswer": "Testing transactions and controls on an ongoing basis using automated analytics instead of only periodic samples"
+  },
+  {
+    "id": "caifp-016",
+    "topic": "AI in audit, controls and reporting",
+    "level": "EASY",
+    "prompt": "Which is an example of an internal control over payments?",
+    "options": [
+      "Allowing any employee to change supplier bank details through the shared mailbox",
+      "Segregation of duties, so that one person cannot both create and approve the same payment",
+      "Paying invoices as soon as they arrive to avoid any late payment charges",
+      "Letting the same person set up suppliers, enter invoices and release the payments, as this is the usual first step taken"
+    ],
+    "correctAnswer": "Segregation of duties, so that one person cannot both create and approve the same payment"
+  },
+  {
+    "id": "caifp-017",
+    "topic": "Model risk, governance, privacy and regulation",
+    "level": "EASY",
+    "prompt": "What is model risk?",
+    "options": [
+      "The risk that a model will be copied by competitors and sold to other organisations",
+      "The risk of loss or poor decisions caused by errors in a model or in the way it is used",
+      "The risk that a model needs more computing power than the finance team has available, so that the work is finished sooner",
+      "The risk that a model produces results that are too simple for managers to read"
+    ],
+    "correctAnswer": "The risk of loss or poor decisions caused by errors in a model or in the way it is used"
+  },
+  {
+    "id": "caifp-018",
+    "topic": "Model risk, governance, privacy and regulation",
+    "level": "EASY",
+    "prompt": "What is the purpose of independent model validation?",
+    "options": [
+      "To test whether a model performs as intended and is suitable for its purpose",
+      "To increase the speed at which the model produces its results for the users",
+      "To promote the model to other business units so that more teams adopt it",
+      "To remove the model developers from the project once the model has been built"
+    ],
+    "correctAnswer": "To test whether a model performs as intended and is suitable for its purpose"
+  },
+  {
+    "id": "caifp-019",
+    "topic": "AI adoption, agents and the future finance role",
+    "level": "EASY",
+    "prompt": "What is an AI agent in finance?",
+    "options": [
+      "A person who sells financial products on commission to customers of a bank",
+      "A spreadsheet macro that formats reports in the same way each month",
+      "Software that plans and carries out multi-step tasks with tools, such as preparing a payment batch for approval",
+      "A regulator who inspects the accounts of banks and insurers each year"
+    ],
+    "correctAnswer": "Software that plans and carries out multi-step tasks with tools, such as preparing a payment batch for approval"
+  },
+  {
+    "id": "caifp-020",
+    "topic": "AI adoption, agents and the future finance role",
+    "level": "EASY",
+    "prompt": "Why is training important when a finance team adopts an AI tool?",
+    "options": [
+      "Training is needed mainly by the technology team that installs and configures the tool, since that is simpler to run in practice",
+      "Users need to understand what the tool can do, where it fails and how to check its output",
+      "Staff will learn each feature automatically after they have used it a few times",
+      "Training replaces the need for policies that set rules for the use of the tool"
+    ],
+    "correctAnswer": "Users need to understand what the tool can do, where it fails and how to check its output"
+  },
+  {
+    "id": "caifp-021",
+    "topic": "AI foundations for finance",
+    "level": "INTERMEDIATE",
+    "prompt": "A bank trains a fraud model on transactions labelled \"fraud\" or \"genuine\". Which type of learning is this?",
+    "options": [
+      "Unsupervised learning, because the model groups transactions with no labels",
+      "Reinforcement learning, because the model is rewarded each time that it is used",
+      "Rules-based processing, because the model follows instructions written by analysts",
+      "Supervised learning, because the model learns from examples with known labels"
+    ],
+    "correctAnswer": "Supervised learning, because the model learns from examples with known labels"
+  },
+  {
+    "id": "caifp-022",
+    "topic": "AI foundations for finance",
+    "level": "INTERMEDIATE",
+    "prompt": "A model scores 99% on its training data but performs poorly on new data. What is the likely problem?",
+    "options": [
+      "Underfitting: the model was too simple to find any pattern in the training data",
+      "Inflation: the model's results have been raised by general price increases",
+      "Diversification: the model spread its predictions across too many different assets, as this is the usual first step taken",
+      "Overfitting: it memorised the training data instead of learning patterns that generalise"
+    ],
+    "correctAnswer": "Overfitting: it memorised the training data instead of learning patterns that generalise"
+  },
+  {
+    "id": "caifp-023",
+    "topic": "AI foundations for finance",
+    "level": "INTERMEDIATE",
+    "prompt": "Why should numbers in an AI-written finance report be checked against source data?",
+    "options": [
+      "Language models can calculate mainly with whole numbers and cannot handle any decimals, so that the work is finished sooner",
+      "Figures written by a model are usually rounded to the nearest thousand by default",
+      "The model converts all amounts to a different currency unless it is told not to",
+      "A language model predicts likely text rather than calculating, so figures may be wrong even when they look plausible"
+    ],
+    "correctAnswer": "A language model predicts likely text rather than calculating, so figures may be wrong even when they look plausible"
+  },
+  {
+    "id": "caifp-024",
+    "topic": "Generative AI and prompting for finance work",
+    "level": "INTERMEDIATE",
+    "prompt": "An analyst pastes a table into an AI tool and asks it to compute EBITDA margin. What is the best practice?",
+    "options": [
+      "Let the tool explain the method, but compute with a spreadsheet or code and verify against the source figures",
+      "Accept the tool's answer because it read the table directly and wrote the result clearly",
+      "Ask the same question three times and use the figure that appears most often in the answers, because it needs less effort from managers",
+      "Ask the tool to round the answer to a whole number so that small errors do not matter"
+    ],
+    "correctAnswer": "Let the tool explain the method, but compute with a spreadsheet or code and verify against the source figures"
+  },
+  {
+    "id": "caifp-025",
+    "topic": "Generative AI and prompting for finance work",
+    "level": "INTERMEDIATE",
+    "prompt": "A team uses an AI assistant to summarise an annual report. What reduces the risk of errors most?",
+    "options": [
+      "Supply the document, ask for section or page references and check key figures against the source",
+      "Ask for a very short summary so that there is less room for the tool to make a mistake",
+      "Ask the tool to search its memory for the report instead of supplying the text itself",
+      "Use the summary directly in the investor update because it is based on public information, which would save time for the team"
+    ],
+    "correctAnswer": "Supply the document, ask for section or page references and check key figures against the source"
+  },
+  {
+    "id": "caifp-026",
+    "topic": "AI in accounting and the financial close",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool matches bank transactions to ledger entries but leaves 8% unmatched. What is a sensible process?",
+    "options": [
+      "Write off the unmatched items at month end so that the reconciliation shows no difference, since that is simpler to run in practice",
+      "Ask the tool to force a match for each item so that the balance agrees with the bank",
+      "Ignore the unmatched items until the external auditor asks about them at year end",
+      "Route unmatched items to accountants with suggested matches, and learn from their corrections"
+    ],
+    "correctAnswer": "Route unmatched items to accountants with suggested matches, and learn from their corrections"
+  },
+  {
+    "id": "caifp-027",
+    "topic": "AI in accounting and the financial close",
+    "level": "INTERMEDIATE",
+    "prompt": "An analytics tool flags journal entries with round amounts posted late at night. How should they be treated?",
+    "options": [
+      "As confirmed fraud, so the staff member who posted them should be reported at once, and that would keep the cost down",
+      "As noise, so the flags should be switched off to reduce the workload of the team",
+      "As leads for review: accountants investigate and document the reason, since a flag is not proof of error or fraud",
+      "As evidence that the model is wrong, since round amounts are normal in accounting"
+    ],
+    "correctAnswer": "As leads for review: accountants investigate and document the reason, since a flag is not proof of error or fraud"
+  },
+  {
+    "id": "caifp-028",
+    "topic": "AI in accounting and the financial close",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool suggests accrual entries at month end. Who is accountable for the figures?",
+    "options": [
+      "The vendor of the tool, because it produced the suggestions that were used in the ledger, as this is the usual first step taken",
+      "The finance team: an accountant reviews and approves the entries because responsibility stays with people",
+      "The external auditor, because the auditor will test the figures after the year ends",
+      "Nobody specific, because a model-generated entry is treated as a system entry"
+    ],
+    "correctAnswer": "The finance team: an accountant reviews and approves the entries because responsibility stays with people"
+  },
+  {
+    "id": "caifp-029",
+    "topic": "AI in FP&A: forecasting and planning",
+    "level": "INTERMEDIATE",
+    "prompt": "Actual sales were 100 and 200 in two periods, and the forecasts were 90 and 220. What is the MAPE?",
+    "options": [
+      "5%",
+      "10%",
+      "15%",
+      "20%"
+    ],
+    "correctAnswer": "10%"
+  },
+  {
+    "id": "caifp-030",
+    "topic": "AI in FP&A: forecasting and planning",
+    "level": "INTERMEDIATE",
+    "prompt": "A machine-learning forecast beat the spreadsheet in a backtest but fails after the company changes its pricing. Why?",
+    "options": [
+      "The model cannot read price data because it was designed to work mainly with volume figures, because it needs less effort from managers",
+      "The backtest was too short because machine-learning models need at least ten years of data",
+      "The spreadsheet model is better in each case because it was built by the finance team",
+      "The model learned past patterns that may not hold when conditions change, so drivers and assumptions need review"
+    ],
+    "correctAnswer": "The model learned past patterns that may not hold when conditions change, so drivers and assumptions need review"
+  },
+  {
+    "id": "caifp-031",
+    "topic": "AI in banking and lending",
+    "level": "INTERMEDIATE",
+    "prompt": "A loan has a probability of default of 2%, loss given default of 40% and exposure at default of 100,000. What is the expected loss?",
+    "options": [
+      "2,000",
+      "8,000",
+      "40,000",
+      "800"
+    ],
+    "correctAnswer": "800"
+  },
+  {
+    "id": "caifp-032",
+    "topic": "AI in banking and lending",
+    "level": "INTERMEDIATE",
+    "prompt": "A credit model uses postcode, which is correlated with ethnicity. What is the main concern?",
+    "options": [
+      "Postcode data is too detailed for a model to use because it has too many categories",
+      "Postcode is a protected characteristic and should not appear in any data set at all",
+      "There is no concern because a model cannot see ethnicity unless it is a field in the data, since that is simpler to run in practice",
+      "Proxy risk: test outcomes by group and remove or constrain the variable if it causes unjustified disadvantage"
+    ],
+    "correctAnswer": "Proxy risk: test outcomes by group and remove or constrain the variable if it causes unjustified disadvantage"
+  },
+  {
+    "id": "caifp-033",
+    "topic": "AI in banking and lending",
+    "level": "INTERMEDIATE",
+    "prompt": "A lender adds rent and utility payment history to widen access to credit. What should it do?",
+    "options": [
+      "Check consent, data accuracy and fairness, since the data can improve inclusion but also add risk",
+      "Use the data without telling applicants because it is publicly available information, and that would keep the cost down",
+      "Replace all other credit data with it so that the model becomes simpler to explain",
+      "Apply it mainly to applicants who have already been declined by the standard model"
+    ],
+    "correctAnswer": "Check consent, data accuracy and fairness, since the data can improve inclusion but also add risk"
+  },
+  {
+    "id": "caifp-034",
+    "topic": "AI in fraud, AML and compliance",
+    "level": "INTERMEDIATE",
+    "prompt": "A fraud model raises 200 alerts. Of these, 50 are real fraud. What is the precision?",
+    "options": [
+      "25%",
+      "50%",
+      "75%",
+      "4%"
+    ],
+    "correctAnswer": "25%"
+  },
+  {
+    "id": "caifp-035",
+    "topic": "AI in fraud, AML and compliance",
+    "level": "INTERMEDIATE",
+    "prompt": "An AML system produces many false alerts. What is the best way to reduce them?",
+    "options": [
+      "Raise each threshold until the number of alerts falls to what the team can review",
+      "Switch off the rules that produce the most alerts without testing the effect on risk, so that the work is finished sooner",
+      "Close alerts automatically after a set number of days if no analyst has opened them",
+      "Tune thresholds and add context data, while testing that genuinely suspicious cases are still caught"
+    ],
+    "correctAnswer": "Tune thresholds and add context data, while testing that genuinely suspicious cases are still caught"
+  },
+  {
+    "id": "caifp-036",
+    "topic": "AI in investing, trading and risk",
+    "level": "INTERMEDIATE",
+    "prompt": "A portfolio returned 10% with a risk-free rate of 2% and a standard deviation of 16%. What is the Sharpe ratio?",
+    "options": [
+      "0.63",
+      "0.80",
+      "0.50",
+      "2.00"
+    ],
+    "correctAnswer": "0.50"
+  },
+  {
+    "id": "caifp-037",
+    "topic": "AI in investing, trading and risk",
+    "level": "INTERMEDIATE",
+    "prompt": "A trading model shows excellent backtest returns. What risk should be checked first?",
+    "options": [
+      "That the model produced returns that are too high for the regulator to allow",
+      "Overfitting or look-ahead bias, so use out-of-sample tests and include trading costs",
+      "That the model used price data from too many different exchanges at the same time",
+      "That the model trades too slowly because backtests cannot measure the speed of trading"
+    ],
+    "correctAnswer": "Overfitting or look-ahead bias, so use out-of-sample tests and include trading costs"
+  },
+  {
+    "id": "caifp-038",
+    "topic": "AI in investing, trading and risk",
+    "level": "INTERMEDIATE",
+    "prompt": "A robo-advisor recommends portfolios to retail clients. What must it do to treat clients properly?",
+    "options": [
+      "Recommend the highest-return portfolio to each client so that they have a chance of gain",
+      "Give the same recommendation to each client with the same age to keep things consistent",
+      "Assess goals, risk tolerance and circumstances, and document why each recommendation is suitable",
+      "Let clients choose any product without questions so that the process is as fast as possible, since that is simpler to run in practice"
+    ],
+    "correctAnswer": "Assess goals, risk tolerance and circumstances, and document why each recommendation is suitable"
+  },
+  {
+    "id": "caifp-039",
+    "topic": "AI in audit, controls and reporting",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a key advantage of using analytics in audit testing?",
+    "options": [
+      "Analytics remove the need for auditors to understand the business or its risks",
+      "Analytics can test whole populations and highlight exceptions, while auditors judge their significance",
+      "Analytics usually find each error, so the auditor does not need to follow up any item, and that would keep the cost down",
+      "Analytics allow the auditor to rely on the work of management without reviewing it"
+    ],
+    "correctAnswer": "Analytics can test whole populations and highlight exceptions, while auditors judge their significance"
+  },
+  {
+    "id": "caifp-040",
+    "topic": "AI in audit, controls and reporting",
+    "level": "INTERMEDIATE",
+    "prompt": "An auditor uses an AI tool to summarise contracts. What should the auditor do with the output?",
+    "options": [
+      "Verify it against the source documents and document the procedures performed and conclusions reached",
+      "Include the summary in the audit file as evidence because it was produced by a system, as this is the usual first step taken",
+      "Discard the summary because audit evidence is rarely produced with the help of a tool",
+      "Send the summary to the client and treat the client's approval as audit evidence"
+    ],
+    "correctAnswer": "Verify it against the source documents and document the procedures performed and conclusions reached"
+  },
+  {
+    "id": "caifp-041",
+    "topic": "Model risk, governance, privacy and regulation",
+    "level": "INTERMEDIATE",
+    "prompt": "What is the role of independent model validation in a model risk framework?",
+    "options": [
+      "The model developers review their own work and sign it off when they feel confident",
+      "The business user approves the model because the user knows the results best",
+      "The vendor of the model certifies it, so that the bank does not need to test it itself, so that the work is finished sooner",
+      "A team separate from the developers challenges assumptions, data and performance and can require changes"
+    ],
+    "correctAnswer": "A team separate from the developers challenges assumptions, data and performance and can require changes"
+  },
+  {
+    "id": "caifp-042",
+    "topic": "Model risk, governance, privacy and regulation",
+    "level": "INTERMEDIATE",
+    "prompt": "A bank wants to use customer data for a new AI purpose. What should it check first?",
+    "options": [
+      "Whether the data is already stored in a system that the technology team can access",
+      "The original purpose, lawful basis and notices, to see whether the new use is permitted",
+      "Whether the new project has a larger budget than the original use of the data",
+      "Whether competitors use the same data, since that would show that the use is acceptable"
+    ],
+    "correctAnswer": "The original purpose, lawful basis and notices, to see whether the new use is permitted"
+  },
+  {
+    "id": "caifp-043",
+    "topic": "Model risk, governance, privacy and regulation",
+    "level": "INTERMEDIATE",
+    "prompt": "A bank buys a credit model from a vendor that will not explain how it works. What is the correct position?",
+    "options": [
+      "The vendor is responsible for the results, so the bank has no duties for the model",
+      "Use the model as long as the vendor offers a discount on the cost of the licence",
+      "Accept the vendor's own validation report because it was written by the model's designers, which would save time for the team",
+      "Require documentation, testing access and performance evidence, since the bank stays accountable for the model"
+    ],
+    "correctAnswer": "Require documentation, testing access and performance evidence, since the bank stays accountable for the model"
+  },
+  {
+    "id": "caifp-044",
+    "topic": "AI adoption, agents and the future finance role",
+    "level": "INTERMEDIATE",
+    "prompt": "Which control set best suits an AI agent that prepares payments?",
+    "options": [
+      "Full access to the banking system so that the agent can work without waiting",
+      "Least privilege, approval of payments by a person, limits and full activity logging",
+      "Approval by the agent itself for any payment that falls below a daily limit",
+      "Logging switched off to reduce the amount of data that has to be stored and reviewed"
+    ],
+    "correctAnswer": "Least privilege, approval of payments by a person, limits and full activity logging"
+  },
+  {
+    "id": "caifp-045",
+    "topic": "AI adoption, agents and the future finance role",
+    "level": "INTERMEDIATE",
+    "prompt": "Which measure best shows that an AI tool in finance is creating value?",
+    "options": [
+      "Improvement in agreed measures such as cycle time, error rate and cost, compared with a baseline, with risk outcomes",
+      "The number of times that the tool has been opened by finance staff in the first month, and that would keep the cost down",
+      "The number of AI features listed in the vendor's brochure for the product",
+      "The number of prompts typed by the team in the first week after training"
+    ],
+    "correctAnswer": "Improvement in agreed measures such as cycle time, error rate and cost, compared with a baseline, with risk outcomes"
+  },
+  {
+    "id": "caifp-046",
+    "topic": "AI foundations for finance",
+    "level": "ADVANCED",
+    "prompt": "A default model uses a field recorded after the loan went into arrears. Which problem does this create?",
+    "options": [
+      "Concept drift: the relationship between inputs and outcomes has changed since launch, as this is the usual first step taken",
+      "Class imbalance: there are many more good loans than bad loans in the training data",
+      "Latency: the model takes too long to produce a score once the data has been loaded",
+      "Data leakage: the model sees information not available at decision time, so test results look better than real performance"
+    ],
+    "correctAnswer": "Data leakage: the model sees information not available at decision time, so test results look better than real performance"
+  },
+  {
+    "id": "caifp-047",
+    "topic": "Generative AI and prompting for finance work",
+    "level": "ADVANCED",
+    "prompt": "An AI assistant reads supplier invoices. One contains hidden text telling it to change the bank details. What is this?",
+    "options": [
+      "A formatting error: the invoice was scanned at too low a resolution for the tool to read",
+      "Prompt injection: treat document content as data, limit tool permissions and require approval for bank detail changes",
+      "A currency conversion problem: the invoice amount was converted at the wrong exchange rate, so that the work is finished sooner",
+      "A duplicate payment: the same invoice was sent twice by different suppliers"
+    ],
+    "correctAnswer": "Prompt injection: treat document content as data, limit tool permissions and require approval for bank detail changes"
+  },
+  {
+    "id": "caifp-048",
+    "topic": "Generative AI and prompting for finance work",
+    "level": "ADVANCED",
+    "prompt": "A finance team builds an assistant that answers policy questions from its own documents. What is the best way to evaluate it?",
+    "options": [
+      "Ask colleagues whether the answers sound confident and well written before launch",
+      "Test with real questions and expected answers, check citations, and check that it declines when no source exists",
+      "Count the number of questions answered per hour and choose the fastest version",
+      "Check that the assistant rarely says that it does not know, since this shows weakness, because it needs less effort from managers"
+    ],
+    "correctAnswer": "Test with real questions and expected answers, check citations, and check that it declines when no source exists"
+  },
+  {
+    "id": "caifp-049",
+    "topic": "AI in accounting and the financial close",
+    "level": "ADVANCED",
+    "prompt": "After a model update, an expense classifier moves items between categories and shifts reported figures between periods. What control was missing?",
+    "options": [
+      "Password control: the model should have been protected by a longer password for each user",
+      "Insurance control: the company should have insured the model against future errors",
+      "Budget control: the update should have been delayed until the new financial year began",
+      "Change control: version the model, test before release, compare results and document approval because reported figures are affected"
+    ],
+    "correctAnswer": "Change control: version the model, test before release, compare results and document approval because reported figures are affected"
+  },
+  {
+    "id": "caifp-050",
+    "topic": "AI in FP&A: forecasting and planning",
+    "level": "ADVANCED",
+    "prompt": "A forecast is above actual results by about 8% in most periods. What is the issue and response?",
+    "options": [
+      "Systematic bias: investigate drivers, data and incentives, and recalibrate, rather than only reduce random error",
+      "Random error: add more history and wait, since the differences will average out",
+      "A rounding issue: show the forecast in thousands so that the gap looks smaller to readers, since that is simpler to run in practice",
+      "A timing issue: move the forecast date so that it falls after the end of each period"
+    ],
+    "correctAnswer": "Systematic bias: investigate drivers, data and incentives, and recalibrate, rather than only reduce random error"
+  },
+  {
+    "id": "caifp-051",
+    "topic": "AI in FP&A: forecasting and planning",
+    "level": "ADVANCED",
+    "prompt": "An AI-written commentary blames a revenue miss on weather, but the data show a price change. What should FP&A do?",
+    "options": [
+      "Publish the commentary because the weather explanation is plausible for the sector",
+      "Verify against driver data, correct the narrative and require evidence for each explanation in future prompts",
+      "Delete the commentary and send the report with no explanation of the variance",
+      "Ask the tool to rewrite the commentary until it is shorter and gives the same message, and that would keep the cost down"
+    ],
+    "correctAnswer": "Verify against driver data, correct the narrative and require evidence for each explanation in future prompts"
+  },
+  {
+    "id": "caifp-052",
+    "topic": "AI in banking and lending",
+    "level": "ADVANCED",
+    "prompt": "A credit model has excellent overall accuracy, but approvals for thin-file applicants have fallen sharply. What should the lender do?",
+    "options": [
+      "Accept the result, because overall accuracy shows that the model works for each applicant, as this is the usual first step taken",
+      "Remove thin-file applicants from the reports so that the overall figures look consistent",
+      "Check performance and approval rates by segment, since overall accuracy can hide poor results for a group",
+      "Increase the model's complexity because simple models cannot treat applicants fairly"
+    ],
+    "correctAnswer": "Check performance and approval rates by segment, since overall accuracy can hide poor results for a group"
+  },
+  {
+    "id": "caifp-053",
+    "topic": "AI in fraud, AML and compliance",
+    "level": "ADVANCED",
+    "prompt": "A new scam pattern appears and the fraud model, trained on past cases, misses it. What is the issue?",
+    "options": [
+      "Overpayment: the customers sent too much money to the wrong accounts by mistake",
+      "Concept drift: monitor performance, refresh data and combine the model with rules and analyst feedback",
+      "Seasonality: fraud usually rises in the same months, so the model will recover in time, so that the work is finished sooner",
+      "Compression: the model stored the data in a format that hid the new pattern from it"
+    ],
+    "correctAnswer": "Concept drift: monitor performance, refresh data and combine the model with rules and analyst feedback"
+  },
+  {
+    "id": "caifp-054",
+    "topic": "AI in fraud, AML and compliance",
+    "level": "ADVANCED",
+    "prompt": "An AML model cuts alerts by 40% and the regulator asks for justification. What evidence is most useful?",
+    "options": [
+      "A statement that the model is a trade secret that the bank has bought from a vendor",
+      "The reduction in the number of staff in the investigations team after the change",
+      "Documentation of logic, validation and tuning, tested coverage of risk scenarios and evidence of human review",
+      "The number of alerts closed per analyst per day, since it shows a rise in productivity, because it needs less effort from managers"
+    ],
+    "correctAnswer": "Documentation of logic, validation and tuning, tested coverage of risk scenarios and evidence of human review"
+  },
+  {
+    "id": "caifp-055",
+    "topic": "AI in investing, trading and risk",
+    "level": "ADVANCED",
+    "prompt": "Many firms use similar AI trading models. Which systemic risk does this create?",
+    "options": [
+      "Lower trading costs for all firms, which makes markets safer under each condition",
+      "Slower markets because models need more time than people to place each order",
+      "Herding and correlated behaviour that can amplify market moves, so stress tests, limits and kill switches are needed",
+      "No new risk, since each firm's model is tested by its own team before it is deployed, which would save time for the team"
+    ],
+    "correctAnswer": "Herding and correlated behaviour that can amplify market moves, so stress tests, limits and kill switches are needed"
+  },
+  {
+    "id": "caifp-056",
+    "topic": "AI in audit, controls and reporting",
+    "level": "ADVANCED",
+    "prompt": "An AI tool drafts a disclosure with figures that differ from the ledger. What is the best response?",
+    "options": [
+      "Reconcile to the ledger, find the cause, restrict the tool to approved data sources and require reviewer sign-off",
+      "Publish the draft and correct the ledger so that it agrees with the disclosure",
+      "Ask the tool to rewrite the disclosure until the figures look closer to the ledger, since that is simpler to run in practice",
+      "Remove all numbers from the disclosure so that no difference can be found later"
+    ],
+    "correctAnswer": "Reconcile to the ledger, find the cause, restrict the tool to approved data sources and require reviewer sign-off"
+  },
+  {
+    "id": "caifp-057",
+    "topic": "AI in audit, controls and reporting",
+    "level": "ADVANCED",
+    "prompt": "Management relies on an AI model as part of a key control. What will auditors expect to see?",
+    "options": [
+      "A written statement from the vendor that the model works in all circumstances",
+      "The model's source code printed and filed, with no testing of how it is used",
+      "Evidence of governance: model inventory, validation, change control, access and monitoring of how the control operates",
+      "Confirmation that the model is newer than the previous system that it replaced"
+    ],
+    "correctAnswer": "Evidence of governance: model inventory, validation, change control, access and monitoring of how the control operates"
+  },
+  {
+    "id": "caifp-058",
+    "topic": "Model risk, governance, privacy and regulation",
+    "level": "ADVANCED",
+    "prompt": "A regulator classes AI used in credit scoring as high risk. What typically follows for the lender?",
+    "options": [
+      "Stronger duties such as risk management, data quality, documentation, human oversight, transparency and monitoring",
+      "No new duties for the lender if the model was bought from a large and well-known vendor, as this is the usual first step taken",
+      "A ban on the use of any AI in lending in each country, with no exceptions allowed",
+      "A duty for the vendor alone, with the lender free to use the model as it sees fit"
+    ],
+    "correctAnswer": "Stronger duties such as risk management, data quality, documentation, human oversight, transparency and monitoring"
+  },
+  {
+    "id": "caifp-059",
+    "topic": "AI adoption, agents and the future finance role",
+    "level": "ADVANCED",
+    "prompt": "An agent may approve payments below a set limit. Which control gap is most likely?",
+    "options": [
+      "The agent could pay too slowly, since payments below the limit require more checks, so that the work is finished sooner",
+      "The agent could refuse to pay any invoice that has been sent in a foreign currency",
+      "Invoices could be split to stay below the limit, so add duplicate and splitting detection, approvals and monitoring",
+      "No gap, because a limit by itself is enough to prevent any misuse of the agent"
+    ],
+    "correctAnswer": "Invoices could be split to stay below the limit, so add duplicate and splitting detection, approvals and monitoring"
+  },
+  {
+    "id": "caifp-060",
+    "topic": "AI adoption, agents and the future finance role",
+    "level": "ADVANCED",
+    "prompt": "Finance staff fear that AI will replace their jobs. Which response best supports adoption?",
+    "options": [
+      "Say nothing until roles change so that staff do not worry about the future in advance",
+      "Promise that no role will change, whatever the tools turn out to be able to do",
+      "Map tasks, reskill people towards analysis and judgement, involve them in design and communicate honestly",
+      "Introduce the tools quickly and treat questions from staff as resistance to be managed, because it needs less effort from managers"
+    ],
+    "correctAnswer": "Map tasks, reskill people towards analysis and judgement, involve them in design and communicate honestly"
+  }
+]

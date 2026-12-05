@@ -1,0 +1,782 @@
+[
+  {
+    "id": "cahrp-001",
+    "topic": "AI foundations for HR",
+    "level": "EASY",
+    "prompt": "Which description best fits machine learning as used in HR tools?",
+    "options": [
+      "Software that follows hand-written rules and keeps its output fixed until a developer rewrites them",
+      "A database that stores employee records in a fixed table structure for reporting to the HR team each month, which would save time for the team",
+      "Systems that learn patterns from data to make predictions or classifications without fixed rules for every case",
+      "A workflow tool that routes approval requests between managers and the HR team"
+    ],
+    "correctAnswer": "Systems that learn patterns from data to make predictions or classifications without fixed rules for every case"
+  },
+  {
+    "id": "cahrp-002",
+    "topic": "AI foundations for HR",
+    "level": "EASY",
+    "prompt": "What is a \"hallucination\" in generative AI?",
+    "options": [
+      "A temporary system outage that stops the tool from answering questions until the service is restored",
+      "Fluent output that sounds confident but contains false or unsupported information",
+      "A security attack in which outsiders copy the model's stored training files",
+      "A setting that makes the tool respond more slowly to long prompts"
+    ],
+    "correctAnswer": "Fluent output that sounds confident but contains false or unsupported information"
+  },
+  {
+    "id": "cahrp-003",
+    "topic": "Generative AI and prompting for HR work",
+    "level": "EASY",
+    "prompt": "Which prompt is most likely to give HR a useful first draft of a job advert?",
+    "options": [
+      "Write an advert for a customer support analyst: audience, three key duties, required skills, inclusive tone, 200 words",
+      "Write a job ad for a customer support role, make it sound appealing and mention the benefits we offer, and that would keep the cost down",
+      "Job advert, support role, make it better than the last one we published and add some of the benefits",
+      "Job advert, support, make it better than the last one we published"
+    ],
+    "correctAnswer": "Write an advert for a customer support analyst: audience, three key duties, required skills, inclusive tone, 200 words"
+  },
+  {
+    "id": "cahrp-004",
+    "topic": "Generative AI and prompting for HR work",
+    "level": "EASY",
+    "prompt": "Why should an HR professional review text produced by a generative AI tool before sending it?",
+    "options": [
+      "The tool rewrites messages after they have gone out, so staff would see a different version later on, as this is the usual first step taken",
+      "Reviewed text is automatically stored by the model as a trusted source for the next time it is asked",
+      "Reviewed text is automatically stored by the model as a trusted source",
+      "The tool can be wrong, biased or out of date, and the professional remains accountable for the content"
+    ],
+    "correctAnswer": "The tool can be wrong, biased or out of date, and the professional remains accountable for the content"
+  },
+  {
+    "id": "cahrp-005",
+    "topic": "AI in recruitment and selection",
+    "level": "EASY",
+    "prompt": "What does an applicant tracking system (ATS) mainly do?",
+    "options": [
+      "Manages job postings, applications and candidate progress through the hiring process",
+      "Calculates monthly payroll and the tax deductions for each employee before the pay run is approved",
+      "Delivers online courses and records the results of employee assessments",
+      "Monitors the physical security of buildings and the access cards in use"
+    ],
+    "correctAnswer": "Manages job postings, applications and candidate progress through the hiring process"
+  },
+  {
+    "id": "cahrp-006",
+    "topic": "AI in recruitment and selection",
+    "level": "EASY",
+    "prompt": "Which use of AI in recruitment is generally low risk?",
+    "options": [
+      "Inferring a candidate's personality and honesty from their facial expressions in a recorded interview",
+      "Drafting interview scheduling emails and suggesting available time slots for panel members",
+      "Inferring a candidate's personality from their facial expressions in a video",
+      "Ranking applicants using data from their private social media accounts"
+    ],
+    "correctAnswer": "Drafting interview scheduling emails and suggesting available time slots for panel members"
+  },
+  {
+    "id": "cahrp-007",
+    "topic": "AI in onboarding and performance management",
+    "level": "EASY",
+    "prompt": "How can AI help a new employee in the first weeks of work?",
+    "options": [
+      "It can decide on its own whether the employee passes probation, and the manager signs it off later",
+      "It decides on its own whether the employee should pass probation, with no manager review",
+      "An assistant can answer routine questions on policies, systems and who to contact at any hour",
+      "It removes the need to give new staff access to the systems they use"
+    ],
+    "correctAnswer": "An assistant can answer routine questions on policies, systems and who to contact at any hour"
+  },
+  {
+    "id": "cahrp-008",
+    "topic": "AI in onboarding and performance management",
+    "level": "EASY",
+    "prompt": "Which is a sensible use of generative AI in performance management?",
+    "options": [
+      "Writing a full appraisal for each employee, based on the system data, for the manager to sign",
+      "Giving employees a similar rating so that the team does not disagree about the outcomes of the year",
+      "Replacing the discussion between manager and employee with an automatic report",
+      "Helping a manager turn their own notes into a clear draft of feedback that the manager then edits"
+    ],
+    "correctAnswer": "Helping a manager turn their own notes into a clear draft of feedback that the manager then edits"
+  },
+  {
+    "id": "cahrp-009",
+    "topic": "AI in learning, talent and workforce planning",
+    "level": "EASY",
+    "prompt": "What does an AI skills inference tool typically do?",
+    "options": [
+      "Estimates employees' skills from data such as role history, projects and learning records",
+      "Repairs faulty devices by installing the latest software updates remotely on each employee laptop",
+      "Sets the pay level for each employee using the average of their team",
+      "Chooses which employees must attend a mandatory legal training course"
+    ],
+    "correctAnswer": "Estimates employees' skills from data such as role history, projects and learning records"
+  },
+  {
+    "id": "cahrp-010",
+    "topic": "AI in learning, talent and workforce planning",
+    "level": "EASY",
+    "prompt": "How can AI support personalised learning?",
+    "options": [
+      "It places each employee on the same course in the same order, whatever their role or their skills",
+      "It removes the need to assess what employees already know",
+      "It recommends content and learning paths based on a person's role, skills gaps and goals",
+      "It schedules all training for the end of each financial year"
+    ],
+    "correctAnswer": "It recommends content and learning paths based on a person's role, skills gaps and goals"
+  },
+  {
+    "id": "cahrp-011",
+    "topic": "AI for employee support and total rewards",
+    "level": "EASY",
+    "prompt": "Which task is a good fit for an HR chatbot?",
+    "options": [
+      "Deciding the outcome of a formal grievance raised by an employee, using the policy as its guide",
+      "Setting an individual employee's pay rise after a performance review",
+      "Answering routine questions about leave policy by pointing to the approved policy document",
+      "Diagnosing an employee's health condition from what they describe"
+    ],
+    "correctAnswer": "Answering routine questions about leave policy by pointing to the approved policy document"
+  },
+  {
+    "id": "cahrp-012",
+    "topic": "AI for employee support and total rewards",
+    "level": "EASY",
+    "prompt": "Why should an HR chatbot give answers from approved sources?",
+    "options": [
+      "So that employees receive consistent, accurate information that matches current policy",
+      "So that the chatbot can answer in fewer words than a human adviser and finish each chat more quickly",
+      "So that the chatbot needs no testing before it is made available to staff",
+      "So that employees can no longer ask follow-up questions about the answer"
+    ],
+    "correctAnswer": "So that employees receive consistent, accurate information that matches current policy"
+  },
+  {
+    "id": "cahrp-013",
+    "topic": "People analytics and predictive models",
+    "level": "EASY",
+    "prompt": "What is the main purpose of people analytics?",
+    "options": [
+      "To use workforce data to answer business questions and support better decisions about people",
+      "To collect as much personal data about each employee as possible so that the model has more to learn from",
+      "To replace managers' decisions with automatic decisions made by a model",
+      "To publish individual employee scores to the whole organisation"
+    ],
+    "correctAnswer": "To use workforce data to answer business questions and support better decisions about people"
+  },
+  {
+    "id": "cahrp-014",
+    "topic": "People analytics and predictive models",
+    "level": "EASY",
+    "prompt": "Which output is an example of a predictive model in HR?",
+    "options": [
+      "A summary table showing how many employees joined the organisation in each month of the last year",
+      "A chart of headcount by department at the end of the last quarter",
+      "A list of all open vacancies and the date each one was posted",
+      "An estimate of which employees are more likely to leave in the next six months"
+    ],
+    "correctAnswer": "An estimate of which employees are more likely to leave in the next six months"
+  },
+  {
+    "id": "cahrp-015",
+    "topic": "Bias, fairness and responsible AI in HR",
+    "level": "EASY",
+    "prompt": "What is algorithmic bias?",
+    "options": [
+      "A random error that affects each user of the system in a similar way, whatever data they enter",
+      "A delay in the system's response when many people use it together",
+      "Systematic and unfair differences in an AI system's outcomes for different groups of people",
+      "A difference in the screen layout shown on different devices"
+    ],
+    "correctAnswer": "Systematic and unfair differences in an AI system's outcomes for different groups of people"
+  },
+  {
+    "id": "cahrp-016",
+    "topic": "Bias, fairness and responsible AI in HR",
+    "level": "EASY",
+    "prompt": "Why can an AI tool trained on past hiring decisions be biased?",
+    "options": [
+      "It stores each candidate's name and cannot remove it from the model",
+      "It may learn and repeat patterns from earlier decisions that favoured certain groups",
+      "It treats new candidates differently from previous candidates whatever their data shows",
+      "It can be used for jobs that have not been filled before, and not for repeat roles"
+    ],
+    "correctAnswer": "It may learn and repeat patterns from earlier decisions that favoured certain groups"
+  },
+  {
+    "id": "cahrp-017",
+    "topic": "Privacy, law and governance of AI in HR",
+    "level": "EASY",
+    "prompt": "Which principle means collecting only the personal data that a task needs?",
+    "options": [
+      "Data duplication",
+      "Data minimisation",
+      "Data monetisation",
+      "Data aggregation"
+    ],
+    "correctAnswer": "Data minimisation"
+  },
+  {
+    "id": "cahrp-018",
+    "topic": "Privacy, law and governance of AI in HR",
+    "level": "EASY",
+    "prompt": "Why should employees be told when AI is used in decisions that affect them?",
+    "options": [
+      "Transparency builds trust and helps people understand and challenge outcomes that affect them",
+      "Employees need to be told when the tool decides in their favour, but a decision against them need not be explained",
+      "Employees need to be told when the tool decides in their favour, but not otherwise",
+      "It is needed for contractors and agency staff, but permanent employees are covered by policy"
+    ],
+    "correctAnswer": "Transparency builds trust and helps people understand and challenge outcomes that affect them"
+  },
+  {
+    "id": "cahrp-019",
+    "topic": "AI adoption, change and the future HR role",
+    "level": "EASY",
+    "prompt": "What is the best description of the HR professional's role as AI is adopted?",
+    "options": [
+      "To let the AI system make all decisions about people on its own",
+      "To avoid all AI tools so that no employee data is ever processed",
+      "To combine AI efficiency with human judgement, ethics and care for people",
+      "To hand the HR tasks to the IT department so that the tools run without HR involvement"
+    ],
+    "correctAnswer": "To combine AI efficiency with human judgement, ethics and care for people"
+  },
+  {
+    "id": "cahrp-020",
+    "topic": "AI adoption, change and the future HR role",
+    "level": "EASY",
+    "prompt": "Why is training important when an organisation introduces an AI tool?",
+    "options": [
+      "Training is needed for the IT team that installs the software, while HR users can learn from the vendor's guide",
+      "Users need to understand what the tool can do, where it fails and how to use it responsibly",
+      "Employees learn the tool automatically after using it a few times",
+      "Training replaces the need for any policy or rules about use of the tool"
+    ],
+    "correctAnswer": "Users need to understand what the tool can do, where it fails and how to use it responsibly"
+  },
+  {
+    "id": "cahrp-021",
+    "topic": "AI foundations for HR",
+    "level": "INTERMEDIATE",
+    "prompt": "HR is choosing between a rules-based screening tool and a machine-learning model. What is a key difference?",
+    "options": [
+      "The rules-based tool learns from each decision it makes while the ML model stays fixed after launch",
+      "The ML model gives more accurate results because it uses more data than the rules do in the simple tool, and that would keep the cost down",
+      "The rules-based tool cannot be tested while the ML model can be audited easily",
+      "The rules-based tool follows explicit criteria written by people; the ML model learns patterns from data and may be harder to explain"
+    ],
+    "correctAnswer": "The rules-based tool follows explicit criteria written by people; the ML model learns patterns from data and may be harder to explain"
+  },
+  {
+    "id": "cahrp-022",
+    "topic": "AI foundations for HR",
+    "level": "INTERMEDIATE",
+    "prompt": "What does it mean that a large language model generates the \"most likely\" next words?",
+    "options": [
+      "It looks up each statement in a verified database before writing it, so the text is checked as it appears",
+      "It understands the policy as a lawyer would and applies it to each case",
+      "It copies a complete document from its memory and shows it to the user",
+      "It produces plausible text from patterns in training data, which is not the same as checking facts"
+    ],
+    "correctAnswer": "It produces plausible text from patterns in training data, which is not the same as checking facts"
+  },
+  {
+    "id": "cahrp-023",
+    "topic": "AI foundations for HR",
+    "level": "INTERMEDIATE",
+    "prompt": "An HR team wants a tool to answer questions from its own policy documents. Which approach best reduces made-up answers?",
+    "options": [
+      "Increasing the creativity setting so the tool offers a wider range of answers for the same policy question",
+      "Training employees to ask the same question several times and compare answers",
+      "Asking the tool to answer shorter so that there is less room for error",
+      "Retrieval-augmented generation that supplies the relevant policy text and asks for answers based on it"
+    ],
+    "correctAnswer": "Retrieval-augmented generation that supplies the relevant policy text and asks for answers based on it"
+  },
+  {
+    "id": "cahrp-024",
+    "topic": "Generative AI and prompting for HR work",
+    "level": "INTERMEDIATE",
+    "prompt": "A manager pastes a full employee file, including health information, into a public AI chatbot to draft a letter. What is the main concern?",
+    "options": [
+      "Sensitive personal data may be disclosed to a third party without a lawful basis or adequate protection",
+      "The letter will be longer than the manager needs for the purpose, and the chatbot will not shorten it",
+      "The employee will receive the letter later than if it were written by hand, since the chatbot is slower",
+      "The employee will receive the letter later than if it were written by hand"
+    ],
+    "correctAnswer": "Sensitive personal data may be disclosed to a third party without a lawful basis or adequate protection"
+  },
+  {
+    "id": "cahrp-025",
+    "topic": "Generative AI and prompting for HR work",
+    "level": "INTERMEDIATE",
+    "prompt": "Which prompt structure gives the most reliable result for summarising employee survey comments?",
+    "options": [
+      "State the role, the task, the audience, the format and the instruction to use only the comments provided",
+      "Ask the tool to summarise the comments and then ask it to be more accurate if the result seems unclear, which would save time for the team",
+      "Paste the comments with no instructions and rely on the tool to choose the themes that matter most",
+      "Ask for a long summary so that no theme from the comments can be missed"
+    ],
+    "correctAnswer": "State the role, the task, the audience, the format and the instruction to use only the comments provided"
+  },
+  {
+    "id": "cahrp-026",
+    "topic": "Generative AI and prompting for HR work",
+    "level": "INTERMEDIATE",
+    "prompt": "A recruiter asks an AI tool to write interview questions for a role. What should they do before using them?",
+    "options": [
+      "Use all the questions as written, since the tool has seen many interview guides and knows what works best, since that is simpler to run in practice",
+      "Keep the questions secret from the hiring panel so that the interviews sound spontaneous and natural",
+      "Add personal questions about family plans to build rapport with the candidate",
+      "Check that each question is job-related, consistent for all candidates and free from questions that could discriminate"
+    ],
+    "correctAnswer": "Check that each question is job-related, consistent for all candidates and free from questions that could discriminate"
+  },
+  {
+    "id": "cahrp-027",
+    "topic": "AI in recruitment and selection",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI screening tool rejects candidates automatically when its score is below a threshold. Which safeguard is most important?",
+    "options": [
+      "Keep the threshold hidden from the hiring team and from the vendor so that it cannot be adjusted by mistake, and that would keep the cost down",
+      "Raising the threshold each month so that fewer candidates reach the next stage of the selection process",
+      "Human review of decisions and regular testing of outcomes for different groups, with a way for candidates to ask for review",
+      "Removing the record of rejected candidates to save storage space"
+    ],
+    "correctAnswer": "Human review of decisions and regular testing of outcomes for different groups, with a way for candidates to ask for review"
+  },
+  {
+    "id": "cahrp-028",
+    "topic": "AI in recruitment and selection",
+    "level": "INTERMEDIATE",
+    "prompt": "A vendor says its video-interview AI predicts job success from facial expressions and voice tone. What is the best response?",
+    "options": [
+      "Accept the claim, since the vendor is a market leader in recruitment technology and has many customers",
+      "Ask for validation evidence and a bias audit, and be cautious because the link to job performance is weak and may disadvantage some groups",
+      "Use the tool for senior roles, where candidates are less likely to complain about the way they were scored, as this is the usual first step taken",
+      "Adopt it immediately because video scoring is faster than a human interview"
+    ],
+    "correctAnswer": "Ask for validation evidence and a bias audit, and be cautious because the link to job performance is weak and may disadvantage some groups"
+  },
+  {
+    "id": "cahrp-029",
+    "topic": "AI in recruitment and selection",
+    "level": "INTERMEDIATE",
+    "prompt": "AI-generated job adverts attract fewer applications from one group. What should HR do?",
+    "options": [
+      "Remove most requirements from the advert so that people from many backgrounds feel able to apply for the role",
+      "Review the wording and criteria, test alternatives and monitor application and pass rates by group",
+      "Remove all requirements from the advert so that anyone can apply",
+      "Stop monitoring the data so that it does not show uncomfortable results"
+    ],
+    "correctAnswer": "Review the wording and criteria, test alternatives and monitor application and pass rates by group"
+  },
+  {
+    "id": "cahrp-030",
+    "topic": "AI in onboarding and performance management",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI assistant drafts a 90-day onboarding plan. What should the manager do?",
+    "options": [
+      "Send the draft as it is, because it was produced by an approved tool and has already been checked by it",
+      "Delete the plan and ask the employee to design their own induction",
+      "Ask the tool to rewrite it each week until it looks different",
+      "Adapt the draft to the role and the person, check accuracy and agree it with the new employee"
+    ],
+    "correctAnswer": "Adapt the draft to the role and the person, check accuracy and agree it with the new employee"
+  },
+  {
+    "id": "cahrp-031",
+    "topic": "AI in onboarding and performance management",
+    "level": "INTERMEDIATE",
+    "prompt": "A tool summarises an employee's output, messages and meeting activity into a \"productivity score\". What is the main risk?",
+    "options": [
+      "The score will be so accurate that managers will find it difficult to ignore it in a later review meeting",
+      "The score is certain to be higher for employees who work from home",
+      "The tool will lower the cost of appraisal for the whole organisation",
+      "The score can mislead and feel intrusive, and may measure activity rather than the value of the work"
+    ],
+    "correctAnswer": "The score can mislead and feel intrusive, and may measure activity rather than the value of the work"
+  },
+  {
+    "id": "cahrp-032",
+    "topic": "AI in onboarding and performance management",
+    "level": "INTERMEDIATE",
+    "prompt": "A manager uses AI to draft a performance review. Which practice is best?",
+    "options": [
+      "Use the same wording for each team member to keep treatment equal and to save the manager time",
+      "Delete the draft and write the review by hand each year, with no help from tools or from data at all, since that is simpler to run in practice",
+      "Hide that AI was used so that the review looks fully personal",
+      "Provide specific evidence, review and edit the draft, and discuss it with the employee before it is final"
+    ],
+    "correctAnswer": "Provide specific evidence, review and edit the draft, and discuss it with the employee before it is final"
+  },
+  {
+    "id": "cahrp-033",
+    "topic": "AI in learning, talent and workforce planning",
+    "level": "INTERMEDIATE",
+    "prompt": "A workforce-planning model forecasts a shortage of data analysts in two years. What is the best next step?",
+    "options": [
+      "Check the assumptions and data, then plan options such as hiring, reskilling and redeploying staff",
+      "Hire a large number of analysts at once, before the forecast has been checked against the real demand",
+      "Ignore the forecast because models cannot predict future demand",
+      "Cut the training budget so that staff are not tempted to leave"
+    ],
+    "correctAnswer": "Check the assumptions and data, then plan options such as hiring, reskilling and redeploying staff"
+  },
+  {
+    "id": "cahrp-034",
+    "topic": "AI in learning, talent and workforce planning",
+    "level": "INTERMEDIATE",
+    "prompt": "How should HR use an AI-generated skills profile of employees?",
+    "options": [
+      "As a starting point to be checked with the employee and manager, since inferred skills can be incomplete or wrong",
+      "As the final record that overrides what the employee says about their own skills and experience",
+      "As a ranking used to select employees for redundancy with no further review by a manager or by HR, as this is the usual first step taken",
+      "As a public list displayed to all staff to encourage competition"
+    ],
+    "correctAnswer": "As a starting point to be checked with the employee and manager, since inferred skills can be incomplete or wrong"
+  },
+  {
+    "id": "cahrp-035",
+    "topic": "AI for employee support and total rewards",
+    "level": "INTERMEDIATE",
+    "prompt": "An HR chatbot receives a message in which an employee describes harassment by a manager. What should the system do?",
+    "options": [
+      "Tell the employee that the manager's behaviour is acceptable under policy and that no action is needed, so that the work is finished sooner",
+      "Delete the message so that the record is not kept on the system, and ask the employee to write again",
+      "Tell the manager so that the matter can be settled informally and quickly",
+      "Recognise the sensitivity, avoid giving a judgement, and route the case to a trained HR person through the proper channel"
+    ],
+    "correctAnswer": "Recognise the sensitivity, avoid giving a judgement, and route the case to a trained HR person through the proper channel"
+  },
+  {
+    "id": "cahrp-036",
+    "topic": "AI for employee support and total rewards",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool recommends bonus amounts for each employee. Which control is most appropriate?",
+    "options": [
+      "Use the tool for employees who have not asked questions about pay, since they are the easiest to manage",
+      "Pay the recommended amounts automatically at the end of the month so that managers do not delay the awards, because it needs less effort from managers",
+      "Review recommendations against the pay policy and for fairness across groups before any amount is approved by a person",
+      "Use the tool for employees who have not asked questions about pay"
+    ],
+    "correctAnswer": "Review recommendations against the pay policy and for fairness across groups before any amount is approved by a person"
+  },
+  {
+    "id": "cahrp-037",
+    "topic": "People analytics and predictive models",
+    "level": "INTERMEDIATE",
+    "prompt": "An attrition model flags 10% of employees as high risk. How should HR use the output?",
+    "options": [
+      "To remove flagged employees from promotion lists before they have the chance to leave the organisation",
+      "To prioritise supportive conversations and fix underlying causes, not to punish or exclude the flagged employees",
+      "To share the names with the managers of those teams so that they can keep a closer watch on the flagged people, which would save time for the team",
+      "To cut the pay of flagged employees to reduce the cost of future exits"
+    ],
+    "correctAnswer": "To prioritise supportive conversations and fix underlying causes, not to punish or exclude the flagged employees"
+  },
+  {
+    "id": "cahrp-038",
+    "topic": "People analytics and predictive models",
+    "level": "INTERMEDIATE",
+    "prompt": "A model finds that employees who attend company social events have lower turnover. What is the correct interpretation?",
+    "options": [
+      "It proves that social events cause lower turnover in the other departments of the organisation as well",
+      "It shows that employees who skip events should be dismissed first",
+      "It shows a correlation; engaged employees may attend more, so cause and effect need further testing",
+      "It proves that spending on events gives a positive financial return"
+    ],
+    "correctAnswer": "It shows a correlation; engaged employees may attend more, so cause and effect need further testing"
+  },
+  {
+    "id": "cahrp-039",
+    "topic": "Bias, fairness and responsible AI in HR",
+    "level": "INTERMEDIATE",
+    "prompt": "HR finds that an AI shortlist selects 30% of one group and 55% of another. What should be done first?",
+    "options": [
+      "Accept the gap because the tool uses objective data from the application form and not personal details",
+      "Investigate the cause, review the tool and the data, and test alternatives that keep job-related criteria but reduce the gap",
+      "Lower the pass mark for the group with fewer selected candidates and keep the change quiet inside the team, and that would keep the cost down",
+      "Stop collecting group data so that the gap can no longer be measured"
+    ],
+    "correctAnswer": "Investigate the cause, review the tool and the data, and test alternatives that keep job-related criteria but reduce the gap"
+  },
+  {
+    "id": "cahrp-040",
+    "topic": "Bias, fairness and responsible AI in HR",
+    "level": "INTERMEDIATE",
+    "prompt": "Which action best supports explainability in an AI-assisted decision about an employee?",
+    "options": [
+      "Recording which inputs and criteria influenced the result so that a person can explain and review it",
+      "Giving the employee the final score and a general statement that the model has been tested for accuracy",
+      "Giving the employee the final score and a general statement that the model is accurate",
+      "Allowing the vendor to change the model without telling the HR team"
+    ],
+    "correctAnswer": "Recording which inputs and criteria influenced the result so that a person can explain and review it"
+  },
+  {
+    "id": "cahrp-041",
+    "topic": "Privacy, law and governance of AI in HR",
+    "level": "INTERMEDIATE",
+    "prompt": "Which is the strongest way to protect employee data when using a third-party AI vendor?",
+    "options": [
+      "A verbal promise from the sales team that the data will be handled with care and kept within the country",
+      "Sending the data in an email attachment so that it can be encrypted later by the vendor's own staff",
+      "Giving the vendor access to the full HR system so it can pick what it needs",
+      "A contract and due diligence covering purpose, security, retention, sub-processors and no use of the data to train other models without consent"
+    ],
+    "correctAnswer": "A contract and due diligence covering purpose, security, retention, sub-processors and no use of the data to train other models without consent"
+  },
+  {
+    "id": "cahrp-042",
+    "topic": "Privacy, law and governance of AI in HR",
+    "level": "INTERMEDIATE",
+    "prompt": "Under many laws, what is a typical right when an important decision about a person is made only by an automated system?",
+    "options": [
+      "The right to see the source code of the model and the vendor's financial accounts before any decision",
+      "The right to be informed, to obtain human review and to contest the decision",
+      "The right to have the system turned off for the whole organisation",
+      "The right to choose the data the system collects from other people"
+    ],
+    "correctAnswer": "The right to be informed, to obtain human review and to contest the decision"
+  },
+  {
+    "id": "cahrp-043",
+    "topic": "AI adoption, change and the future HR role",
+    "level": "INTERMEDIATE",
+    "prompt": "Employees fear that AI will replace their jobs. Which response by HR best supports adoption?",
+    "options": [
+      "Say nothing about the plans until jobs are directly affected so that employees do not worry in advance",
+      "Promise that no role will ever change as a result of any new technology",
+      "Introduce the tool quickly and discipline staff who raise concerns",
+      "Communicate openly about plans, involve staff, reskill people and show how AI will change roles"
+    ],
+    "correctAnswer": "Communicate openly about plans, involve staff, reskill people and show how AI will change roles"
+  },
+  {
+    "id": "cahrp-044",
+    "topic": "AI adoption, change and the future HR role",
+    "level": "INTERMEDIATE",
+    "prompt": "Which measure best shows that an AI tool in HR is creating value?",
+    "options": [
+      "The number of times the tool has been opened by employees in the first month after it was introduced",
+      "Improvement in agreed outcomes, such as time to hire or query resolution, alongside quality, fairness and user feedback",
+      "The total number of prompts entered by HR staff in the first week after the tool was made available to them, since that is simpler to run in practice",
+      "The total number of prompts entered by HR in the first week"
+    ],
+    "correctAnswer": "Improvement in agreed outcomes, such as time to hire or query resolution, alongside quality, fairness and user feedback"
+  },
+  {
+    "id": "cahrp-045",
+    "topic": "Generative AI and prompting for HR work",
+    "level": "INTERMEDIATE",
+    "prompt": "A team uses generative AI to summarise exit interviews for leaders. What is the best way to check quality?",
+    "options": [
+      "Compare summaries against a sample of the original comments, check for missing themes and invented details, and keep a human accountable",
+      "Check that the summary is shorter than the original comments and reads well to the leadership team",
+      "Ask the tool to confirm that its own summary is correct and to list any details that were left out of it, and that would keep the cost down",
+      "Ask the tool to confirm that its own summary is correct"
+    ],
+    "correctAnswer": "Compare summaries against a sample of the original comments, check for missing themes and invented details, and keep a human accountable"
+  },
+  {
+    "id": "cahrp-046",
+    "topic": "AI foundations for HR",
+    "level": "ADVANCED",
+    "prompt": "A vendor promises a model that is \"95% accurate\" at predicting performance. Which question best tests the claim?",
+    "options": [
+      "What colour scheme and layout the dashboard uses to show the predictions to the people in HR",
+      "How many customers have bought the product since it was launched, and in which regions of the world?",
+      "Can the model be installed on a laptop without a connection to the internet?",
+      "Accurate against what outcome, on which population and data, and how does it perform for different groups compared with a simple baseline?"
+    ],
+    "correctAnswer": "Accurate against what outcome, on which population and data, and how does it perform for different groups compared with a simple baseline?"
+  },
+  {
+    "id": "cahrp-047",
+    "topic": "AI adoption, change and the future HR role",
+    "level": "ADVANCED",
+    "prompt": "HR builds a prompt library for common tasks. Which governance approach is best?",
+    "options": [
+      "Ban prompt sharing so that teams cannot copy a method from another team, and keep each prompt private, so that the work is finished sooner",
+      "Keep approved, tested prompts with owners and version control, with guidance on data that must not be entered and on required review",
+      "Let each employee keep personal prompts private and share nothing with colleagues in the HR function",
+      "Ban prompt sharing so that teams cannot copy a method from another team"
+    ],
+    "correctAnswer": "Keep approved, tested prompts with owners and version control, with guidance on data that must not be entered and on required review"
+  },
+  {
+    "id": "cahrp-048",
+    "topic": "AI in recruitment and selection",
+    "level": "ADVANCED",
+    "prompt": "An AI ranking tool for a role shows a lower selection rate for older applicants. What is the most complete response?",
+    "options": [
+      "Continue using the tool because age was not a field in the input data and the system did not receive dates",
+      "Pause or limit automatic use, investigate features and data causing the effect, validate job-relatedness, test less discriminatory options and document the findings",
+      "Delete the records of older applicants so that the gap does not appear in the next monitoring report",
+      "Ask older applicants to take an additional test that others are not required to take"
+    ],
+    "correctAnswer": "Pause or limit automatic use, investigate features and data causing the effect, validate job-relatedness, test less discriminatory options and document the findings"
+  },
+  {
+    "id": "cahrp-049",
+    "topic": "Privacy, law and governance of AI in HR",
+    "level": "ADVANCED",
+    "prompt": "A company wants to use AI to source passive candidates from public profiles across several countries. Which issue needs particular attention?",
+    "options": [
+      "Whether the profiles contain a photo that matches the company brand and the look of the careers site",
+      "Whether candidates will be impressed by the use of advanced technology in the first stage of recruitment, which would save time for the team",
+      "Whether the tool can contact more candidates than a human recruiter",
+      "Lawful basis and notice for processing personal data, differing national rules and the risk of unfair filtering"
+    ],
+    "correctAnswer": "Lawful basis and notice for processing personal data, differing national rules and the risk of unfair filtering"
+  },
+  {
+    "id": "cahrp-050",
+    "topic": "AI in onboarding and performance management",
+    "level": "ADVANCED",
+    "prompt": "An AI tool will analyse employee emails and chat messages to measure engagement. What approach is most defensible?",
+    "options": [
+      "Assess necessity and proportionality, consult staff, use aggregated and anonymised results where possible, and set limits on use",
+      "Apply it to junior staff first because they have fewer rights to privacy, then extend it to others later, since that is simpler to run in practice",
+      "Use the tool for individual discipline decisions because it is an objective measure of how people behave",
+      "Apply it to junior staff first because they have fewer rights to privacy"
+    ],
+    "correctAnswer": "Assess necessity and proportionality, consult staff, use aggregated and anonymised results where possible, and set limits on use"
+  },
+  {
+    "id": "cahrp-051",
+    "topic": "Bias, fairness and responsible AI in HR",
+    "level": "ADVANCED",
+    "prompt": "A manager disagrees with an AI-suggested rating but the system makes the rating hard to change. What does this show?",
+    "options": [
+      "A sign that the manager does not understand the model and needs further training in how it works",
+      "A design problem: people must be able to review and override outputs, and overrides should be recorded and examined",
+      "Proof that the model is better than the manager's judgement and so should decide the final rating, and that would keep the cost down",
+      "A reason to remove the manager from future review conversations"
+    ],
+    "correctAnswer": "A design problem: people must be able to review and override outputs, and overrides should be recorded and examined"
+  },
+  {
+    "id": "cahrp-052",
+    "topic": "AI in learning, talent and workforce planning",
+    "level": "ADVANCED",
+    "prompt": "HR must reduce 15% of one function's cost and an AI model proposes which roles to cut. What is the right approach?",
+    "options": [
+      "Accept the list because the model has no personal feelings or loyalty to any of the people concerned, as this is the usual first step taken",
+      "Publish the model's ranking to staff so that the decisions appear transparent and open to everyone",
+      "Use it as one input only; apply fair, documented criteria, consult affected staff, test for adverse impact and keep human accountability",
+      "Select roles by manager preference and use the model to justify the choices"
+    ],
+    "correctAnswer": "Use it as one input only; apply fair, documented criteria, consult affected staff, test for adverse impact and keep human accountability"
+  },
+  {
+    "id": "cahrp-053",
+    "topic": "AI in learning, talent and workforce planning",
+    "level": "ADVANCED",
+    "prompt": "A company wants to reskill staff whose tasks will be automated. Which plan is the most effective?",
+    "options": [
+      "Announce the new roles and ask employees to train in their own time so that the cost stays low",
+      "Map tasks affected by AI, identify adjacent roles and skills, offer funded learning and time to learn, and track transitions",
+      "Wait until tasks are automated and then advertise for new hires with the skills the work will need, so that the work is finished sooner",
+      "Offer the same general course to all staff regardless of their tasks"
+    ],
+    "correctAnswer": "Map tasks affected by AI, identify adjacent roles and skills, offer funded learning and time to learn, and track transitions"
+  },
+  {
+    "id": "cahrp-054",
+    "topic": "AI for employee support and total rewards",
+    "level": "ADVANCED",
+    "prompt": "A pay-recommendation model is trained on past pay data and reproduces earlier gaps. How should HR respond?",
+    "options": [
+      "Hide the recommendations from employees so that they cannot compare them with those of colleagues",
+      "Trust the model because past pay reflects what the market accepted and what employees were willing to take, because it needs less effort from managers",
+      "Run a pay-equity analysis, remove or adjust biased inputs, add fairness checks and require human approval of recommendations",
+      "Replace the model with a random number generator to avoid patterns"
+    ],
+    "correctAnswer": "Run a pay-equity analysis, remove or adjust biased inputs, add fairness checks and require human approval of recommendations"
+  },
+  {
+    "id": "cahrp-055",
+    "topic": "AI for employee support and total rewards",
+    "level": "ADVANCED",
+    "prompt": "An employee-support assistant gives an incorrect answer about parental leave, and the employee acts on it. What is the best response?",
+    "options": [
+      "Tell the employee that chatbot answers cannot be relied on and should be ignored in all circumstances",
+      "Shut down the HR digital services and return to paper forms for a year while the cause is investigated, which would save time for the team",
+      "Correct the error with the employee, review sources and guardrails, add clear escalation to a person, and monitor similar answers",
+      "Ignore the case because a single employee was affected by the answer"
+    ],
+    "correctAnswer": "Correct the error with the employee, review sources and guardrails, add clear escalation to a person, and monitor similar answers"
+  },
+  {
+    "id": "cahrp-056",
+    "topic": "People analytics and predictive models",
+    "level": "ADVANCED",
+    "prompt": "HR wants to add data from wearables and location tracking to an attrition model. What should happen before it proceeds?",
+    "options": [
+      "A privacy impact assessment, consultation, a clear purpose, minimal data, and a test of whether the benefit justifies the intrusion",
+      "Collect the data first and check whether it improves the model later, once enough has been gathered, since that is simpler to run in practice",
+      "Make participation a condition of keeping the current job for the staff who take part in the pilot",
+      "Share the raw data with managers so they can interpret it for themselves"
+    ],
+    "correctAnswer": "A privacy impact assessment, consultation, a clear purpose, minimal data, and a test of whether the benefit justifies the intrusion"
+  },
+  {
+    "id": "cahrp-057",
+    "topic": "People analytics and predictive models",
+    "level": "ADVANCED",
+    "prompt": "A dashboard shows engagement scores for teams of three people. What is the main concern?",
+    "options": [
+      "The scores will be too high to show a difference between teams, so the dashboard will not be useful",
+      "The dashboard will take longer to load because of the small groups and the extra privacy checks involved, and that would keep the cost down",
+      "Small groups can reveal individuals, so results should be aggregated or suppressed below a minimum group size",
+      "Small teams cannot answer surveys because they have too little to say"
+    ],
+    "correctAnswer": "Small groups can reveal individuals, so results should be aggregated or suppressed below a minimum group size"
+  },
+  {
+    "id": "cahrp-058",
+    "topic": "Bias, fairness and responsible AI in HR",
+    "level": "ADVANCED",
+    "prompt": "Which governance structure best supports responsible AI in HR?",
+    "options": [
+      "A cross-functional group with clear owners, an inventory of tools, risk-based approval, bias and security testing, and ongoing monitoring",
+      "A single manager who approves the tools after a short demonstration and a review of the price list",
+      "No formal structure, so that teams can try tools quickly without delay and report problems if they occur, as this is the usual first step taken",
+      "Approval by the vendor, who knows the tool better than anyone in the organisation"
+    ],
+    "correctAnswer": "A cross-functional group with clear owners, an inventory of tools, risk-based approval, bias and security testing, and ongoing monitoring"
+  },
+  {
+    "id": "cahrp-059",
+    "topic": "Privacy, law and governance of AI in HR",
+    "level": "ADVANCED",
+    "prompt": "A regulator classifies AI used for recruitment and promotion as high risk. What does this typically imply for the employer?",
+    "options": [
+      "No new duties for the employer as long as the tool was bought from a large and well-known supplier",
+      "A ban on the use of AI in HR in each country that applies the rule, until the employer has registered, so that the work is finished sooner",
+      "Stronger duties such as risk management, data quality, documentation, human oversight, transparency and monitoring",
+      "A duty for the vendor, with fewer obligations for the employer using the tool"
+    ],
+    "correctAnswer": "Stronger duties such as risk management, data quality, documentation, human oversight, transparency and monitoring"
+  },
+  {
+    "id": "cahrp-060",
+    "topic": "AI adoption, change and the future HR role",
+    "level": "ADVANCED",
+    "prompt": "Leaders ask HR to introduce AI agents that act on behalf of employees, such as booking leave and updating records. Which design principle matters most?",
+    "options": [
+      "Give the agent full access to the HR systems so that it can work quickly without waiting for approval, because it needs less effort from managers",
+      "Allow the agent to approve its own requests to avoid delays for users who need quick answers from HR",
+      "Limit permissions to what is needed, require approval for sensitive actions, log activity and keep a human accountable",
+      "Turn off logging so that the system runs faster and stores less data"
+    ],
+    "correctAnswer": "Limit permissions to what is needed, require approval for sensitive actions, log activity and keep a human accountable"
+  }
+]

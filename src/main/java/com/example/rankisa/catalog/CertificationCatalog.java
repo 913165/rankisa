@@ -15,10 +15,14 @@ public class CertificationCatalog {
             @Value("${rankisa.exam.caia.fee-rupees:1999}") int architectFeeRupees,
             @Value("${rankisa.exam.cgas.fee-rupees:1999}") int generativeAiSpecialistFeeRupees,
             @Value("${rankisa.exam.caais.fee-rupees:1999}") int agenticAiSpecialistFeeRupees,
-            @Value("${rankisa.exam.caap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int accountingProfessionalFeeRupees) {
+            @Value("${rankisa.exam.caap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int accountingProfessionalFeeRupees,
+            @Value("${rankisa.exam.cahrp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int hrProfessionalFeeRupees,
+            @Value("${rankisa.exam.caifp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int financeProfessionalFeeRupees,
+            @Value("${rankisa.exam.caimp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int marketingProfessionalFeeRupees) {
         if (associateFeeRupees < 0 || professionalFeeRupees < 0 || architectFeeRupees < 0
                 || generativeAiSpecialistFeeRupees < 0 || agenticAiSpecialistFeeRupees < 0
-                || accountingProfessionalFeeRupees < 0) {
+                || accountingProfessionalFeeRupees < 0 || hrProfessionalFeeRupees < 0
+                || financeProfessionalFeeRupees < 0 || marketingProfessionalFeeRupees < 0) {
             throw new IllegalArgumentException("Certification fees cannot be negative.");
         }
         this.certifications = List.of(
@@ -82,7 +86,37 @@ public class CertificationCatalog {
                                 "Fraud detection and AI-powered auditing",
                                 "AI agents and RAG for accounting workflows",
                                 "Responsible AI in accounting"),
-                        60, 90, 70, accountingProfessionalFeeRupees));
+                        60, 90, 70, accountingProfessionalFeeRupees),
+                new Certification("CAHRP", "Certified AI-Powered HR Professional (CAHRP)", "PROFESSIONAL LEVEL",
+                        "Apply AI responsibly across recruitment, employee support, people analytics, learning, workforce planning, and HR operations.",
+                        List.of(
+                                "AI foundations and generative AI prompting for HR",
+                                "AI in recruitment, selection, onboarding, and performance management",
+                                "Learning, talent, workforce planning, employee support, and total rewards",
+                                "People analytics and predictive models",
+                                "Bias, fairness, privacy, and responsible AI in HR",
+                                "Legal compliance, governance, and AI adoption in HR"),
+                        60, 90, 70, hrProfessionalFeeRupees),
+                new Certification("CAIFP", "Certified AI Finance Professional (CAIFP)", "PROFESSIONAL LEVEL",
+                        "Apply AI across financial planning, accounting, banking, investment, risk, fraud prevention, audit, and regulatory compliance.",
+                        List.of(
+                                "AI foundations and generative AI prompting for finance",
+                                "AI in accounting, financial close, and financial planning and analysis",
+                                "AI in banking, lending, investing, trading, and risk management",
+                                "Fraud detection, anti-money laundering, audit, and financial controls",
+                                "Model risk, governance, privacy, and financial regulation",
+                                "AI adoption, agents, and the evolving finance role"),
+                        60, 90, 70, financeProfessionalFeeRupees),
+                new Certification("CAIMP", "Certified AI Marketing Professional (CAIMP)", "PROFESSIONAL LEVEL",
+                        "Apply AI across marketing strategy, content, search, advertising, customer engagement, measurement, and responsible data use.",
+                        List.of(
+                                "AI foundations and generative AI prompting for marketing",
+                                "AI for content, creative, brand, search, and answer engines",
+                                "AI in advertising, personalization, customer data, and segmentation",
+                                "AI for email, social media, and customer engagement",
+                                "Experimentation, measurement, and marketing performance",
+                                "Ethics, privacy, regulation, brand safety, and AI adoption"),
+                        60, 90, 70, marketingProfessionalFeeRupees));
     }
 
     public List<Certification> all() {

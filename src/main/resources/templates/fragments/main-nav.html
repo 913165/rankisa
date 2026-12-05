@@ -6,7 +6,7 @@
         <summary>AI &amp; Technology</summary>
         <div class="nav-menu-items">
             <a th:each="certification : ${certifications}"
-               th:if="${certification.code() != 'CAAP'}"
+               th:if="${certification.code() != 'CAAP' and certification.code() != 'CAHRP' and certification.code() != 'CAIFP' and certification.code() != 'CAIMP'}"
                th:href="@{/pricing/{code}(code=${certification.code()})}"
                th:title="${certification.title()}"
                th:text="${certification.title()}">CAA Basic</a>
@@ -16,10 +16,10 @@
         <summary>AI for Business &amp; Professionals</summary>
         <div class="nav-menu-items">
             <a th:each="certification : ${certifications}"
-               th:if="${certification.code() == 'CAAP'}"
+               th:if="${certification.code() == 'CAAP' or certification.code() == 'CAHRP' or certification.code() == 'CAIFP' or certification.code() == 'CAIMP'}"
                th:href="@{/pricing/{code}(code=${certification.code()})}"
                th:title="${certification.title()}"
-               th:text="${certification.title()}">Certified AI Accounting Professional (CAAP)</a>
+               th:text="${certification.title()}">Certified AI Marketing Professional (CAIMP)</a>
         </div>
     </details>
     <a class="nav-link" th:href="@{/pricing}">Pricing</a>

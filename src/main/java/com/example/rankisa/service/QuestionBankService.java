@@ -38,6 +38,18 @@ public class QuestionBankService {
             Level.EASY, 14,
             Level.INTERMEDIATE, 26,
             Level.ADVANCED, 20);
+    private static final Map<Level, Integer> HR_PROFESSIONAL_LEVEL_COUNTS = Map.of(
+            Level.EASY, 20,
+            Level.INTERMEDIATE, 25,
+            Level.ADVANCED, 15);
+    private static final Map<Level, Integer> FINANCE_PROFESSIONAL_LEVEL_COUNTS = Map.of(
+            Level.EASY, 20,
+            Level.INTERMEDIATE, 25,
+            Level.ADVANCED, 15);
+    private static final Map<Level, Integer> MARKETING_PROFESSIONAL_LEVEL_COUNTS = Map.of(
+            Level.EASY, 20,
+            Level.INTERMEDIATE, 25,
+            Level.ADVANCED, 15);
 
     private final Map<String, List<Question>> questionsByExam;
 
@@ -47,7 +59,10 @@ public class QuestionBankService {
                                @Value("${rankisa.questions.caia-file:data/questions-caia.json}") String architectBankPath,
                                @Value("${rankisa.questions.cgas-file:data/questions-cgas.json}") String generativeAiSpecialistBankPath,
                                @Value("${rankisa.questions.caais-file:data/questions-caais.json}") String agenticAiSpecialistBankPath,
-                               @Value("${rankisa.questions.caap-file:data/questions-caap.json}") String accountingProfessionalBankPath) {
+                               @Value("${rankisa.questions.caap-file:data/questions-caap.json}") String accountingProfessionalBankPath,
+                               @Value("${rankisa.questions.cahrp-file:data/questions-cahrp.json}") String hrProfessionalBankPath,
+                               @Value("${rankisa.questions.caifp-file:data/questions-caifp.json}") String financeProfessionalBankPath,
+                               @Value("${rankisa.questions.caimp-file:data/questions-caimp.json}") String marketingProfessionalBankPath) {
         this.questionsByExam = Map.of(
                 "CAA", readBank(objectMapper, Path.of(associateBankPath), 60, ASSOCIATE_LEVEL_COUNTS),
                 "CAP", readBank(objectMapper, Path.of(professionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS),
@@ -55,7 +70,12 @@ public class QuestionBankService {
                 "CGAS", readBank(objectMapper, Path.of(generativeAiSpecialistBankPath), 60, SPECIALIST_LEVEL_COUNTS),
                 "CAAIS", readBank(objectMapper, Path.of(agenticAiSpecialistBankPath), 60,
                         AGENTIC_SPECIALIST_LEVEL_COUNTS),
-                "CAAP", readBank(objectMapper, Path.of(accountingProfessionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS));
+                "CAAP", readBank(objectMapper, Path.of(accountingProfessionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS),
+                "CAHRP", readBank(objectMapper, Path.of(hrProfessionalBankPath), 60, HR_PROFESSIONAL_LEVEL_COUNTS),
+                "CAIFP", readBank(objectMapper, Path.of(financeProfessionalBankPath), 60,
+                        FINANCE_PROFESSIONAL_LEVEL_COUNTS),
+                "CAIMP", readBank(objectMapper, Path.of(marketingProfessionalBankPath), 60,
+                        MARKETING_PROFESSIONAL_LEVEL_COUNTS));
     }
 
     public List<Question> questions() {

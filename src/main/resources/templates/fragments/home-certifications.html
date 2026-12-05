@@ -7,7 +7,7 @@
         <h2>Explore our certifications</h2>
     </div>
     <div class="home-cert-list">
-    <article class="home-cert" th:each="certification : ${certifications}" th:unless="${certification.code() == 'CAAP'}">
+    <article class="home-cert" th:each="certification : ${certifications}" th:unless="${certification.code() == 'CAAP' or certification.code() == 'CAHRP' or certification.code() == 'CAIFP' or certification.code() == 'CAIMP'}">
         <div>
             <p class="eyebrow" th:text="${certification.levelLabel()}">BASIC LEVEL</p>
             <h3 th:text="${certification.title()}">Certified AI Associate (CAA) – Basic Level</h3>

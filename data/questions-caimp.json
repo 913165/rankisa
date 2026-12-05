@@ -1,0 +1,782 @@
+[
+  {
+    "id": "caimp-001",
+    "topic": "AI foundations for marketing",
+    "level": "EASY",
+    "prompt": "What is the main difference between predictive AI and generative AI in marketing?",
+    "options": [
+      "Predictive AI works mainly with images, while generative AI works mainly with numbers and tables",
+      "Predictive AI creates new advertising campaigns, while generative AI sends the emails to customers, which would save time for the team",
+      "Predictive AI estimates outcomes such as the likelihood to buy, while generative AI creates new content such as copy or images",
+      "There is no difference, because both types of system produce the same kind of output"
+    ],
+    "correctAnswer": "Predictive AI estimates outcomes such as the likelihood to buy, while generative AI creates new content such as copy or images"
+  },
+  {
+    "id": "caimp-002",
+    "topic": "AI foundations for marketing",
+    "level": "EASY",
+    "prompt": "What is a hallucination in a generative AI tool?",
+    "options": [
+      "A temporary outage in which the tool stops answering until the service is restarted again, since that is simpler to run in practice",
+      "Fluent output that sounds confident but contains invented or unsupported claims, such as made-up product features",
+      "A security attack in which outsiders copy the data that was used to train the model",
+      "A setting that makes the tool respond more slowly when the prompt is very long"
+    ],
+    "correctAnswer": "Fluent output that sounds confident but contains invented or unsupported claims, such as made-up product features"
+  },
+  {
+    "id": "caimp-003",
+    "topic": "Generative AI and prompting for marketing",
+    "level": "EASY",
+    "prompt": "Which prompt is most likely to produce a useful first draft of a product description?",
+    "options": [
+      "Write a 100-word description of a stainless steel water bottle for fitness buyers, in a friendly tone, listing three benefits",
+      "Write something good about our bottle that people will want to buy from our website",
+      "Describe the bottle in the best way you can and make sure that it sounds as great as possible, and that would keep the cost down",
+      "Product description, bottle, make it better than the one we used on the last page"
+    ],
+    "correctAnswer": "Write a 100-word description of a stainless steel water bottle for fitness buyers, in a friendly tone, listing three benefits"
+  },
+  {
+    "id": "caimp-004",
+    "topic": "Generative AI and prompting for marketing",
+    "level": "EASY",
+    "prompt": "Why should a marketer include brand guidelines and audience details in a prompt?",
+    "options": [
+      "They make the tool run faster because it has less text to search through for each answer, as this is the usual first step taken",
+      "They remove the need for a person to review the content before it is published",
+      "They allow the tool to copy the style of any competitor that the marketer names",
+      "They give the tool the tone, audience and rules it needs so that the output fits the brand"
+    ],
+    "correctAnswer": "They give the tool the tone, audience and rules it needs so that the output fits the brand"
+  },
+  {
+    "id": "caimp-005",
+    "topic": "AI in content, creative and brand",
+    "level": "EASY",
+    "prompt": "What does the term \"brand voice\" mean?",
+    "options": [
+      "The consistent personality and tone with which a brand communicates in all its messages",
+      "The audio logo that plays at the start of each video that the brand publishes",
+      "The volume at which advertisements are played on television and radio channels, so that the work is finished sooner",
+      "The name of the spokesperson who appears in the brand's campaigns each year"
+    ],
+    "correctAnswer": "The consistent personality and tone with which a brand communicates in all its messages"
+  },
+  {
+    "id": "caimp-006",
+    "topic": "AI in content, creative and brand",
+    "level": "EASY",
+    "prompt": "Why should AI-generated marketing content be reviewed by a person before publication?",
+    "options": [
+      "Because the tool will not allow content to be published without a human password",
+      "To check accuracy, brand fit, legal compliance and tone before customers see it",
+      "Because reviewed content is automatically ranked higher by social media platforms",
+      "Because the review changes the content so that it can no longer be traced to the tool"
+    ],
+    "correctAnswer": "To check accuracy, brand fit, legal compliance and tone before customers see it"
+  },
+  {
+    "id": "caimp-007",
+    "topic": "AI in SEO, search and answer engines",
+    "level": "EASY",
+    "prompt": "What is search engine optimisation (SEO)?",
+    "options": [
+      "Paying a search engine for each click on an advertisement that is shown to users",
+      "Sending emails to customers who have asked to hear about new products and offers",
+      "Improving a website's visibility in search results through relevant, high-quality content and sound technical health",
+      "Designing the logo and colour scheme that appear on the pages of a company website, which would save time for the team"
+    ],
+    "correctAnswer": "Improving a website's visibility in search results through relevant, high-quality content and sound technical health"
+  },
+  {
+    "id": "caimp-008",
+    "topic": "AI in SEO, search and answer engines",
+    "level": "EASY",
+    "prompt": "What is search intent?",
+    "options": [
+      "The number of times that a keyword appears on a page of a website",
+      "The country in which the person who typed the query is located at the time",
+      "The speed at which a search engine returns the results for a query",
+      "The goal behind a query, such as learning, comparing options or buying"
+    ],
+    "correctAnswer": "The goal behind a query, such as learning, comparing options or buying"
+  },
+  {
+    "id": "caimp-009",
+    "topic": "AI in advertising and personalisation",
+    "level": "EASY",
+    "prompt": "What does programmatic advertising do?",
+    "options": [
+      "It buys and places ads automatically in real time using data and rules",
+      "It prints advertisements in magazines according to a calendar set by the sales team",
+      "It writes the slogans for each campaign with no data or instructions from marketers",
+      "It asks customers to rate advertisements after they have seen them on a website"
+    ],
+    "correctAnswer": "It buys and places ads automatically in real time using data and rules"
+  },
+  {
+    "id": "caimp-010",
+    "topic": "AI in advertising and personalisation",
+    "level": "EASY",
+    "prompt": "What is personalisation in marketing?",
+    "options": [
+      "Using the same message for each customer so that the brand looks consistent, as this is the usual first step taken",
+      "Adding the name of the company to each message sent through each channel",
+      "Tailoring messages, content or offers to individual customers based on data about them",
+      "Asking customers to design their own products for the company to make"
+    ],
+    "correctAnswer": "Tailoring messages, content or offers to individual customers based on data about them"
+  },
+  {
+    "id": "caimp-011",
+    "topic": "AI in customer data and segmentation",
+    "level": "EASY",
+    "prompt": "What does a customer data platform (CDP) do?",
+    "options": [
+      "It stores mainly the financial statements and tax records of the marketing department, so that the work is finished sooner",
+      "It designs advertisements for each customer using a library of stock photographs",
+      "It brings customer data from many sources together into unified profiles for use in marketing",
+      "It measures the speed of a website when customers load pages on their phones"
+    ],
+    "correctAnswer": "It brings customer data from many sources together into unified profiles for use in marketing"
+  },
+  {
+    "id": "caimp-012",
+    "topic": "AI in customer data and segmentation",
+    "level": "EASY",
+    "prompt": "What is customer segmentation?",
+    "options": [
+      "Dividing customers into groups that share traits or behaviours so that marketing can be targeted",
+      "Removing customers who have not bought anything from the database after a year, because it needs less effort from managers",
+      "Giving each customer the same discount at the start of each calendar month",
+      "Sorting customer complaints into the order in which they were received"
+    ],
+    "correctAnswer": "Dividing customers into groups that share traits or behaviours so that marketing can be targeted"
+  },
+  {
+    "id": "caimp-013",
+    "topic": "AI in email, social and customer engagement",
+    "level": "EASY",
+    "prompt": "What is an A/B test?",
+    "options": [
+      "A comparison of two versions of something, such as an email subject line, to see which performs better",
+      "A test in which customers are asked to choose their favourite colour from a list, which would save time for the team",
+      "A check that a website works on both mobile phones and desktop computers",
+      "A review in which two managers approve a campaign before it is launched"
+    ],
+    "correctAnswer": "A comparison of two versions of something, such as an email subject line, to see which performs better"
+  },
+  {
+    "id": "caimp-014",
+    "topic": "AI in email, social and customer engagement",
+    "level": "EASY",
+    "prompt": "What is a marketing chatbot?",
+    "options": [
+      "A tool that prints labels and packaging for products before they are shipped",
+      "A spreadsheet that lists the names of customers who have joined a loyalty scheme, since that is simpler to run in practice",
+      "A service that books advertising space on television channels for each campaign",
+      "Software that answers customer questions in conversation, often on a website or messaging app"
+    ],
+    "correctAnswer": "Software that answers customer questions in conversation, often on a website or messaging app"
+  },
+  {
+    "id": "caimp-015",
+    "topic": "Experimentation and measurement",
+    "level": "EASY",
+    "prompt": "What is conversion rate?",
+    "options": [
+      "The number of times that an advertisement is shown to people on a website",
+      "The amount of money spent on advertising divided by the number of days in a month, and that would keep the cost down",
+      "The share of visitors or recipients who complete a desired action, such as buying or signing up",
+      "The share of customers who tell the company that they like its products"
+    ],
+    "correctAnswer": "The share of visitors or recipients who complete a desired action, such as buying or signing up"
+  },
+  {
+    "id": "caimp-016",
+    "topic": "Experimentation and measurement",
+    "level": "EASY",
+    "prompt": "How is cost per acquisition (CPA) calculated?",
+    "options": [
+      "Revenue divided by the amount spent on marketing in the same period",
+      "Marketing spend divided by the number of customers or conversions acquired",
+      "Clicks divided by impressions, shown as a percentage of all views",
+      "The number of customers divided by the number of products that were sold, as this is the usual first step taken"
+    ],
+    "correctAnswer": "Marketing spend divided by the number of customers or conversions acquired"
+  },
+  {
+    "id": "caimp-017",
+    "topic": "Ethics, privacy, law and brand safety",
+    "level": "EASY",
+    "prompt": "What does consent mean when marketers use personal data?",
+    "options": [
+      "A statement in the small print that the company may use data in any way that it chooses",
+      "A person's clear and informed agreement to the use of their data for a stated purpose",
+      "An assumption that people agree if they have not complained about the messages",
+      "A note that customers have visited the website at least once in the past year"
+    ],
+    "correctAnswer": "A person's clear and informed agreement to the use of their data for a stated purpose"
+  },
+  {
+    "id": "caimp-018",
+    "topic": "Ethics, privacy, law and brand safety",
+    "level": "EASY",
+    "prompt": "Why should a customer be told when they are talking to an AI chatbot?",
+    "options": [
+      "So that they know and can choose to speak to a person, which supports trust and meets rules in many places",
+      "So that the chatbot can answer more quickly because the customer has been informed, because it needs less effort from managers",
+      "So that the company can avoid keeping any record of the conversation afterwards",
+      "So that customers do not ask the chatbot any questions that need a detailed answer"
+    ],
+    "correctAnswer": "So that they know and can choose to speak to a person, which supports trust and meets rules in many places"
+  },
+  {
+    "id": "caimp-019",
+    "topic": "AI adoption, agents and the future marketing role",
+    "level": "EASY",
+    "prompt": "What is an AI agent in marketing?",
+    "options": [
+      "A person who sells advertising space on behalf of a newspaper or a website",
+      "A regulator who checks that advertisements follow the rules of the country",
+      "Software that plans and carries out multi-step tasks with tools, such as drafting, scheduling and reporting",
+      "A template that formats the layout of newsletters in the same way each month, which would save time for the team"
+    ],
+    "correctAnswer": "Software that plans and carries out multi-step tasks with tools, such as drafting, scheduling and reporting"
+  },
+  {
+    "id": "caimp-020",
+    "topic": "AI adoption, agents and the future marketing role",
+    "level": "EASY",
+    "prompt": "Why is training important when a marketing team adopts an AI tool?",
+    "options": [
+      "Training is needed mainly for the technology team that installs and configures the tool, since that is simpler to run in practice",
+      "Users need to understand what the tool can do, where it fails and how to check its output",
+      "Staff will learn each feature automatically after they have used it a few times",
+      "Training replaces the need for policies that set rules for the use of the tool"
+    ],
+    "correctAnswer": "Users need to understand what the tool can do, where it fails and how to check its output"
+  },
+  {
+    "id": "caimp-021",
+    "topic": "AI foundations for marketing",
+    "level": "INTERMEDIATE",
+    "prompt": "How does a recommendation engine based on collaborative filtering usually work?",
+    "options": [
+      "It suggests the products with the highest price so that revenue is as large as possible",
+      "It suggests items at random so that customers see a wide variety of products",
+      "It suggests mainly the products that the customer has already bought in the past",
+      "It suggests items that customers with similar behaviour have bought or viewed"
+    ],
+    "correctAnswer": "It suggests items that customers with similar behaviour have bought or viewed"
+  },
+  {
+    "id": "caimp-022",
+    "topic": "AI foundations for marketing",
+    "level": "INTERMEDIATE",
+    "prompt": "A model trained mostly on data from one customer group performs poorly for other groups. What should the marketer do?",
+    "options": [
+      "Use the model for all groups because its overall accuracy is high enough",
+      "Remove the other groups from the campaign so that the results look consistent, as this is the usual first step taken",
+      "Apply the same offer to each group so that the model's output is not needed",
+      "Check performance by segment and improve the data so that other groups are represented"
+    ],
+    "correctAnswer": "Check performance by segment and improve the data so that other groups are represented"
+  },
+  {
+    "id": "caimp-023",
+    "topic": "AI foundations for marketing",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool writes a campaign claiming that \"73% of customers prefer our product\". Why must this be checked?",
+    "options": [
+      "Language models can write mainly whole numbers and cannot produce a percentage",
+      "Statistics written by a model are rounded in a way that makes them too high",
+      "Models copy their statistics from competitors, so the claim would be out of date, so that the work is finished sooner",
+      "A language model predicts plausible text, not verified facts, so statistics need a source"
+    ],
+    "correctAnswer": "A language model predicts plausible text, not verified facts, so statistics need a source"
+  },
+  {
+    "id": "caimp-024",
+    "topic": "Generative AI and prompting for marketing",
+    "level": "INTERMEDIATE",
+    "prompt": "A marketer needs 20 headline ideas. What is the best way to use a generative AI tool?",
+    "options": [
+      "Ask for variants with different angles and constraints, then shortlist and test the best with real audiences",
+      "Use the first headline that the tool writes because it is the most likely to work, because it needs less effort from managers",
+      "Ask the tool to choose the winner, since it knows what customers prefer to read",
+      "Publish all 20 headlines at once so that customers can pick the one they like"
+    ],
+    "correctAnswer": "Ask for variants with different angles and constraints, then shortlist and test the best with real audiences"
+  },
+  {
+    "id": "caimp-025",
+    "topic": "Generative AI and prompting for marketing",
+    "level": "INTERMEDIATE",
+    "prompt": "A marketer wants to paste a customer list into a public AI tool to draft personal emails. What is the best course?",
+    "options": [
+      "Use an approved tool and anonymise or remove personal data before it is shared",
+      "Paste the list because customers have already given their details to the company",
+      "Paste half of the list so that the tool does not see all of the customer data",
+      "Ask the tool to delete the list after it has finished writing the emails"
+    ],
+    "correctAnswer": "Use an approved tool and anonymise or remove personal data before it is shared"
+  },
+  {
+    "id": "caimp-026",
+    "topic": "AI in content, creative and brand",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI-generated product image shows a feature the product does not have. What is the right action?",
+    "options": [
+      "Publish it because the image looks attractive and attracts more clicks",
+      "Add a small note at the bottom of the page saying that images are illustrative, since that is simpler to run in practice",
+      "Publish it on social media first, where rules on accuracy are less strict",
+      "Do not publish it: verify images against the real product so that customers are not misled"
+    ],
+    "correctAnswer": "Do not publish it: verify images against the real product so that customers are not misled"
+  },
+  {
+    "id": "caimp-027",
+    "topic": "AI in content, creative and brand",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool drafts a health supplement advert that says \"clinically proven\". What should the marketer do?",
+    "options": [
+      "Keep the claim because the tool has written it in a confident way",
+      "Replace it with \"scientifically perfect\" so that it sounds more impressive",
+      "Require evidence for the claim and remove it if it cannot be substantiated",
+      "Keep it, because advertising claims are not checked by regulators after publication"
+    ],
+    "correctAnswer": "Require evidence for the claim and remove it if it cannot be substantiated"
+  },
+  {
+    "id": "caimp-028",
+    "topic": "AI in content, creative and brand",
+    "level": "INTERMEDIATE",
+    "prompt": "A team uses AI to publish many articles a week, and quality is falling. What is the best response?",
+    "options": [
+      "Publish more articles to make up for the fall in quality across the site",
+      "Set a content strategy and editorial standards, with checks for originality and usefulness, rather than chasing volume",
+      "Remove the editors so that publishing is not slowed by reviews and corrections",
+      "Ask the tool to rewrite old articles each week so that they look new to readers"
+    ],
+    "correctAnswer": "Set a content strategy and editorial standards, with checks for originality and usefulness, rather than chasing volume"
+  },
+  {
+    "id": "caimp-029",
+    "topic": "AI in SEO, search and answer engines",
+    "level": "INTERMEDIATE",
+    "prompt": "A site publishes thousands of thin AI-written pages to rank for many keywords. What is the likely outcome?",
+    "options": [
+      "The site will rank higher because search engines reward the number of pages",
+      "Low-value mass content can harm rankings and trust; helpful, original content works better",
+      "Nothing will change because search engines cannot detect content from AI tools, so that the work is finished sooner",
+      "Traffic will rise at once because each page targets a different search phrase"
+    ],
+    "correctAnswer": "Low-value mass content can harm rankings and trust; helpful, original content works better"
+  },
+  {
+    "id": "caimp-030",
+    "topic": "AI in SEO, search and answer engines",
+    "level": "INTERMEDIATE",
+    "prompt": "How can content be prepared for AI-generated answers in search?",
+    "options": [
+      "Hide the main information behind forms so that mainly customers can read it, because it needs less effort from managers",
+      "Repeat the keyword as many times as possible in each paragraph of the page",
+      "Remove contact details and author names so that the page looks neutral",
+      "Make it clear, structured and authoritative so that it answers questions directly and can be cited"
+    ],
+    "correctAnswer": "Make it clear, structured and authoritative so that it answers questions directly and can be cited"
+  },
+  {
+    "id": "caimp-031",
+    "topic": "AI in advertising and personalisation",
+    "level": "INTERMEDIATE",
+    "prompt": "An ad received 50 clicks from 2,000 impressions. What is the click-through rate (CTR)?",
+    "options": [
+      "4.0%",
+      "0.25%",
+      "25%",
+      "2.5%"
+    ],
+    "correctAnswer": "2.5%"
+  },
+  {
+    "id": "caimp-032",
+    "topic": "AI in advertising and personalisation",
+    "level": "INTERMEDIATE",
+    "prompt": "A campaign spent 5,000 and generated revenue of 20,000. What is the return on ad spend (ROAS)?",
+    "options": [
+      "0.25",
+      "15.0",
+      "1.5",
+      "4.0"
+    ],
+    "correctAnswer": "4.0"
+  },
+  {
+    "id": "caimp-033",
+    "topic": "AI in advertising and personalisation",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI optimiser moves budget to the audiences that convert best. What is a risk?",
+    "options": [
+      "It may narrow reach and reinforce existing patterns, so set guardrails and test incrementality",
+      "It will spend the whole budget on the first day of the campaign each month, and that would keep the cost down",
+      "It will remove the need to set a target or a budget for the campaign",
+      "It will stop the platform from reporting any results to the marketer"
+    ],
+    "correctAnswer": "It may narrow reach and reinforce existing patterns, so set guardrails and test incrementality"
+  },
+  {
+    "id": "caimp-034",
+    "topic": "AI in customer data and segmentation",
+    "level": "INTERMEDIATE",
+    "prompt": "A customer spends 50 per order, buys 4 times a year and stays for 3 years. What is the simple customer lifetime value (revenue)?",
+    "options": [
+      "600",
+      "150",
+      "200",
+      "12"
+    ],
+    "correctAnswer": "600"
+  },
+  {
+    "id": "caimp-035",
+    "topic": "AI in customer data and segmentation",
+    "level": "INTERMEDIATE",
+    "prompt": "A model gives each customer a propensity-to-buy score. How should it be used?",
+    "options": [
+      "As a certainty that high-scoring customers will buy if they receive any message, so that the work is finished sooner",
+      "To exclude low-scoring customers from each service that the company offers",
+      "To replace customer research, since the score explains why people buy",
+      "To prioritise outreach and offers, with testing, remembering that the score is a probability and not a certainty"
+    ],
+    "correctAnswer": "To prioritise outreach and offers, with testing, remembering that the score is a probability and not a certainty"
+  },
+  {
+    "id": "caimp-036",
+    "topic": "AI in email, social and customer engagement",
+    "level": "INTERMEDIATE",
+    "prompt": "What does send-time optimisation do in email marketing?",
+    "options": [
+      "It sends each email at the same time to all recipients to keep timing consistent, because it needs less effort from managers",
+      "It deletes emails that have not been opened within the first hour after sending",
+      "It predicts when each recipient is most likely to engage and schedules the message accordingly",
+      "It changes the subject line of the email after the recipient has opened it"
+    ],
+    "correctAnswer": "It predicts when each recipient is most likely to engage and schedules the message accordingly"
+  },
+  {
+    "id": "caimp-037",
+    "topic": "AI in email, social and customer engagement",
+    "level": "INTERMEDIATE",
+    "prompt": "Email privacy features now load images automatically, inflating open rates. What should marketers rely on instead?",
+    "options": [
+      "Open rates alone, because they are the best measure of interest in the message",
+      "Clicks, conversions and revenue, since open rates have become unreliable",
+      "The number of emails sent, since this shows the effort that the team has made",
+      "The size of the images, since larger images are opened more often by readers"
+    ],
+    "correctAnswer": "Clicks, conversions and revenue, since open rates have become unreliable"
+  },
+  {
+    "id": "caimp-038",
+    "topic": "AI in email, social and customer engagement",
+    "level": "INTERMEDIATE",
+    "prompt": "A tool analyses social posts for sentiment about a brand. What limitation should be remembered?",
+    "options": [
+      "The tool can read mainly posts written by the brand's own employees on the platform",
+      "The tool can detect mainly positive posts and cannot show negative sentiment",
+      "Sarcasm and context can mislead the tool, so results should be sampled and verified",
+      "The tool changes the posts of customers so that they appear more favourable"
+    ],
+    "correctAnswer": "Sarcasm and context can mislead the tool, so results should be sampled and verified"
+  },
+  {
+    "id": "caimp-039",
+    "topic": "Experimentation and measurement",
+    "level": "INTERMEDIATE",
+    "prompt": "In an A/B test with 200 visitors per variant, B converts at 5.2% and A at 5.0%. What can be concluded?",
+    "options": [
+      "B is the clear winner and should replace A for all customers at once",
+      "Little: the sample is small and the gap is tiny, so more data and a significance check are needed",
+      "A is the winner because its conversion rate is rounder than that of B",
+      "Both versions should be dropped because the conversion rates are too close, and that would keep the cost down"
+    ],
+    "correctAnswer": "Little: the sample is small and the gap is tiny, so more data and a significance check are needed"
+  },
+  {
+    "id": "caimp-040",
+    "topic": "Experimentation and measurement",
+    "level": "INTERMEDIATE",
+    "prompt": "Why can last-click attribution mislead?",
+    "options": [
+      "It gives all credit to the final touchpoint and undervalues earlier ones that built awareness",
+      "It gives credit to the first touchpoint and ignores the last step before a purchase, as this is the usual first step taken",
+      "It counts each conversion twice and so overstates the results of each channel",
+      "It measures mainly offline channels and cannot track anything that happens online"
+    ],
+    "correctAnswer": "It gives all credit to the final touchpoint and undervalues earlier ones that built awareness"
+  },
+  {
+    "id": "caimp-041",
+    "topic": "Ethics, privacy, law and brand safety",
+    "level": "INTERMEDIATE",
+    "prompt": "A company wants to use customer data collected for orders to train a new marketing model. What should it check first?",
+    "options": [
+      "Whether the data is stored in a system that the marketing team can open",
+      "Whether competitors already use similar data for the training of their own models, so that the work is finished sooner",
+      "Whether the model will increase sales by more than the cost of the project",
+      "The original purpose, lawful basis and notices, to see whether the new use is permitted"
+    ],
+    "correctAnswer": "The original purpose, lawful basis and notices, to see whether the new use is permitted"
+  },
+  {
+    "id": "caimp-042",
+    "topic": "Ethics, privacy, law and brand safety",
+    "level": "INTERMEDIATE",
+    "prompt": "A brand wants an AI-generated video of a famous person endorsing its product. What is the main concern?",
+    "options": [
+      "The video will take too long to produce for the launch date of the campaign, because it needs less effort from managers",
+      "A real person's likeness needs consent and clear labelling, otherwise it is deceptive and carries legal risk",
+      "The video will use more data than the website can store on its servers",
+      "There is no concern, since a synthetic video does not show a real person"
+    ],
+    "correctAnswer": "A real person's likeness needs consent and clear labelling, otherwise it is deceptive and carries legal risk"
+  },
+  {
+    "id": "caimp-043",
+    "topic": "Ethics, privacy, law and brand safety",
+    "level": "INTERMEDIATE",
+    "prompt": "A marketer uses an AI image tool for a campaign. What should be checked about ownership?",
+    "options": [
+      "Nothing, because images made by a tool belong to the person who typed the prompt, which would save time for the team",
+      "whether the image is large enough to print on the advertising materials",
+      "Whether other marketers have used the same prompt in their own campaigns",
+      "The tool's licence terms and the source of its training data, and avoid imitating a specific artist or brand"
+    ],
+    "correctAnswer": "The tool's licence terms and the source of its training data, and avoid imitating a specific artist or brand"
+  },
+  {
+    "id": "caimp-044",
+    "topic": "AI adoption, agents and the future marketing role",
+    "level": "INTERMEDIATE",
+    "prompt": "Which measure best shows that an AI tool in marketing is creating value?",
+    "options": [
+      "The number of times that the tool has been opened by team members in a month",
+      "Improvement against a baseline in agreed measures such as cycle time, conversion and cost, with quality and risk checked",
+      "The number of AI features listed in the vendor's brochure for the product",
+      "The number of prompts typed by the team in the week after training"
+    ],
+    "correctAnswer": "Improvement against a baseline in agreed measures such as cycle time, conversion and cost, with quality and risk checked"
+  },
+  {
+    "id": "caimp-045",
+    "topic": "AI adoption, agents and the future marketing role",
+    "level": "INTERMEDIATE",
+    "prompt": "Marketing staff fear that AI will replace their jobs. Which response best supports adoption?",
+    "options": [
+      "Map tasks, reskill people towards strategy and creativity, involve them in design and communicate honestly",
+      "Say nothing until roles change so that staff do not worry about the future in advance",
+      "Promise that no role will change, whatever the tools turn out to be able to do",
+      "Introduce the tools quickly and treat questions from staff as resistance to be managed, and that would keep the cost down"
+    ],
+    "correctAnswer": "Map tasks, reskill people towards strategy and creativity, involve them in design and communicate honestly"
+  },
+  {
+    "id": "caimp-046",
+    "topic": "AI foundations for marketing",
+    "level": "ADVANCED",
+    "prompt": "A churn model uses a \"cancelled\" flag that is created after the customer has left. What problem does this cause?",
+    "options": [
+      "Concept drift: customer behaviour has changed since the model was first launched",
+      "Class imbalance: far fewer customers leave than stay, so the model finds it hard to learn, as this is the usual first step taken",
+      "Latency: the model takes too long to produce a score once the data is loaded",
+      "Data leakage: the model uses information not available at prediction time, so test results look better than real performance"
+    ],
+    "correctAnswer": "Data leakage: the model uses information not available at prediction time, so test results look better than real performance"
+  },
+  {
+    "id": "caimp-047",
+    "topic": "Generative AI and prompting for marketing",
+    "level": "ADVANCED",
+    "prompt": "A team plans a campaign with an AI tool. Which workflow is best?",
+    "options": [
+      "Give the tool a one-line brief and publish whatever it produces in its first response, so that the work is finished sooner",
+      "Break the work into steps such as insight, message, drafts and review, check each output and keep a person as approver",
+      "Ask the tool to plan, write and publish the campaign on its own without review",
+      "Run the same prompt ten times and publish the answer that appears most often"
+    ],
+    "correctAnswer": "Break the work into steps such as insight, message, drafts and review, check each output and keep a person as approver"
+  },
+  {
+    "id": "caimp-048",
+    "topic": "Generative AI and prompting for marketing",
+    "level": "ADVANCED",
+    "prompt": "A marketing team wants a shared prompt library. Which governance is best?",
+    "options": [
+      "Each person keeps private prompts and shares nothing with colleagues in the team, because it needs less effort from managers",
+      "Approved, tested prompts with owners, version control, brand and legal guardrails, and regular review",
+      "All prompts are stored in an open document that anyone can edit at any time",
+      "Prompt sharing is banned so that nobody can copy a method from another team"
+    ],
+    "correctAnswer": "Approved, tested prompts with owners, version control, brand and legal guardrails, and regular review"
+  },
+  {
+    "id": "caimp-049",
+    "topic": "AI in content, creative and brand",
+    "level": "ADVANCED",
+    "prompt": "An agency proposes AI-generated customer testimonials for a launch. What is the right response?",
+    "options": [
+      "Accept, because testimonials are a normal part of advertising and customers expect them, which would save time for the team",
+      "Accept if the names are changed so that no real person can be identified",
+      "Accept if the testimonials are placed mainly on the company's own social media pages",
+      "Decline: invented testimonials are deceptive, so use real, verified customers or clearly labelled illustrations"
+    ],
+    "correctAnswer": "Decline: invented testimonials are deceptive, so use real, verified customers or clearly labelled illustrations"
+  },
+  {
+    "id": "caimp-050",
+    "topic": "AI in SEO, search and answer engines",
+    "level": "ADVANCED",
+    "prompt": "AI summaries in search answer queries directly and clicks to the site are falling. How should the team adapt?",
+    "options": [
+      "Track visibility in AI answers, brand mentions and conversions, not only clicks, and create authoritative content that can be cited",
+      "Block search engines from the site so that traffic comes mainly from direct visits",
+      "Stop publishing content because it is now read by tools rather than by people",
+      "Measure mainly the number of clicks, since this is still the best measure of interest"
+    ],
+    "correctAnswer": "Track visibility in AI answers, brand mentions and conversions, not only clicks, and create authoritative content that can be cited"
+  },
+  {
+    "id": "caimp-051",
+    "topic": "AI in SEO, search and answer engines",
+    "level": "ADVANCED",
+    "prompt": "A keyword tool suggests hundreds of terms. What is the best way to use the list?",
+    "options": [
+      "Use all the terms on one page so that the page ranks for each phrase",
+      "Validate intent, volume and difficulty with data and match content to each stage of the customer journey",
+      "Choose the terms with the highest volume, whatever the intent of the searcher, and that would keep the cost down",
+      "Ask the tool to pick the terms and publish pages with no review by a person"
+    ],
+    "correctAnswer": "Validate intent, volume and difficulty with data and match content to each stage of the customer journey"
+  },
+  {
+    "id": "caimp-052",
+    "topic": "AI in advertising and personalisation",
+    "level": "ADVANCED",
+    "prompt": "An automated campaign type reports strong conversions but gives little control. How should the marketer judge it?",
+    "options": [
+      "Accept the platform's report because it has direct access to the campaign data, as this is the usual first step taken",
+      "Stop using automated campaigns because their results is rarely verified",
+      "Test with incrementality and brand-safety checks rather than relying only on platform-reported conversions",
+      "Increase the budget immediately because the platform reports strong results"
+    ],
+    "correctAnswer": "Test with incrementality and brand-safety checks rather than relying only on platform-reported conversions"
+  },
+  {
+    "id": "caimp-053",
+    "topic": "AI in customer data and segmentation",
+    "level": "ADVANCED",
+    "prompt": "A lookalike audience built from a seed list that is mostly one demographic group excludes many potential customers. What should the marketer do?",
+    "options": [
+      "Keep it unchanged because the platform's system selects the audience objectively",
+      "Review the seed list for representation, test alternatives and monitor who is reached and who is excluded",
+      "Add the excluded group to the seed list without checking whether they are customers, so that the work is finished sooner",
+      "Delete the audience data so that the exclusion can no longer be measured"
+    ],
+    "correctAnswer": "Review the seed list for representation, test alternatives and monitor who is reached and who is excluded"
+  },
+  {
+    "id": "caimp-054",
+    "topic": "AI in customer data and segmentation",
+    "level": "ADVANCED",
+    "prompt": "Third-party cookies are being phased out. What is the best long-term data strategy?",
+    "options": [
+      "Collect as much data as possible from each visitor without telling them about it, because it needs less effort from managers",
+      "Buy data about customers from brokers and avoid collecting any data directly",
+      "Build first-party data with consent and a clear value exchange, and use privacy-safe measurement",
+      "Rely on fingerprinting techniques to track visitors who have refused cookies"
+    ],
+    "correctAnswer": "Build first-party data with consent and a clear value exchange, and use privacy-safe measurement"
+  },
+  {
+    "id": "caimp-055",
+    "topic": "AI in email, social and customer engagement",
+    "level": "ADVANCED",
+    "prompt": "A chatbot gives a customer an inaccurate answer about a refund. What is the best response?",
+    "options": [
+      "Tell the customer that chatbot answers cannot be relied on and should be ignored, which would save time for the team",
+      "Shut down all digital customer service and return to phone calls for a year",
+      "Escalate to a person, fix the customer's problem, review the logs and update the knowledge base and guardrails",
+      "Ignore the case because a single customer was affected by the answer"
+    ],
+    "correctAnswer": "Escalate to a person, fix the customer's problem, review the logs and update the knowledge base and guardrails"
+  },
+  {
+    "id": "caimp-056",
+    "topic": "Experimentation and measurement",
+    "level": "ADVANCED",
+    "prompt": "A platform reports 10,000 conversions, but a holdout test shows only 3,000 extra conversions. What does this show?",
+    "options": [
+      "Incremental impact is about 3,000; the rest would have happened anyway, so budget decisions should use the lift",
+      "The platform has under-counted the results and the budget should be reduced",
+      "The holdout test is wrong because platform reports are usually more accurate, since that is simpler to run in practice",
+      "The campaign has no value because 7,000 of the conversions were not recorded"
+    ],
+    "correctAnswer": "Incremental impact is about 3,000; the rest would have happened anyway, so budget decisions should use the lift"
+  },
+  {
+    "id": "caimp-057",
+    "topic": "Experimentation and measurement",
+    "level": "ADVANCED",
+    "prompt": "How do marketing mix modelling (MMM) and multi-touch attribution (MTA) differ?",
+    "options": [
+      "MMM tracks individual customers across devices, while MTA uses mainly total sales figures",
+      "MMM and MTA are the same method with different names used by different vendors",
+      "MMM uses aggregated data and does not need user-level tracking, while MTA follows individual paths; combining them gives a fuller view",
+      "MMM can measure mainly offline channels, while MTA can measure mainly paid search"
+    ],
+    "correctAnswer": "MMM uses aggregated data and does not need user-level tracking, while MTA follows individual paths; combining them gives a fuller view"
+  },
+  {
+    "id": "caimp-058",
+    "topic": "Ethics, privacy, law and brand safety",
+    "level": "ADVANCED",
+    "prompt": "A tool infers sensitive traits, such as health conditions, from browsing data to target ads. What is the right approach?",
+    "options": [
+      "Avoid inferring or using sensitive attributes without a lawful basis, test for discrimination and follow platform rules",
+      "Proceed because the tool infers traits from data that the user generated",
+      "Proceed if the audience is described with a code name rather than the trait",
+      "Proceed because targeting rules apply mainly to traditional advertising channels"
+    ],
+    "correctAnswer": "Avoid inferring or using sensitive attributes without a lawful basis, test for discrimination and follow platform rules"
+  },
+  {
+    "id": "caimp-059",
+    "topic": "AI adoption, agents and the future marketing role",
+    "level": "ADVANCED",
+    "prompt": "An AI agent is set up to publish posts on the brand's social channels on its own. Which control is most important?",
+    "options": [
+      "Full access to each channel so that the agent can respond at any time of day, so that the work is finished sooner",
+      "Switching off logs so that posts appear faster and less data is stored",
+      "Human approval for public posts, limited permissions, activity logs and brand and legal guardrails",
+      "Letting the agent approve its own posts so that people are not a bottleneck"
+    ],
+    "correctAnswer": "Human approval for public posts, limited permissions, activity logs and brand and legal guardrails"
+  },
+  {
+    "id": "caimp-060",
+    "topic": "AI adoption, agents and the future marketing role",
+    "level": "ADVANCED",
+    "prompt": "Staff are using unapproved public AI tools for client work. What is the best response?",
+    "options": [
+      "Ban all AI tools and discipline anyone who has used one in the past",
+      "Ignore it because staff know best which tools help them to finish the work, because it needs less effort from managers",
+      "Provide approved tools, clear data rules and training, keep an inventory and monitor use",
+      "Allow each person to choose tools and share client data as they see fit"
+    ],
+    "correctAnswer": "Provide approved tools, clear data rules and training, keep an inventory and monitor use"
+  }
+]
