@@ -42,5 +42,5 @@ nohup ./mvnw spring-boot:run -Dspring-boot.run.profiles=prod,ssl -q > /dev/null 
 ```
 # Watch logs
 ```bash
-tail -f logs/floor21.log
+tail -f logs/rankisa.log
 ```

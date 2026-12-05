@@ -8567,3 +8567,7 @@ java.lang.IllegalArgumentException: Payment transaction not found.
 2026-12-05T23:47:14.997+05:30 WARN  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@52b28aca (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
 2026-12-05T23:47:15.089+05:30 WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m21s914ms435µs200ns).
 2026-12-06T00:25:30.450+05:30 WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=38m32s857ms267µs900ns).
+2026-12-06T00:34:44.819+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-06T00:34:44.825+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-06T00:34:44.828+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-06T00:34:44.829+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
