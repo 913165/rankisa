@@ -22,7 +22,7 @@
     <section class="certification-card pricing-card" th:each="certification : ${certifications}" th:id="${certification.code()}">
         <div class="certification-copy"><span class="certification-icon">✳</span><p class="eyebrow" th:text="${certification.levelLabel()}">BASIC LEVEL</p><h2 th:text="${certification.title()}">Certified AI Associate (CAA) – Basic Level</h2><p th:text="${certification.summary()}">Foundational AI ideas.</p></div>
         <div class="pricing-amount"><span>Exam fee</span><strong th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹999</strong></div>
-        <div class="certification-details"><div><strong th:text="${certification.questionCount()}">60</strong><span>Questions</span></div><div><strong th:text="${certification.durationMinutes()} + ' min'">90 min</strong><span>Time limit</span></div><div><strong th:text="${certification.passPercent()} + '%'">70%</strong><span>Passing score</span></div></div>
+        <div class="certification-details"><div><strong th:text="${certification.questionCount()}">60</strong><span>Questions</span></div><div><strong th:text="${certification.durationMinutes()} + ' min'">90 min</strong><span>Time limit</span></div><div><strong th:text="${certification.passPercent()} + '%'">70%</strong><span>Passing score</span></div><div><strong>2</strong><span>Attempts included</span></div></div>
         <a class="auth-submit start-exam-link" th:href="@{/dashboard}" th:if="${signedIn}">Go to dashboard <span aria-hidden="true">→</span></a>
         <a class="auth-submit start-exam-link" th:href="@{/register}" th:unless="${signedIn}">Create account <span aria-hidden="true">→</span></a>
     </section>

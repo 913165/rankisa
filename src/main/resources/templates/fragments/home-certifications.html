@@ -17,6 +17,7 @@
             <div><dt>Questions</dt><dd th:text="${certification.questionCount()}">60</dd></div>
             <div><dt>Time</dt><dd th:text="${certification.durationMinutes()} + ' min'">90 min</dd></div>
             <div><dt>Pass</dt><dd th:text="${certification.passPercent()} + '%'">70%</dd></div>
+            <div><dt>Attempts</dt><dd>2 included</dd></div>
             <div><dt>Fee</dt><dd th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹999</dd></div>
         </dl>
         <a th:href="@{/pricing/{code}(code=${certification.code()})}">View certification <span aria-hidden="true">→</span></a>

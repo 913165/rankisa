@@ -6572,3 +6572,25 @@ java.lang.IllegalStateException: ApplicationContext failure threshold (1) exceed
 2026-12-05T05:57:27.415+05:30 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
 2026-12-05T05:57:27.415+05:30 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
 2026-12-05T05:57:27.416+05:30 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-05T06:00:01.554+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-05T06:00:01.559+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-05T06:00:01.563+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-05T06:00:01.566+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-05T06:00:03.119+05:30 INFO  c.example.rankisa.RankisaApplication - Starting RankisaApplication using Java 25.0.2 with PID 31456 (C:\Users\tinum\IdeaProjects\RANKISA\target\classes started by tinum in C:\Users\tinum\IdeaProjects\RANKISA)
+2026-12-05T06:00:03.121+05:30 INFO  c.example.rankisa.RankisaApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-05T06:00:03.845+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-05T06:00:03.852+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-05T06:00:03.852+05:30 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-05T06:00:03.853+05:30 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-05T06:00:03.883+05:30 INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 733 ms
+2026-12-05T06:00:03.949+05:30 INFO  o.s.s.p.JdbcUserDetailsManager - No authentication manager set. Reauthentication of users when changing passwords will not be performed.
+2026-12-05T06:00:03.958+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-05T06:00:04.047+05:30 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@27fe059d
+2026-12-05T06:00:04.048+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-05T06:00:04.465+05:30 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsManager
+2026-12-05T06:00:04.724+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-05T06:00:04.730+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-05T06:00:04.733+05:30 INFO  c.example.rankisa.RankisaApplication - Started RankisaApplication in 2.073 seconds (process running for 2.613)
+2026-12-05T06:00:07.322+05:30 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T06:00:07.322+05:30 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-05T06:00:07.324+05:30 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
