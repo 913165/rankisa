@@ -28,19 +28,12 @@
         <p class="exam-attempt-status" th:if="${exam.unlocked() and !exam.passed() and exam.attemptsRemaining() > 0}" th:text="'Two attempts included · ' + ${exam.attemptsRemaining()} + ' remaining'">Two attempts included · 2 remaining</p>
         <div class="notice notice-error exam-access-notice" role="alert" th:if="${param.attemptsExhausted != null and param.attemptsExhausted[0] == exam.code()}">You have used both attempts for this certification.</div>
         <div class="notice notice-success exam-access-notice" role="status" th:if="${param.alreadyPassed != null and param.alreadyPassed[0] == exam.code()}">You have already passed this certification.</div>
-        <section class="exam-access" th:if="${exam.awaitingReview() and !exam.inProgress() and !exam.submitted()}">
-            <p class="eyebrow">PAYMENT RECEIVED</p>
-            <h3 class="payment-waiting-title">Please wait</h3>
-            <p class="exam-access-lead">Your payment is waiting for review. An administrator will check it and then activate this exam. You can leave this page and come back later.</p>
-        </section>
-        <section class="exam-access" th:if="${!exam.unlocked() and !exam.awaitingReview() and !exam.inProgress() and !exam.submitted()}">
-            <p class="exam-access-lead">Scan the QR code and pay this exam fee, or enter a discount code. After you pay, an administrator checks the payment before the exam is activated.</p>
+        <section class="exam-access" th:if="${!exam.unlocked() and !exam.inProgress() and !exam.submitted()}">
+            <p class="exam-access-lead">Pay securely to unlock this certification exam, or enter a discount code.</p>
             <div class="notice notice-error" role="alert" th:if="${param.paymentRequired != null and param.paymentRequired[0] == exam.code()}">Pay the exam fee or apply a discount code before starting.</div>
+            <div class="notice notice-success" role="status" th:if="${param.paymentSuccess != null}">Payment confirmed. Your exam is ready.</div>
+            <div class="notice notice-error" role="alert" th:if="${param.paymentFailed != null}">Payment was not completed. You can try again.</div>
             <div class="exam-access-price"><span>Amount due</span><strong th:text="'₹' + ${#numbers.formatInteger(exam.amountDue(), 1, 'COMMA')}">₹999</strong><small th:if="${exam.discountCode() != null}" th:text="${exam.discountCode()} + ' · ' + ${exam.discountPercent()} + '% off'">SAVE50 · 50% off</small></div>
-            <figure class="payment-qr">
-                <img th:src="@{/payment-qr.png}" width="240" height="320" alt="UPI QR code for Pritesh Mistry. UPI ID tinumistry-2@okhdfcbank">
-                <figcaption>Pritesh Mistry · UPI ID <strong>tinumistry-2@okhdfcbank</strong></figcaption>
-            </figure>
             <div class="exam-access-actions">
                 <form method="post" th:action="@{/exam/access/code}">
                     <input type="hidden" name="examCode" th:value="${exam.code()}">
@@ -49,7 +42,7 @@
                 </form>
                 <form method="post" th:action="@{/exam/access/pay}">
                     <input type="hidden" name="examCode" th:value="${exam.code()}">
-                    <button class="button button-primary" type="submit">I have paid</button>
+                    <button class="button button-primary" type="submit">Pay securely</button>
                 </form>
             </div>
         </section>

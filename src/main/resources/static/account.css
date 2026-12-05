@@ -166,9 +166,6 @@
 .learner-card .certification-details { align-self: end; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .learner-card .exam-access { grid-column: auto; align-content: start; }
 .learner-card .exam-access-lead { max-width: none; min-height: calc(1.6em * 3); }
-.learner-card .payment-qr { justify-items: center; }
-.learner-card .payment-qr img { width: min(100%, 200px); }
-.learner-card .payment-qr figcaption { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
 .learner-card .exam-access { min-width: 0; }
 .exam-attempt-status { margin: 0; color: var(--text-muted); font-size: 11px; font-weight: 600; }
 .learner-card .exam-access-actions, .learner-card .exam-access form { flex-direction: column; align-items: stretch; width: 100%; }
@@ -186,10 +183,6 @@
 .exam-access label { display: grid; gap: 6px; color: var(--text-secondary); font-size: 12px; font-weight: 600; }
 .exam-access input { height: 42px; min-width: 180px; padding: 0 12px; border: 1px solid var(--border-control); border-radius: 8px; outline: none; color: var(--ink); background: var(--surface); font: 13px 'DM Sans', sans-serif; }
 .exam-access input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 15%, transparent); }
-.payment-waiting-title { margin: 0; font: 750 22px Manrope, sans-serif; }
-.payment-qr { display: grid; justify-items: start; gap: 8px; margin: 0; }
-.payment-qr img { width: 240px; height: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
-.payment-qr figcaption { color: var(--muted); font-size: 12px; }
 .start-exam-dialog { width: min(490px, calc(100% - 32px)); padding: 30px; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--surface); box-shadow: 0 24px 80px rgb(0 0 0 / 28%); }
 .start-exam-dialog::backdrop { background: rgb(12 18 31 / 56%); backdrop-filter: blur(4px); }
 .start-dialog-icon { display: grid; width: 47px; height: 47px; place-items: center; margin-bottom: 20px; border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--line)); border-radius: 14px; color: var(--blue); background: var(--selected-bg); font-size: 22px; }

@@ -41,7 +41,6 @@ public class ExamAccessService {
                     String status = resultSet.getString("status");
                     return new AccessQuote(
                             "PAID".equals(status),
-                            "AWAITING_REVIEW".equals(status),
                             feeRupees,
                             resultSet.getInt("amount_due"),
                             resultSet.getString("discount_code"),
@@ -49,16 +48,16 @@ public class ExamAccessService {
                 },
                 normalized, normalizedExam);
         if (rows.isEmpty()) {
-            return new AccessQuote(false, false, feeRupees, feeRupees, null, null);
+            return new AccessQuote(false, feeRupees, feeRupees, null, null);
         }
         AccessQuote stored = rows.getFirst();
-        if (stored.unlocked() || stored.awaitingReview()) {
+        if (stored.unlocked()) {
             return stored;
         }
         int amountDue = stored.discountPercent() == null
                 ? feeRupees
                 : feeRupees * (100 - stored.discountPercent()) / 100;
-        return new AccessQuote(false, false, feeRupees, amountDue, stored.discountCode(), stored.discountPercent());
+        return new AccessQuote(false, feeRupees, amountDue, stored.discountCode(), stored.discountPercent());
     }
 
     @Transactional
@@ -87,67 +86,41 @@ public class ExamAccessService {
     }
 
     @Transactional
-    public AccessQuote pay(String username, String examCode) {
+    public AccessQuote preparePayment(String username, String examCode) {
         String normalizedExam = catalog.require(examCode).code();
         String normalized = normalizeUsername(username);
         if (hasAccess(normalized, normalizedExam)) {
-            return quote(normalized, normalizedExam);
+            throw new IllegalArgumentException("This account already has access to the exam.");
         }
         AccessQuote current = quote(normalized, normalizedExam);
-        if (current.awaitingReview()) {
-            return current;
+        if (current.amountDue() <= 0) {
+            throw new IllegalArgumentException("No payment is due for this certification.");
         }
-        long submittedAt = System.currentTimeMillis();
-        saveAccess(normalized, normalizedExam, "AWAITING_REVIEW", current.discountCode(), current.discountPercent(),
-                current.amountDue(), submittedAt, submittedAt);
+        saveAccess(normalized, normalizedExam, "PENDING", current.discountCode(), current.discountPercent(),
+                current.amountDue(), System.currentTimeMillis(), null);
         return quote(normalized, normalizedExam);
     }
 
-    public List<PaymentReview> paymentsAwaitingReview() {
-        return jdbcTemplate.query(
-                "SELECT username, exam_code, amount_due, discount_code, discount_percent, paid_at FROM exam_access "
-                        + "WHERE status = 'AWAITING_REVIEW' ORDER BY paid_at",
-                (resultSet, rowNumber) -> {
-                    String exam = resultSet.getString("exam_code");
-                    return new PaymentReview(
-                            resultSet.getString("username"),
-                            exam,
-                            catalog.require(exam).title(),
-                            resultSet.getInt("amount_due"),
-                            resultSet.getString("discount_code"),
-                            resultSet.getObject("discount_percent", Integer.class),
-                            resultSet.getLong("paid_at"));
-                });
-    }
-
     @Transactional
-    public void approvePayment(String username, String examCode) {
+    public void completePayment(String username, String examCode, int amountRupees) {
         String normalizedExam = catalog.require(examCode).code();
         String normalized = normalizeUsername(username);
         AccessQuote current = quote(normalized, normalizedExam);
-        if (!current.awaitingReview()) {
-            throw new IllegalArgumentException("That learner does not have a payment waiting for review.");
+        if (current.unlocked()) {
+            return;
+        }
+        if (current.amountDue() != amountRupees) {
+            throw new IllegalArgumentException("The payment amount does not match the amount due.");
         }
         if (current.discountCode() != null) {
             claimRedemption(current.discountCode());
         }
         int updated = jdbcTemplate.update(
-                "UPDATE exam_access SET status = 'PAID' WHERE username = ? AND exam_code = ? AND status = 'AWAITING_REVIEW'",
-                normalized, normalizedExam);
+                "UPDATE exam_access SET status = 'PAID', paid_at = ? "
+                        + "WHERE username = ? AND exam_code = ? AND status = 'PENDING' AND amount_due = ?",
+                System.currentTimeMillis(), normalized, normalizedExam, amountRupees);
         if (updated != 1) {
-            throw new IllegalStateException("The payment could not be approved.");
-        }
-    }
-
-    @Transactional
-    public void rejectPayment(String username, String examCode) {
-        String normalizedExam = catalog.require(examCode).code();
-        String normalized = normalizeUsername(username);
-        int updated = jdbcTemplate.update(
-                "UPDATE exam_access SET status = 'PENDING', paid_at = NULL WHERE username = ? AND exam_code = ? AND status = 'AWAITING_REVIEW'",
-                normalized, normalizedExam);
-        if (updated != 1) {
-            throw new IllegalArgumentException("That learner does not have a payment waiting for review.");
+            throw new IllegalStateException("The exam access could not be activated for this payment.");
         }
     }
 
@@ -238,11 +211,8 @@ public class ExamAccessService {
         return code;
     }
 
-    public record AccessQuote(boolean unlocked, boolean awaitingReview, int feeRupees, int amountDue,
+    public record AccessQuote(boolean unlocked, int feeRupees, int amountDue,
                               String discountCode, Integer discountPercent) {}
-
-    public record PaymentReview(String email, String examCode, String examTitle, int amountDue, String discountCode,
-                                Integer discountPercent, long submittedAt) {}
 
     public record DiscountCode(String code, int discountPercent, Integer maxRedemptions, int redemptionCount,
                                boolean active, long createdAt) {}

@@ -258,7 +258,6 @@ public class AccountController {
                     certification.passingScore(questionCount),
                     access.amountDue(),
                     access.unlocked(),
-                    access.awaitingReview(),
                     ExamController.inProgress(session, certification.code()),
                     ExamController.submitted(session, certification.code()),
                     attempts.attemptsUsed(),
@@ -273,7 +272,7 @@ public class AccountController {
 
     public record LearnerExam(String code, String title, String levelLabel, String summary, int questionCount,
                               int durationMinutes, int passPercent, int passingScore, int amountDue, boolean unlocked,
-                              boolean awaitingReview, boolean inProgress, boolean submitted, int attemptsUsed,
+                              boolean inProgress, boolean submitted, int attemptsUsed,
                               int attemptsRemaining, boolean passed, String discountCode, Integer discountPercent) {
     }
 }

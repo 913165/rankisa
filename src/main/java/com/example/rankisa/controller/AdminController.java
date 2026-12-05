@@ -158,37 +158,6 @@ public class AdminController {
         return "redirect:/admin/users?simulationGenerated";
     }
 
-    @GetMapping("/payments")
-    public String payments(Model model) {
-        model.addAttribute("payments", examAccessService.paymentsAwaitingReview());
-        model.addAttribute("activeSection", "payments");
-        return "admin-payments";
-    }
-
-    @PostMapping("/payments/approve")
-    public String approvePayment(@RequestParam String learnerEmail, @RequestParam String examCode,
-                                 RedirectAttributes redirectAttributes) {
-        try {
-            examAccessService.approvePayment(learnerEmail, examCode);
-            redirectAttributes.addFlashAttribute("paymentMessage", "Payment checked. The exam is now active for " + learnerEmail + ".");
-        } catch (IllegalArgumentException | IllegalStateException exception) {
-            redirectAttributes.addFlashAttribute("paymentError", exception.getMessage());
-        }
-        return "redirect:/admin/payments";
-    }
-
-    @PostMapping("/payments/reject")
-    public String rejectPayment(@RequestParam String learnerEmail, @RequestParam String examCode,
-                                RedirectAttributes redirectAttributes) {
-        try {
-            examAccessService.rejectPayment(learnerEmail, examCode);
-            redirectAttributes.addFlashAttribute("paymentMessage", "Payment was not accepted. The learner can submit it again.");
-        } catch (IllegalArgumentException exception) {
-            redirectAttributes.addFlashAttribute("paymentError", exception.getMessage());
-        }
-        return "redirect:/admin/payments";
-    }
-
     @GetMapping("/simulations/{id}/result")
     public String simulationResult(@PathVariable long id, Model model) {
         ExamSimulationService.ExamSimulation simulation = simulationService.findById(id)

@@ -7,3 +7,6 @@ server:
     key-store-password: Varsha12#Alpesh12#
     key-store-type: PKCS12
     key-alias: rankisa
+rankisa:
+  payment:
+    mode: "${RANKISA_PAYMENT_MODE:payu}"

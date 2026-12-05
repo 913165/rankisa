@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Continue to PayU | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main class="pricing-main certification-detail">
+    <h1>Continue to PayU</h1>
+    <p class="workspace-subtitle">You are being redirected to PayU's secure checkout.</p>
+    <form id="payu-checkout" method="post" th:attr="action=${checkout.actionUrl()}">
+        <input th:each="field : ${checkout.fields()}" type="hidden" th:name="${field.key}" th:value="${field.value}">
+        <button class="auth-submit" type="submit">Continue to payment</button>
+    </form>
+</main>
+<script>
+    document.getElementById("payu-checkout").requestSubmit();
+</script>
+</body>
+</html>

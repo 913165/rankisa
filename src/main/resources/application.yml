@@ -26,6 +26,12 @@ logging:
   file:
     name: "${LOGGING_FILE_NAME:logs/rankisa.log}"
 rankisa:
+  payment:
+    mode: "${RANKISA_PAYMENT_MODE:mock}"
+    payu:
+      environment: "${PAYU_ENVIRONMENT:test}"
+      merchant-key: "${PAYU_MERCHANT_KEY:}"
+      merchant-salt: "${PAYU_MERCHANT_SALT:}"
   mail:
     from: "${RANKISA_MAIL_FROM:${spring.mail.username}}"
   public-base-url: "${RANKISA_PUBLIC_BASE_URL:http://localhost:8080}"
@@ -50,3 +56,9 @@ rankisa:
       fee-rupees: "${RANKISA_CAAIS_FEE_RUPEES:1999}"
     caap:
       fee-rupees: "${RANKISA_CAAP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    cahrp:
+      fee-rupees: "${RANKISA_CAHRP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    caifp:
+      fee-rupees: "${RANKISA_CAIFP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    caimp:
+      fee-rupees: "${RANKISA_CAIMP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"

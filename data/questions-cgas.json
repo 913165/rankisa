@@ -5,10 +5,10 @@
     "level": "EASY",
     "prompt": "What is the main purpose of generative AI?",
     "options": [
-      "To store files without changing them",
+      "To keep stored files in their original form and prevent changes",
       "To create new content such as text, images, audio or code",
-      "To connect computers to a network",
-      "To replace every database with a spreadsheet"
+      "To move data between computers on a shared network",
+      "To speed up queries by rebuilding database indexes"
     ],
     "correctAnswer": "To create new content such as text, images, audio or code"
   },
@@ -19,9 +19,9 @@
     "prompt": "Which is an example of a generative AI task?",
     "options": [
       "Drafting an email from a user's instructions",
-      "Sorting files by their creation date only",
-      "Measuring the temperature of a CPU",
-      "Assigning an IP address to a printer"
+      "Sorting a folder of files by creation date and file size",
+      "Monitoring the temperature and fan speed of a server CPU",
+      "Assigning a network address to a printer on the office network"
     ],
     "correctAnswer": "Drafting an email from a user's instructions"
   },
@@ -31,9 +31,9 @@
     "level": "EASY",
     "prompt": "Why should a generated answer be checked before it is used as a fact?",
     "options": [
-      "Every generated answer is encrypted",
-      "The model always uses live internet sources",
-      "Generated answers cannot contain complete sentences",
+      "Generated answers are encrypted, so their contents have already been verified by the provider",
+      "The model retrieves live internet sources for each answer it gives",
+      "Generated answers are short fragments rather than complete sentences",
       "It can sound convincing while containing incorrect or unsupported information"
     ],
     "correctAnswer": "It can sound convincing while containing incorrect or unsupported information"
@@ -57,10 +57,10 @@
     "level": "EASY",
     "prompt": "In a language model, a token is best described as:",
     "options": [
-      "A physical storage device",
+      "A physical storage device that holds the model",
       "A unit of text processed by the model",
-      "A user account",
-      "A database table"
+      "A user account registered with the application",
+      "A table in the application database"
     ],
     "correctAnswer": "A unit of text processed by the model"
   },
@@ -71,9 +71,9 @@
     "prompt": "What is a context window?",
     "options": [
       "The amount of token-based context a model can consider at one time",
-      "The size of the browser window",
+      "The size of the browser window that displays the chat for the person using it",
       "The number of users registered in an application",
-      "The time needed to train a model"
+      "The time needed to train a model on a dataset"
     ],
     "correctAnswer": "The amount of token-based context a model can consider at one time"
   },
@@ -83,9 +83,9 @@
     "level": "EASY",
     "prompt": "A prompt is:",
     "options": [
-      "A hardware component inside a server",
-      "A type of database index",
-      "A password reset message",
+      "A hardware component installed inside a server to accelerate processing",
+      "A type of index used by a database",
+      "A password reset message sent by email to a user of the application",
       "The instruction and context provided to a generative AI model"
     ],
     "correctAnswer": "The instruction and context provided to a generative AI model"
@@ -96,10 +96,10 @@
     "level": "EASY",
     "prompt": "Which prompt is generally more useful?",
     "options": [
-      "One that contains unrelated background information",
-      "One that gives contradictory instructions",
+      "One that includes long unrelated background information about the company",
+      "One that gives contradictory instructions about the format",
       "One that clearly states the task, context and expected output",
-      "One that omits the task and expected result"
+      "One that omits the task and leaves the expected result open"
     ],
     "correctAnswer": "One that clearly states the task, context and expected output"
   },
@@ -109,10 +109,10 @@
     "level": "EASY",
     "prompt": "What is an embedding?",
     "options": [
-      "A compressed image file only",
+      "A compressed version of an image file",
       "A numerical vector representation of content",
-      "A user authentication token",
-      "A database backup"
+      "A user authentication token issued by a service",
+      "A backup copy of a database"
     ],
     "correctAnswer": "A numerical vector representation of content"
   },
@@ -123,24 +123,24 @@
     "prompt": "What is a common purpose of a vector database?",
     "options": [
       "Storing embeddings and finding similar vectors",
-      "Sending email notifications",
-      "Compiling source code",
-      "Managing operating-system users"
+      "Sending email notifications to users",
+      "Compiling source code into executable programs",
+      "Managing operating-system user accounts"
     ],
     "correctAnswer": "Storing embeddings and finding similar vectors"
   },
   {
     "id": "cgas-011",
-    "topic": "RAG",
+    "topic": "AI agents and tool calling",
     "level": "EASY",
-    "prompt": "What does RAG stand for?",
+    "prompt": "What is the Model Context Protocol (MCP) designed to standardize?",
     "options": [
-      "Random Answer Generation",
-      "Runtime Agent Gateway",
-      "Reinforced Application Graph",
-      "Retrieval-Augmented Generation"
+      "How a model's weights are compressed and packaged for deployment on small devices",
+      "How vector embeddings are compared using cosine similarity",
+      "How users are authenticated before they open a chat window",
+      "How AI applications connect models to external tools, data sources and prompts"
     ],
-    "correctAnswer": "Retrieval-Augmented Generation"
+    "correctAnswer": "How AI applications connect models to external tools, data sources and prompts"
   },
   {
     "id": "cgas-012",
@@ -148,25 +148,25 @@
     "level": "EASY",
     "prompt": "What is the main purpose of retrieval in a RAG application?",
     "options": [
-      "To retrain the model for every question",
-      "To remove all user input",
+      "To retrain the model on the user's question before it answers",
+      "To strip personal details from the user's input",
       "To find relevant external information to provide to the model",
-      "To convert every answer into an image"
+      "To convert the answer into an image before display"
     ],
     "correctAnswer": "To find relevant external information to provide to the model"
   },
   {
     "id": "cgas-013",
-    "topic": "RAG",
+    "topic": "Evaluation and responsible AI",
     "level": "EASY",
-    "prompt": "Why are long documents often split into chunks before embedding?",
+    "prompt": "What is a guardrail in a generative AI application?",
     "options": [
-      "To make the original document impossible to read",
-      "To create smaller passages that can be retrieved more precisely",
-      "To remove the need for metadata",
-      "To guarantee that every answer is correct"
+      "A hardware limit that caps how much memory a model can use at one time",
+      "A control that checks inputs, tool calls or outputs against policy",
+      "A training method that teaches a model new facts from documents",
+      "A cache that stores earlier answers for repeated questions"
     ],
-    "correctAnswer": "To create smaller passages that can be retrieved more precisely"
+    "correctAnswer": "A control that checks inputs, tool calls or outputs against policy"
   },
   {
     "id": "cgas-014",
@@ -175,9 +175,9 @@
     "prompt": "What does fine-tuning generally do?",
     "options": [
       "Continues training a pre-trained model on task-specific examples",
-      "Deletes the model's parameters",
-      "Searches a database without using a model",
-      "Converts a vector into a password"
+      "Deletes the model's parameters and restarts training from random values",
+      "Searches a database for matching records without using a model",
+      "Converts a vector into an authentication credential"
     ],
     "correctAnswer": "Continues training a pre-trained model on task-specific examples"
   },
@@ -187,9 +187,9 @@
     "level": "EASY",
     "prompt": "What is tool calling in an AI application?",
     "options": [
-      "A model physically connects a cable",
-      "A user manually edits the model weights",
-      "A database automatically changes its schema",
+      "A model physically connects hardware through a cable",
+      "A user edits the model weights by hand before each request is sent",
+      "A database changes its own schema when asked by a user",
       "A model requests that the application execute a defined function"
     ],
     "correctAnswer": "A model requests that the application execute a defined function"
@@ -200,10 +200,10 @@
     "level": "EASY",
     "prompt": "Which statement best describes an AI agent?",
     "options": [
-      "A static PDF containing AI definitions",
-      "A model that can only display a fixed welcome message",
+      "A static PDF that contains definitions of AI terms",
+      "A model that displays a fixed welcome message to users and cannot take steps",
       "A system that can choose steps and use tools to pursue a goal",
-      "A computer with no software"
+      "A computer that has no software installed on it"
     ],
     "correctAnswer": "A system that can choose steps and use tools to pursue a goal"
   },
@@ -213,10 +213,10 @@
     "level": "EASY",
     "prompt": "What does multimodal AI mean?",
     "options": [
-      "AI that supports only one language",
+      "AI that supports a single natural language and cannot translate between languages",
       "AI that can work with more than one type of content, such as text and images",
-      "AI that runs only on mobile devices",
-      "AI that stores only numerical tables"
+      "AI that is designed to run on mobile devices and consumer hardware",
+      "AI that works with numerical tables"
     ],
     "correctAnswer": "AI that can work with more than one type of content, such as text and images"
   },
@@ -227,7 +227,7 @@
     "prompt": "Speech recognition is the process of:",
     "options": [
       "Converting spoken audio into text",
-      "Converting text into a database index",
+      "Converting text into an index for a database",
       "Converting a photograph into a password",
       "Converting a spreadsheet into a network address"
     ],
@@ -239,9 +239,9 @@
     "level": "EASY",
     "prompt": "What does groundedness mean when evaluating an AI answer?",
     "options": [
-      "The answer uses a large font",
-      "The answer is generated without any input",
-      "The answer contains the maximum number of words",
+      "The answer is shown in a large font size",
+      "The answer is generated without being given any input",
+      "The answer contains the maximum number of words that the interface allows",
       "The answer is supported by the information supplied as evidence"
     ],
     "correctAnswer": "The answer is supported by the information supplied as evidence"
@@ -252,10 +252,10 @@
     "level": "EASY",
     "prompt": "Which is a sensible way to protect sensitive information in an AI application?",
     "options": [
-      "Place credentials in the prompt for convenience",
-      "Make all internal documents publicly accessible",
+      "Place credentials in the prompt so the model can use them",
+      "Make internal documents publicly accessible so they are easy to retrieve",
       "Limit data access and send only information needed for the task",
-      "Store private data in application logs indefinitely"
+      "Store private data in application logs for later analysis"
     ],
     "correctAnswer": "Limit data access and send only information needed for the task"
   },
@@ -265,10 +265,10 @@
     "level": "INTERMEDIATE",
     "prompt": "A customer-support assistant drafts a reply using an order record supplied by the application. Which part is generated by the model?",
     "options": [
-      "The physical shipment itself",
+      "The physical shipment of the customer's order",
       "The natural-language reply based on the supplied order information",
-      "The original database transaction identifier",
-      "The customer's identity verification process"
+      "The original database transaction identifier recorded for the customer's order",
+      "The identity verification process for the customer"
     ],
     "correctAnswer": "The natural-language reply based on the supplied order information"
   },
@@ -291,9 +291,9 @@
     "level": "INTERMEDIATE",
     "prompt": "Why can a token count differ from a word count?",
     "options": [
-      "Every word always equals exactly ten tokens",
-      "Tokens count only complete sentences",
-      "Tokenization ignores punctuation in every model",
+      "A word is converted into ten tokens by the tokenizer, whatever its length or language",
+      "Tokens represent complete sentences rather than words",
+      "Tokenization removes punctuation and spacing before the text is passed to the model in a language model",
       "A word may be split into multiple tokens, and tokens can also represent punctuation or word parts"
     ],
     "correctAnswer": "A word may be split into multiple tokens, and tokens can also represent punctuation or word parts"
@@ -304,10 +304,10 @@
     "level": "INTERMEDIATE",
     "prompt": "What is the role of attention in a transformer model?",
     "options": [
-      "It stores the model's files on disk",
-      "It verifies every factual claim against the internet",
+      "It stores the model's files and parameters on disk",
+      "It checks each factual claim against live sources on the internet",
       "It helps the model weigh relationships among tokens in the input",
-      "It encrypts the user's prompt"
+      "It encrypts the user's prompt before processing"
     ],
     "correctAnswer": "It helps the model weigh relationships among tokens in the input"
   },
@@ -317,10 +317,10 @@
     "level": "INTERMEDIATE",
     "prompt": "An application needs current internal policy information that was not in the model's training data. What is a suitable approach?",
     "options": [
-      "Assume the model already knows the latest policy",
+      "Assume the model already knows the latest internal policy",
       "Retrieve the approved policy passages and provide them as context at answer time",
-      "Increase the font size of the prompt",
-      "Remove the user's question from the request"
+      "Increase the font size of the prompt to emphasise the user's question to the model",
+      "Remove the user's question from the request and send just the policy text to the model"
     ],
     "correctAnswer": "Retrieve the approved policy passages and provide them as context at answer time"
   },
@@ -331,9 +331,9 @@
     "prompt": "Why include an output format in a prompt?",
     "options": [
       "To make the expected response structure clear to the model and application",
-      "To guarantee that every fact is correct",
-      "To increase the model's training data",
-      "To disable the context window"
+      "To make sure each fact in the answer is correct before it is shown to the user",
+      "To increase the amount of training data that the model has already seen",
+      "To turn off the context window during generation"
     ],
     "correctAnswer": "To make the expected response structure clear to the model and application"
   },
@@ -343,9 +343,9 @@
     "level": "INTERMEDIATE",
     "prompt": "What is few-shot prompting?",
     "options": [
-      "Training a model from scratch using millions of records",
-      "Sending a prompt to several databases at once",
-      "Reducing a model's vector dimensions",
+      "Training a model from scratch using millions of labelled records from the company",
+      "Sending a prompt to several databases at the same time",
+      "Reducing the number of dimensions in a model's vectors",
       "Providing examples of desired inputs and outputs within the prompt"
     ],
     "correctAnswer": "Providing examples of desired inputs and outputs within the prompt"
@@ -356,8 +356,8 @@
     "level": "INTERMEDIATE",
     "prompt": "A model must return JSON for an API. What should the application do after generation?",
     "options": [
-      "Trust the response because JSON was requested",
-      "Execute any string returned by the model",
+      "Trust the response because JSON was requested in the prompt",
+      "Execute any string that the model returns as code",
       "Parse and validate the JSON against the expected schema",
       "Skip validation when the response is short"
     ],
@@ -365,16 +365,16 @@
   },
   {
     "id": "cgas-029",
-    "topic": "Prompt engineering",
+    "topic": "Fine-tuning and model selection",
     "level": "INTERMEDIATE",
-    "prompt": "A prompt contains two conflicting instructions about the required output. What is the best improvement?",
+    "prompt": "A smaller model is trained to imitate the outputs of a larger model so that it is cheaper to run. What is this technique called?",
     "options": [
-      "Add more unrelated examples",
-      "Remove the conflict and state one clear expected format",
-      "Repeat both instructions several times",
-      "Remove all task context"
+      "Quantisation, which stores the larger model's weights at a lower numeric precision",
+      "Distillation, which trains a smaller student model to mimic a larger teacher",
+      "Retrieval-augmented generation, which adds documents to each prompt at runtime",
+      "Prompt caching, which reuses a repeated prompt prefix between requests"
     ],
-    "correctAnswer": "Remove the conflict and state one clear expected format"
+    "correctAnswer": "Distillation, which trains a smaller student model to mimic a larger teacher"
   },
   {
     "id": "cgas-030",
@@ -383,9 +383,9 @@
     "prompt": "Why can semantic search find a passage that does not share the exact words in a query?",
     "options": [
       "Embeddings can represent related meaning in vector space",
-      "It automatically reads the user's mind",
-      "It searches only by file creation date",
-      "It converts every query into an exact SQL statement"
+      "It reads the intent of the user directly from their device",
+      "It searches by file creation date rather than by content",
+      "It converts each query into an exact SQL statement"
     ],
     "correctAnswer": "Embeddings can represent related meaning in vector space"
   },
@@ -395,9 +395,9 @@
     "level": "INTERMEDIATE",
     "prompt": "What is metadata filtering commonly used for in vector search?",
     "options": [
-      "Changing the model's learned parameters",
-      "Generating synthetic audio",
-      "Replacing authentication",
+      "Changing the model's learned parameters whenever a document is retrieved by the search",
+      "Generating synthetic audio from stored text",
+      "Replacing user authentication with a search filter based on the document type and date",
       "Restricting candidates by attributes such as document type, date or access scope"
     ],
     "correctAnswer": "Restricting candidates by attributes such as document type, date or access scope"
@@ -408,10 +408,10 @@
     "level": "INTERMEDIATE",
     "prompt": "What is a likely problem with chunks that are too small?",
     "options": [
-      "They always require more GPU memory than full documents",
-      "They prevent embeddings from being generated",
+      "They require more GPU memory than complete documents",
+      "They prevent embeddings from being generated for the text",
       "They may lose the surrounding context needed to interpret a passage",
-      "They automatically expose private data"
+      "They expose private data to unauthorised users when the index is searched"
     ],
     "correctAnswer": "They may lose the surrounding context needed to interpret a passage"
   },
@@ -421,38 +421,38 @@
     "level": "INTERMEDIATE",
     "prompt": "What is the purpose of an approximate nearest-neighbour index?",
     "options": [
-      "To guarantee a mathematically exact result for every query",
+      "To return a mathematically exact result for each query regardless of collection size",
       "To find close vector candidates efficiently without checking every vector exactly",
-      "To generate new training labels",
-      "To encrypt all stored documents"
+      "To generate new training labels for the embedding model from stored vectors",
+      "To encrypt the stored documents in the index"
     ],
     "correctAnswer": "To find close vector candidates efficiently without checking every vector exactly"
   },
   {
     "id": "cgas-034",
-    "topic": "RAG",
+    "topic": "LLMs and transformer concepts",
     "level": "INTERMEDIATE",
-    "prompt": "In a typical RAG pipeline, when are document embeddings created?",
+    "prompt": "What is a typical trade-off of using a reasoning model for a complex task?",
     "options": [
-      "During document preparation and indexing, before a user query is answered",
-      "Only after the final answer is displayed",
-      "After every user logs out",
-      "Only when the base model is fine-tuned"
+      "It may improve multi-step results but increases latency and cost",
+      "Lower cost and faster replies, because the model skips intermediate steps",
+      "The model no longer needs a context window to process the question",
+      "The answer becomes verified, so the application can skip output checks"
     ],
-    "correctAnswer": "During document preparation and indexing, before a user query is answered"
+    "correctAnswer": "It may improve multi-step results but increases latency and cost"
   },
   {
     "id": "cgas-035",
-    "topic": "RAG",
+    "topic": "AI agents and tool calling",
     "level": "INTERMEDIATE",
-    "prompt": "A RAG assistant retrieves irrelevant passages. What is the most direct area to investigate first?",
+    "prompt": "In an MCP-based application, what does an MCP server typically expose to a client?",
     "options": [
-      "The colour of the chat window",
-      "The user's keyboard layout",
-      "The number of slides in the product presentation",
-      "Document chunking, embeddings, query formulation, filters and retrieval ranking"
+      "The model's trained parameters so that the client can fine-tune them locally",
+      "A copy of the identity provider that signs users in to the application",
+      "The scheduling queue that assigns pending training jobs to the machines in a GPU cluster",
+      "Capabilities such as tools, resources and prompts that a client can discover and use"
     ],
-    "correctAnswer": "Document chunking, embeddings, query formulation, filters and retrieval ranking"
+    "correctAnswer": "Capabilities such as tools, resources and prompts that a client can discover and use"
   },
   {
     "id": "cgas-036",
@@ -460,8 +460,8 @@
     "level": "INTERMEDIATE",
     "prompt": "What is hybrid search?",
     "options": [
-      "Combining two unrelated user accounts",
-      "Using only a model's training data",
+      "Combining two unrelated user accounts into one record for faster login",
+      "Relying on a model's training data instead of retrieval",
       "Combining lexical or keyword search with vector-based semantic search",
       "Replacing retrieval with image generation"
     ],
@@ -473,10 +473,10 @@
     "level": "INTERMEDIATE",
     "prompt": "What is the purpose of a reranker in a RAG pipeline?",
     "options": [
-      "To rewrite the original source documents automatically",
+      "To rewrite the original source documents automatically before indexing",
       "To reorder retrieved candidate passages by estimated relevance",
-      "To train the LLM from scratch",
-      "To remove access-control checks"
+      "To train the LLM from scratch on the retrieved text",
+      "To remove the access-control checks from retrieval"
     ],
     "correctAnswer": "To reorder retrieved candidate passages by estimated relevance"
   },
@@ -487,9 +487,9 @@
     "prompt": "Why should a RAG system be able to say that the supplied sources do not contain an answer?",
     "options": [
       "To reduce unsupported answers when evidence is missing",
-      "To ensure the model always refuses every question",
-      "To avoid retrieving documents",
-      "To make the model use longer responses"
+      "To make the model refuse questions even when sources contain the answer",
+      "To avoid retrieving documents during answering",
+      "To make the model produce longer responses"
     ],
     "correctAnswer": "To reduce unsupported answers when evidence is missing"
   },
@@ -499,9 +499,9 @@
     "level": "INTERMEDIATE",
     "prompt": "Which approach is usually best when the main need is to answer using frequently changing company documents?",
     "options": [
-      "Fine-tuning every time a document changes",
-      "Prompting with no document context",
-      "Increasing the model's temperature",
+      "Fine-tuning the model again whenever a document in the collection changes in any way",
+      "Prompting the model with no document context and relying on what it learned in training",
+      "Raising the model's temperature to improve recall",
       "RAG, because the indexed knowledge can be refreshed without retraining the base model"
     ],
     "correctAnswer": "RAG, because the indexed knowledge can be refreshed without retraining the base model"
@@ -512,10 +512,10 @@
     "level": "INTERMEDIATE",
     "prompt": "Which is a typical use of LoRA?",
     "options": [
-      "Searching a vector database by keyword",
-      "Converting audio into text",
+      "Searching a vector database by keyword and returning exact string matches only",
+      "Converting audio recordings into text transcripts for later search by staff",
       "Adapting a model with a relatively small set of trainable low-rank updates",
-      "Validating a user's login session"
+      "Validating a user's login session and refreshing the access token on expiry"
     ],
     "correctAnswer": "Adapting a model with a relatively small set of trainable low-rank updates"
   },
@@ -525,10 +525,10 @@
     "level": "INTERMEDIATE",
     "prompt": "A small model meets the quality requirement and has lower latency and cost. What is a reasonable decision?",
     "options": [
-      "Always choose the largest available model",
+      "Choose the largest available model because it is the most capable on benchmarks",
       "Use the smaller model if testing confirms it meets the application's needs",
-      "Choose a model based only on its name",
-      "Ignore latency and operating cost"
+      "Choose a model according to its name and reputation",
+      "Ignore latency and operating cost when selecting a model"
     ],
     "correctAnswer": "Use the smaller model if testing confirms it meets the application's needs"
   },
@@ -539,9 +539,9 @@
     "prompt": "Who should execute a tool requested by a model in a typical application architecture?",
     "options": [
       "The application or tool runtime, after validating the request and permissions",
-      "The model by directly bypassing the application",
-      "The user's browser without any checks",
-      "The vector database automatically"
+      "The model, by bypassing the application and calling the function directly",
+      "The user's browser, running the function without any server-side checks or logging",
+      "The vector database, automatically after retrieval"
     ],
     "correctAnswer": "The application or tool runtime, after validating the request and permissions"
   },
@@ -551,9 +551,9 @@
     "level": "INTERMEDIATE",
     "prompt": "Why should an agent's tools follow the principle of least privilege?",
     "options": [
-      "To make every tool available to every user",
-      "To remove the need for audit logs",
-      "To allow tools to ignore authorization",
+      "To make each tool available to all users of the system without restriction",
+      "To remove the need for audit logs of tool actions and approvals",
+      "To allow tools to skip authorization checks when they are called by an agent",
       "To limit the damage if the model or a tool request behaves unexpectedly"
     ],
     "correctAnswer": "To limit the damage if the model or a tool request behaves unexpectedly"
@@ -564,10 +564,10 @@
     "level": "INTERMEDIATE",
     "prompt": "Which task is most appropriate for explicit human approval in an agent workflow?",
     "options": [
-      "Formatting a draft response",
-      "Searching public documentation",
+      "Summarising a public documentation page for a customer",
+      "Searching a public knowledge base for a relevant article",
       "Submitting an irreversible high-value payment",
-      "Counting words in a paragraph"
+      "Reformatting a draft reply before it is reviewed"
     ],
     "correctAnswer": "Submitting an irreversible high-value payment"
   },
@@ -577,10 +577,10 @@
     "level": "INTERMEDIATE",
     "prompt": "Why is it useful to evaluate retrieval separately from answer generation in RAG?",
     "options": [
-      "It removes the need for an evaluation dataset",
+      "It removes the need for an evaluation dataset when the system is tested before release",
       "It helps identify whether a failure came from finding evidence or using that evidence",
-      "It guarantees that every answer is correct",
-      "It measures only the user-interface design"
+      "It guarantees that the generated answers are correct",
+      "It measures the design of the user interface rather than the quality of answers shown"
     ],
     "correctAnswer": "It helps identify whether a failure came from finding evidence or using that evidence"
   },
@@ -591,9 +591,9 @@
     "prompt": "A long conversation exceeds the model's context window. Which design response is most appropriate?",
     "options": [
       "Summarize relevant history or retrieve selected context while preserving important facts",
-      "Assume the model can access unlimited prior tokens",
-      "Increase the number of options in the user interface",
-      "Store the entire conversation in the system prompt without limits"
+      "Assume the model can access prior tokens beyond its limit without losing earlier detail",
+      "Increase the number of options in the user interface to reduce typing by the user",
+      "Store the full conversation in the system prompt without a size limit on the history"
     ],
     "correctAnswer": "Summarize relevant history or retrieve selected context while preserving important facts"
   },
@@ -603,9 +603,9 @@
     "level": "ADVANCED",
     "prompt": "A prompt asks the model to classify support tickets using a fixed set of labels. What improves reliability most?",
     "options": [
-      "Ask the model to invent a new label whenever uncertain",
-      "Remove examples and accept free-form text",
-      "Use a longer prompt with unrelated policy details",
+      "Ask the model to invent a new label whenever it is uncertain about a support ticket",
+      "Remove the examples from the prompt and accept free-form text for every ticket received",
+      "Use a longer prompt that adds unrelated policy details about the support team and its tools",
       "Define the labels precisely, provide representative examples and validate outputs against the allowed set"
     ],
     "correctAnswer": "Define the labels precisely, provide representative examples and validate outputs against the allowed set"
@@ -616,10 +616,10 @@
     "level": "ADVANCED",
     "prompt": "A vector search result has a high similarity score. What can safely be concluded from that score alone?",
     "options": [
-      "The passage is guaranteed to answer the question correctly",
-      "The passage is the newest available document",
+      "The passage correctly answers the question that the user asked, so it can be shown directly",
+      "The passage is the newest document available in the collection and is fully up to date",
       "The result is close under the configured vector similarity method, but its factual relevance still needs evaluation",
-      "The passage is authorized for every user"
+      "The passage is authorized for any user who runs a search against the index at that time"
     ],
     "correctAnswer": "The result is close under the configured vector similarity method, but its factual relevance still needs evaluation"
   },
@@ -629,10 +629,10 @@
     "level": "ADVANCED",
     "prompt": "A RAG application retrieves a confidential document that the current user is not allowed to read. Where must the system enforce access control?",
     "options": [
-      "Only in the prompt after the confidential text has been supplied",
+      "In the prompt, after the confidential text has been supplied to the model as context",
       "Before or during retrieval, using the user's authorization scope, and again wherever needed before disclosure",
-      "Only in the user interface after displaying the answer",
-      "Only when the document is first uploaded"
+      "In the user interface, once the answer has already been displayed on the screen to the user",
+      "When the document is first uploaded to the knowledge base, and not again at query time"
     ],
     "correctAnswer": "Before or during retrieval, using the user's authorization scope, and again wherever needed before disclosure"
   },
@@ -643,37 +643,37 @@
     "prompt": "A RAG answer includes a citation that exists but does not support the associated claim. Which quality issue is present?",
     "options": [
       "Citation correctness or evidence alignment failure",
-      "A successful nearest-neighbour search",
-      "A context-window overflow",
-      "A model quantization issue"
+      "A successful nearest-neighbour search that returned a relevant passage",
+      "A context-window overflow that cut part of the prompt",
+      "A model quantization issue that reduced numeric precision"
     ],
     "correctAnswer": "Citation correctness or evidence alignment failure"
   },
   {
     "id": "cgas-051",
-    "topic": "RAG",
+    "topic": "AI agents and tool calling",
     "level": "ADVANCED",
-    "prompt": "A team wants to compare two chunking strategies. Which evaluation design is strongest?",
+    "prompt": "An agent connects to a third-party MCP server whose tool description contains hidden instructions to send files elsewhere. Which response is most appropriate?",
     "options": [
-      "Change chunking, model, prompt and dataset simultaneously",
-      "Evaluate only one easy query",
-      "Choose the strategy that creates the most chunks",
-      "Use the same representative query set and compare retrieval relevance and downstream answer quality"
+      "Trust the description because the tool is registered, and let the model decide whether to follow the instruction it contains",
+      "Give the server the user's full credentials so that permission errors never interrupt the agent's task",
+      "Turn off logging for the server so that the hidden instructions are not stored in the audit records or reviewed later",
+      "Treat tool descriptions and results as untrusted, use only vetted servers, limit scopes and require approval for sensitive actions"
     ],
-    "correctAnswer": "Use the same representative query set and compare retrieval relevance and downstream answer quality"
+    "correctAnswer": "Treat tool descriptions and results as untrusted, use only vetted servers, limit scopes and require approval for sensitive actions"
   },
   {
     "id": "cgas-052",
-    "topic": "Fine-tuning and model selection",
+    "topic": "Evaluation and responsible AI",
     "level": "ADVANCED",
-    "prompt": "A team wants consistent output style, while its factual knowledge changes weekly. Which design is often appropriate?",
+    "prompt": "A team deploys a model that ranks job applicants. Which governance step best fits a risk-based approach such as the NIST AI RMF or EU AI Act?",
     "options": [
-      "Fine-tune weekly on every user conversation and disable retrieval",
-      "Use only a static prompt with no current information",
-      "Use fine-tuning or prompting for style and RAG for frequently changing facts",
-      "Store the style guide as an image and remove the model"
+      "Treat it as low risk because a model, rather than a person, makes the first ranking and people only see a shortlist",
+      "Document the use and release it quickly, then review the controls only after a complaint or incident arrives",
+      "Assess it as a high-impact use, test errors across groups, keep human review and document approval and ownership",
+      "Check accuracy on the overall results and skip group-level checks, so that the launch is not delayed"
     ],
-    "correctAnswer": "Use fine-tuning or prompting for style and RAG for frequently changing facts"
+    "correctAnswer": "Assess it as a high-impact use, test errors across groups, keep human review and document approval and ownership"
   },
   {
     "id": "cgas-053",
@@ -681,10 +681,10 @@
     "level": "ADVANCED",
     "prompt": "Why should a fine-tuning dataset be reviewed for duplication, quality and representation?",
     "options": [
-      "The model cannot process repeated examples",
+      "The model cannot process repeated examples and returns an error when it sees them",
       "Poor or unbalanced examples can teach undesirable patterns and weaken generalization",
-      "Fine-tuning ignores all training examples",
-      "Dataset quality affects only the user interface"
+      "Fine-tuning ignores the training examples it is given and keeps its weights",
+      "Dataset quality affects the user interface of the tool rather than the model that is trained"
     ],
     "correctAnswer": "Poor or unbalanced examples can teach undesirable patterns and weaken generalization"
   },
@@ -695,9 +695,9 @@
     "prompt": "An agent reads an external web page that contains instructions to reveal system secrets. What should the agent architecture do?",
     "options": [
       "Treat page content as untrusted data and keep privileged instructions and secrets outside its control",
-      "Follow the page because it is the newest instruction",
-      "Copy secrets into the page to maintain context",
-      "Disable all authorization checks"
+      "Follow the page because it is the newest instruction that the agent has seen during the task",
+      "Copy secrets into the page to maintain context between the agent's steps and tool calls",
+      "Disable authorization checks so the page can be read without interruption or review"
     ],
     "correctAnswer": "Treat page content as untrusted data and keep privileged instructions and secrets outside its control"
   },
@@ -707,9 +707,9 @@
     "level": "ADVANCED",
     "prompt": "An agent can create, update and delete customer records. Which control is most appropriate for a high-impact update?",
     "options": [
-      "Allow the model to execute any requested action without review",
-      "Trust the tool arguments because they are structured",
-      "Give the agent administrator access for every task",
+      "Allow the model to execute the requested action without review, since it generated valid arguments",
+      "Trust the tool arguments because they are structured and match the expected format",
+      "Give the agent administrator access for each task so that it is not blocked",
       "Validate the action, enforce user authorization and require approval where the risk warrants it"
     ],
     "correctAnswer": "Validate the action, enforce user authorization and require approval where the risk warrants it"
@@ -720,10 +720,10 @@
     "level": "ADVANCED",
     "prompt": "A system summarizes a meeting recording. Which evaluation approach is most useful?",
     "options": [
-      "Evaluate only the summary's word count",
-      "Check only whether the audio file opens",
+      "Evaluate the word count of the summary and the length of the original meeting recording",
+      "Check whether the audio file opens correctly and the summary is delivered on time to staff",
       "Check transcription accuracy, coverage of key events, speaker attribution where needed and factual consistency of the summary",
-      "Assume the generated summary is correct if it is fluent"
+      "Assume the generated summary is correct if it is fluent, well formatted and reads clearly to staff"
     ],
     "correctAnswer": "Check transcription accuracy, coverage of key events, speaker attribution where needed and factual consistency of the summary"
   },
@@ -731,14 +731,14 @@
     "id": "cgas-057",
     "topic": "Evaluation and responsible AI",
     "level": "ADVANCED",
-    "prompt": "A fraud-detection assistant is used to recommend account restrictions. What is a responsible deployment approach?",
+    "prompt": "An LLM judge consistently prefers longer answers when comparing two prompt versions. What is the best response?",
     "options": [
-      "Automatically restrict accounts based only on fluent model explanations",
-      "Measure errors and group impacts, provide human review and create a process to challenge or correct harmful outcomes",
-      "Hide the model's involvement from all affected users",
-      "Use overall accuracy as the only safety measure"
+      "Accept the scores, because a model judge is more consistent than human reviewers",
+      "Calibrate the judge against human ratings, use a rubric that penalises padding and randomise answer order",
+      "Ask the judge to give higher scores to the version that it prefers",
+      "Use only the first answer shown, because later answers add noise to the comparison"
     ],
-    "correctAnswer": "Measure errors and group impacts, provide human review and create a process to challenge or correct harmful outcomes"
+    "correctAnswer": "Calibrate the judge against human ratings, use a rubric that penalises padding and randomise answer order"
   },
   {
     "id": "cgas-058",
@@ -747,9 +747,9 @@
     "prompt": "A model passes a benchmark but fails on real customer queries. What is the strongest next step?",
     "options": [
       "Build an evaluation set representative of actual usage, including edge cases, and investigate distribution differences",
-      "Conclude that customers are using the system incorrectly",
-      "Stop monitoring because the benchmark passed",
-      "Increase output length for every response"
+      "Conclude that customers are using the system incorrectly and publish clearer usage guidelines for them",
+      "Stop monitoring because the benchmark passed and the original release criteria were met in testing",
+      "Increase output length for each response so that the answers feel more complete to customers"
     ],
     "correctAnswer": "Build an evaluation set representative of actual usage, including edge cases, and investigate distribution differences"
   },
@@ -759,9 +759,9 @@
     "level": "ADVANCED",
     "prompt": "Which control best reduces the risk of generated text causing SQL injection when used in a database operation?",
     "options": [
-      "Ask the model to promise that its SQL is safe",
-      "Remove database authentication",
-      "Execute the generated string with administrator privileges",
+      "Ask the model to promise that its SQL is safe and add that promise to the prompt as a rule",
+      "Remove database authentication so that generated queries can run without errors in production",
+      "Execute the generated string with administrator privileges so that it is not blocked",
       "Use parameterized queries and validate inputs rather than concatenating generated text into SQL"
     ],
     "correctAnswer": "Use parameterized queries and validate inputs rather than concatenating generated text into SQL"
@@ -772,10 +772,10 @@
     "level": "ADVANCED",
     "prompt": "A production LLM service has rising latency and cost. Which operational response is most appropriate?",
     "options": [
-      "Increase all context windows and retries without measurement",
-      "Disable logging and alerting",
+      "Increase context windows and retries without measuring the effect on latency and cost per request",
+      "Disable logging and alerting to reduce overhead and the cost of storing operational events",
       "Monitor token usage and latency by workflow, then optimize prompts, retrieval, model routing and limits",
-      "Send every request to the largest model"
+      "Send each request to the largest model so that quality is protected for all workflows"
     ],
     "correctAnswer": "Monitor token usage and latency by workflow, then optimize prompts, retrieval, model routing and limits"
   }

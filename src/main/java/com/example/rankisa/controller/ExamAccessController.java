@@ -29,16 +29,4 @@ public class ExamAccessController {
         return "redirect:/dashboard";
     }
 
-    @PostMapping("/exam/access/pay")
-    public String pay(@RequestParam String examCode, Authentication authentication, RedirectAttributes redirectAttributes) {
-        try {
-            ExamAccessService.AccessQuote quote = examAccessService.pay(authentication.getName(), examCode);
-            redirectAttributes.addFlashAttribute("accessMessage", quote.awaitingReview()
-                    ? "Payment submitted. Please wait while an administrator checks it and activates your exam."
-                    : "The payment could not be submitted.");
-        } catch (IllegalArgumentException | IllegalStateException exception) {
-            redirectAttributes.addFlashAttribute("accessError", exception.getMessage());
-        }
-        return "redirect:/dashboard";
-    }
 }

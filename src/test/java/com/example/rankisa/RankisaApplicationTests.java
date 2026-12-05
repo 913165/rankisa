@@ -10,6 +10,7 @@ import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
+import com.example.rankisa.service.PaymentService;
 import com.example.rankisa.service.QuestionBankService;
 import com.example.rankisa.service.UserAccountService;
 import org.junit.jupiter.api.Assertions;
@@ -75,6 +76,9 @@ class RankisaApplicationTests {
 
     @Autowired
     private ExamAccessService examAccessService;
+
+    @Autowired
+    private PaymentService paymentService;
 
     @Autowired
     private ExamAttemptService examAttemptService;
@@ -184,6 +188,62 @@ class RankisaApplicationTests {
         Assertions.assertEquals(org.springframework.http.HttpStatus.OK, guide.getStatusCode());
         Assertions.assertEquals(org.springframework.http.MediaType.APPLICATION_PDF, guide.getHeaders().getContentType());
         Assertions.assertEquals("attachment; filename=\"CAAIS-study-guide.pdf\"",
+                guide.getHeaders().getFirst("Content-Disposition"));
+    }
+
+    @Test
+    void aiPoweredHrProfessionalUsesTheProvidedStudyGuideAndQuestionBank() {
+        var certification = certificationCatalog.require("CAHRP");
+
+        Assertions.assertEquals("Certified AI-Powered HR Professional (CAHRP)", certification.title());
+        Assertions.assertEquals("PROFESSIONAL LEVEL", certification.levelLabel());
+        Assertions.assertEquals(1999, certification.feeRupees());
+        Assertions.assertEquals(60, questionBankService.questions(certification.code()).size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 20L,
+                QuestionBankService.Level.INTERMEDIATE, 25L,
+                QuestionBankService.Level.ADVANCED, 15L), questionBankService.questions(certification.code()).stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+        Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "cahrp-study-guide.pdf")));
+
+        var guide = accountController.studyGuide("CAHRP");
+        Assertions.assertEquals(org.springframework.http.HttpStatus.OK, guide.getStatusCode());
+        Assertions.assertEquals(org.springframework.http.MediaType.APPLICATION_PDF, guide.getHeaders().getContentType());
+        Assertions.assertEquals("attachment; filename=\"CAHRP-study-guide.pdf\"",
+                guide.getHeaders().getFirst("Content-Disposition"));
+    }
+
+    @Test
+    void aiFinanceProfessionalUsesTheProvidedStudyGuideAndQuestionBank() {
+        var certification = certificationCatalog.require("CAIFP");
+
+        Assertions.assertEquals("Certified AI Finance Professional (CAIFP)", certification.title());
+        Assertions.assertEquals("PROFESSIONAL LEVEL", certification.levelLabel());
+        Assertions.assertEquals(1999, certification.feeRupees());
+        Assertions.assertEquals(60, questionBankService.questions(certification.code()).size());
+        Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "caifp-study-guide.pdf")));
+
+        var guide = accountController.studyGuide("CAIFP");
+        Assertions.assertEquals(org.springframework.http.HttpStatus.OK, guide.getStatusCode());
+        Assertions.assertEquals(org.springframework.http.MediaType.APPLICATION_PDF, guide.getHeaders().getContentType());
+        Assertions.assertEquals("attachment; filename=\"CAIFP-study-guide.pdf\"",
+                guide.getHeaders().getFirst("Content-Disposition"));
+    }
+
+    @Test
+    void aiMarketingProfessionalUsesTheProvidedStudyGuideAndQuestionBank() {
+        var certification = certificationCatalog.require("CAIMP");
+
+        Assertions.assertEquals("Certified AI Marketing Professional (CAIMP)", certification.title());
+        Assertions.assertEquals("PROFESSIONAL LEVEL", certification.levelLabel());
+        Assertions.assertEquals(1999, certification.feeRupees());
+        Assertions.assertEquals(60, questionBankService.questions(certification.code()).size());
+        Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "caimp-study-guide.pdf")));
+
+        var guide = accountController.studyGuide("CAIMP");
+        Assertions.assertEquals(org.springframework.http.HttpStatus.OK, guide.getStatusCode());
+        Assertions.assertEquals(org.springframework.http.MediaType.APPLICATION_PDF, guide.getHeaders().getContentType());
+        Assertions.assertEquals("attachment; filename=\"CAIMP-study-guide.pdf\"",
                 guide.getHeaders().getFirst("Content-Disposition"));
     }
 
@@ -453,13 +513,16 @@ class RankisaApplicationTests {
         var partial = examAccessService.applyCode(email, "CAP", "HALFTEST50");
         Assertions.assertFalse(partial.unlocked());
         Assertions.assertEquals(examAccessService.feeRupees("CAP") * 50 / 100, partial.amountDue());
-        var submitted = examAccessService.pay(email, "CAP");
-        Assertions.assertFalse(submitted.unlocked());
-        Assertions.assertTrue(submitted.awaitingReview());
+        var payment = paymentService.initiate(email, "CAP");
+        Assertions.assertEquals("MOCK", payment.provider());
+        Assertions.assertTrue(payment.pending());
+        Assertions.assertEquals(examAccessService.feeRupees("CAP") * 50 / 100, payment.amountRupees());
+        Assertions.assertFalse(examAccessService.hasAccess(email, "CAP"));
         Assertions.assertEquals("redirect:/dashboard?paymentRequired=CAP",
                 examController.startExam("CAP", new MockHttpSession(), authentication));
-        examAccessService.approvePayment(email, "CAP");
+        paymentService.complete(payment.transactionId(), "MOCK-" + payment.transactionId());
         Assertions.assertTrue(examAccessService.hasAccess(email, "CAP"));
+        Assertions.assertEquals("PAID", paymentService.requirePayment(payment.transactionId()).status());
         Assertions.assertEquals(1, jdbcTemplate.queryForObject(
                 "SELECT redemption_count FROM discount_codes WHERE code = 'FULLTEST100'", Integer.class));
         Assertions.assertEquals(1, jdbcTemplate.queryForObject(

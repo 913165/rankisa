@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mock checkout | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/account.css}">
+    <script th:src="@{/theme.js}" defer></script>
+</head>
+<body class="account-page pricing-page">
+<header class="topbar account-topbar">
+    <div class="topbar-start"><a th:replace="~{fragments/brand :: brand(@{/dashboard}, 'RANKISA')}"></a></div>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+</header>
+<main class="pricing-main certification-detail">
+    <p class="eyebrow">LOCAL DEVELOPMENT CHECKOUT</p>
+    <h1>Test payment</h1>
+    <p class="workspace-subtitle">This mock checkout does not charge you. Choose an outcome to test the payment flow.</p>
+    <section class="certification-card certification-detail-card">
+        <p><strong th:text="${payment.examCode()}">CAP</strong> certification exam</p>
+        <p>Amount: <strong th:text="'₹' + ${#numbers.formatInteger(payment.amountRupees(), 1, 'COMMA')}">₹1,999</strong></p>
+        <p>Transaction: <code th:text="${payment.transactionId()}">transaction-id</code></p>
+        <form method="post" th:action="@{/payment/mock/{id}/complete(id=${payment.transactionId()})}">
+            <button class="auth-submit start-exam-link" type="submit" name="success" value="true">Simulate successful payment</button>
+            <button class="button button-review" type="submit" name="success" value="false">Simulate failed payment</button>
+        </form>
+        <a class="guide-link" th:href="@{/dashboard}">Cancel and return to dashboard</a>
+    </section>
+</main>
+<footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
+</body>
+</html>
