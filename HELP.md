@@ -39,6 +39,8 @@ The admin account list includes a saved `Internal`/`External` account type. New 
 
 Administrators can generate an exam for an internal learner from the account list. Choose the percentage of answers to pre-fill correctly (10%–90%); the learner sees the 60-question, 90-minute exam on their dashboard with that many answers selected. The learner can review and change any answer, then manually submit the exam to see the normal final score and pass/fail result. Generating another exam replaces the learner's current one.
 
+Signed-in learners can start a free mock test from any certification card on the dashboard. Mock test scores do not use official exam attempts, unlock certification access, or grant certificates.
+
 ### Exam question bank
 
 The CAP exam questions are maintained in `data/questions-cap.json`. CAA uses `data/questions-caa.json`, and CAIA uses `data/questions-caia.json`. Each entry has a unique `id`, `topic`, difficulty `level` (`EASY`, `INTERMEDIATE`, or `ADVANCED`), `prompt`, four `options`, and a `correctAnswer` whose text must exactly match one option. The app validates the question count, difficulty distribution (20/25/15), and answer/options when it starts; invalid or missing question-bank data prevents startup rather than silently serving an incomplete exam.

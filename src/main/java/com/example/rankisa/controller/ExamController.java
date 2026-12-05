@@ -29,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 
 @Controller
 public class ExamController {
+    private static final int PRACTICE_QUESTION_COUNT = 15;
     private final QuestionBankService questionBankService;
     private final ExamAccessService examAccessService;
     private final ExamAttemptService examAttemptService;
@@ -53,24 +54,50 @@ public class ExamController {
         Certification certification = catalog.require(code);
         ExamResult result = (ExamResult) session.getAttribute(resultKey(certification.code()));
         if (result != null) {
-            model.addAttribute("result", result);
-            model.addAttribute("examTitle", certification.title());
-            model.addAttribute("certificateUrl", "/exam/" + certification.code() + "/certificate");
-            return "result";
+            return showResult(certification, result, false, model);
         }
 
         SessionExam sessionExam = (SessionExam) session.getAttribute(examKey(certification.code()));
         if (sessionExam == null) {
             return "redirect:/dashboard";
         }
+        return showExam(certification, sessionExam, false, model);
+    }
+
+    @GetMapping("/practice/{code}")
+    public String practiceExam(@PathVariable String code, HttpSession session, Model model) {
+        Certification certification = catalog.require(code);
+        ExamResult result = (ExamResult) session.getAttribute(practiceResultKey(certification.code()));
+        if (result != null) {
+            return showResult(certification, result, true, model);
+        }
+        SessionExam sessionExam = (SessionExam) session.getAttribute(practiceExamKey(certification.code()));
+        if (sessionExam == null) {
+            return "redirect:/dashboard";
+        }
+        return showExam(certification, sessionExam, true, model);
+    }
+
+    @PostMapping("/practice/{code}/start")
+    public String startPractice(@PathVariable String code, HttpSession session) {
+        Certification certification = catalog.require(code);
+        session.removeAttribute(practiceResultKey(certification.code()));
+        session.setAttribute(practiceExamKey(certification.code()), createPracticeExam(certification));
+        return "redirect:/practice/" + certification.code();
+    }
+
+    private String showExam(Certification certification, SessionExam sessionExam, boolean practice, Model model) {
         model.addAttribute("questions", sessionExam.questions());
         model.addAttribute("startedAt", sessionExam.startedAt());
         model.addAttribute("durationMillis", sessionExam.durationMillis());
+        model.addAttribute("durationMinutes", sessionExam.durationMillis() / 60_000L);
         model.addAttribute("examTitle", certification.title());
         model.addAttribute("examLevel", certification.levelLabel());
         model.addAttribute("passPercent", certification.passPercent());
         model.addAttribute("passingScore", sessionExam.passingScore());
-        model.addAttribute("submitAction", "/exam/" + certification.code() + "/submit");
+        model.addAttribute("isPractice", practice);
+        model.addAttribute("submitAction", (practice ? "/practice/" : "/exam/")
+                + certification.code() + "/submit");
         return "exam";
     }
 
@@ -105,16 +132,26 @@ public class ExamController {
     @PostMapping("/exam/{code}/submit")
     public String submit(@PathVariable String code, @RequestParam Map<String, String> submitted, HttpSession session,
                          Authentication authentication, Model model) {
+        return submitExam(code, submitted, session, authentication, model, false);
+    }
+
+    @PostMapping("/practice/{code}/submit")
+    public String submitPractice(@PathVariable String code, @RequestParam Map<String, String> submitted,
+                                 HttpSession session, Authentication authentication, Model model) {
+        return submitExam(code, submitted, session, authentication, model, true);
+    }
+
+    private String submitExam(String code, Map<String, String> submitted, HttpSession session,
+                              Authentication authentication, Model model, boolean practice) {
         Certification certification = catalog.require(code);
-        ExamResult existingResult = (ExamResult) session.getAttribute(resultKey(certification.code()));
+        String resultAttribute = practice ? practiceResultKey(certification.code()) : resultKey(certification.code());
+        String examAttribute = practice ? practiceExamKey(certification.code()) : examKey(certification.code());
+        ExamResult existingResult = (ExamResult) session.getAttribute(resultAttribute);
         if (existingResult != null) {
-            model.addAttribute("result", existingResult);
-            model.addAttribute("examTitle", certification.title());
-            model.addAttribute("certificateUrl", "/exam/" + certification.code() + "/certificate");
-            return "result";
+            return showResult(certification, existingResult, practice, model);
         }
 
-        SessionExam sessionExam = (SessionExam) session.getAttribute(examKey(certification.code()));
+        SessionExam sessionExam = (SessionExam) session.getAttribute(examAttribute);
         if (sessionExam == null) {
             return "redirect:/dashboard";
         }
@@ -142,11 +179,20 @@ public class ExamController {
         boolean timeExpired = System.currentTimeMillis() - sessionExam.startedAt() >= sessionExam.durationMillis();
         ExamResult result = new ExamResult(score, total, sessionExam.passingScore(), score >= sessionExam.passingScore(),
                 answered, timeExpired);
-        examAttemptService.completeAttempt(authentication.getName(), certification.code(), result.passed());
-        session.setAttribute(resultKey(certification.code()), result);
+        if (!practice) {
+            examAttemptService.completeAttempt(authentication.getName(), certification.code(), result.passed());
+        }
+        session.setAttribute(resultAttribute, result);
+        return showResult(certification, result, practice, model);
+    }
+
+    private String showResult(Certification certification, ExamResult result, boolean practice, Model model) {
         model.addAttribute("result", result);
         model.addAttribute("examTitle", certification.title());
-        model.addAttribute("certificateUrl", "/exam/" + certification.code() + "/certificate");
+        model.addAttribute("isPractice", practice);
+        if (!practice) {
+            model.addAttribute("certificateUrl", "/exam/" + certification.code() + "/certificate");
+        }
         return "result";
     }
 
@@ -184,7 +230,18 @@ public class ExamController {
     }
 
     private SessionExam createExam(Certification certification) {
-        List<QuestionBankService.Question> questions = new ArrayList<>(questionBankService.questions(certification.code()));
+        return createExam(certification, questionBankService.questions(certification.code()));
+    }
+
+    private SessionExam createPracticeExam(Certification certification) {
+        List<QuestionBankService.Question> questions =
+                new ArrayList<>(questionBankService.questions(certification.code()));
+        Collections.shuffle(questions);
+        return createExam(certification, questions.subList(0, Math.min(PRACTICE_QUESTION_COUNT, questions.size())));
+    }
+
+    private SessionExam createExam(Certification certification, List<QuestionBankService.Question> questionBank) {
+        List<QuestionBankService.Question> questions = new ArrayList<>(questionBank);
         Collections.shuffle(questions);
         List<QuestionBankService.Question> randomized = new ArrayList<>(questions.size());
         for (QuestionBankService.Question question : questions) {
@@ -204,6 +261,14 @@ public class ExamController {
 
     private static String resultKey(String examCode) {
         return "result:" + examCode;
+    }
+
+    private static String practiceExamKey(String examCode) {
+        return "practice-exam:" + examCode;
+    }
+
+    private static String practiceResultKey(String examCode) {
+        return "practice-result:" + examCode;
     }
 
     private static String certificateIdKey(String examCode) {

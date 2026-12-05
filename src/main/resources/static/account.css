@@ -158,19 +158,21 @@
 .guide-link { justify-self: start; margin-top: 16px; color: var(--blue); font-size: 14px; font-weight: 700; text-decoration: none; }
 .guide-link:hover { text-decoration: underline; }
 .certification-detail-card .start-exam-link { justify-self: start; width: auto; margin-top: 22px; }
-.learner-card.certification-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3; align-content: stretch; gap: 0; height: auto; margin-top: 0; padding: 24px 22px 22px; }
-.learner-card .certification-copy { grid-column: auto; display: flex; flex-direction: column; height: 100%; }
+.learner-card.certification-card { display: flex; flex-direction: column; gap: 16px; height: auto; margin-top: 0; padding: 24px 22px 22px; }
+.learner-card .certification-copy { display: flex; flex-direction: column; height: auto; }
 .learner-card .certification-icon { margin-bottom: 16px; }
 .learner-card .certification-copy h2 { font-size: 20px; letter-spacing: -.3px; }
-.learner-card .certification-copy > p:last-child { max-width: none; margin-top: auto; }
-.learner-card .certification-details { align-self: end; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.learner-card .certification-copy > p:last-child { max-width: none; }
+.learner-card .certification-details { align-self: stretch; justify-content: space-between; gap: 8px; margin-top: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.learner-card .practice-test-action { margin: 0; }
+.learner-card .practice-test-action .button { width: 100%; }
 .learner-card .exam-access { grid-column: auto; align-content: start; }
 .learner-card .exam-access-lead { max-width: none; min-height: calc(1.6em * 3); }
 .learner-card .exam-access { min-width: 0; }
 .exam-attempt-status { margin: 0; color: var(--text-muted); font-size: 11px; font-weight: 600; }
 .learner-card .exam-access-actions, .learner-card .exam-access form { flex-direction: column; align-items: stretch; width: 100%; }
 .learner-card .exam-access input, .learner-card .exam-access .button { width: 100%; min-width: 0; }
-.learner-card .start-exam-link { width: 100%; min-width: 0; align-self: stretch; margin-top: auto; }
+.learner-card .start-exam-link { width: 100%; min-width: 0; align-self: stretch; margin-top: 0; }
 .exam-access-notice { margin: 18px 0 0; }
 .exam-access { grid-column: 1 / -1; display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
 .exam-access-lead { max-width: 640px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }

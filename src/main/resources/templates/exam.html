@@ -15,7 +15,7 @@
     <span class="topbar-label" th:text="${examTitle}">CERTIFICATION EXAM</span>
     <div class="topbar-actions">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
-        <div class="status-badge" aria-label="Exam in progress"><span class="status-dot"></span> Exam in progress</div>
+        <div class="status-badge" th:attr="aria-label=${isPractice} ? 'Practice test in progress' : 'Exam in progress'"><span class="status-dot"></span><span th:text="${isPractice} ? 'Practice test' : 'Exam in progress'">Exam in progress</span></div>
         <form class="logout-form" method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form>
     </div>
 </header>
@@ -25,13 +25,13 @@
         <div>
             <p class="eyebrow" th:text="${examLevel ?: 'PROFESSIONAL CERTIFICATION'}">PROFESSIONAL CERTIFICATION</p>
             <h1 th:text="${examTitle}">AI Engineer</h1>
-            <p class="subtitle">Demonstrate practical knowledge across modern AI systems.</p>
+            <p class="subtitle" th:text="${isPractice} ? 'Free practice test · Your score will not affect official attempts.' : 'Demonstrate practical knowledge across modern AI systems.'">Demonstrate practical knowledge across modern AI systems.</p>
         </div>
     </section>
 
     <section class="exam-meta" aria-label="Exam details">
-        <div><strong>60</strong><span>Questions</span></div>
-        <div><strong>90 min</strong><span>Time limit</span></div>
+        <div><strong th:text="${questions.size()}">60</strong><span>Questions</span></div>
+        <div><strong th:text="${durationMinutes} + ' min'">90 min</strong><span>Time limit</span></div>
         <div><strong th:text="${passingScore} + ' / ' + ${questions.size()}">42 / 60</strong><span th:text="'Passing score · ' + ${passPercent} + '%'">Passing score · 70%</span></div>
     </section>
 
@@ -77,7 +77,7 @@
         <div class="exam-footer-row">
             <span class="save-indicator"><span class="save-dot"></span> Answers saved in this exam</span>
             <span class="review-count" id="review-count">No questions marked for review</span>
-            <span class="exam-note">Submission is final. Change answers until you submit.</span>
+            <span class="exam-note" th:text="${isPractice} ? 'Practice only · This test does not use an official attempt.' : 'Submission is final. Change answers until you submit.'">Submission is final. Change answers until you submit.</span>
         </div>
     </form>
     </div>
@@ -125,7 +125,7 @@
             <span class="submit-dialog-icon" aria-hidden="true">!</span>
             <div>
                 <p class="eyebrow">FINAL STEP</p>
-                <h2 id="submit-dialog-title">End your exam?</h2>
+                <h2 id="submit-dialog-title" th:text="${isPractice} ? 'Finish your practice test?' : 'End your exam?'">End your exam?</h2>
             </div>
         </div>
         <button type="button" class="dialog-close" id="close-submit-dialog" aria-label="Close confirmation">×</button>
@@ -133,7 +133,7 @@
     <p class="submit-dialog-message" id="submit-dialog-message"></p>
     <div class="submit-dialog-footer">
         <button type="button" class="button button-secondary" id="cancel-submit">Continue exam</button>
-        <button type="button" class="button button-submit" id="confirm-submit">End Exam</button>
+        <button type="button" class="button button-submit" id="confirm-submit" th:text="${isPractice} ? 'Finish practice test' : 'End Exam'">End Exam</button>
     </div>
 </dialog>
 

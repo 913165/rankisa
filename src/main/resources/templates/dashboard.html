@@ -25,6 +25,9 @@
     <section class="certification-card learner-card" th:each="exam : ${exams}">
         <div class="certification-copy"><span class="certification-icon">✳</span><p class="eyebrow" th:text="${exam.levelLabel()}">BASIC LEVEL</p><h2 th:text="${exam.title()}">Certified AI Associate (CAA) – Basic Level</h2><p th:text="${exam.summary()}">Foundational AI ideas.</p></div>
         <div class="certification-details"><div><strong th:text="${exam.questionCount()}">30</strong><span>Questions</span></div><div><strong th:text="${exam.durationMinutes()} + ' min'">45 min</strong><span>Time limit</span></div><div><strong th:text="${exam.passPercent()} + '%'">70%</strong><span>Passing score</span></div><div><strong>2</strong><span>Attempts included</span></div></div>
+        <form class="practice-test-action" method="post" th:action="@{/practice/{code}/start(code=${exam.code()})}">
+            <button class="button button-secondary" type="submit">Try free mock test</button>
+        </form>
         <p class="exam-attempt-status" th:if="${exam.unlocked() and !exam.passed() and exam.attemptsRemaining() > 0}" th:text="'Two attempts included · ' + ${exam.attemptsRemaining()} + ' remaining'">Two attempts included · 2 remaining</p>
         <div class="notice notice-error exam-access-notice" role="alert" th:if="${param.attemptsExhausted != null and param.attemptsExhausted[0] == exam.code()}">You have used both attempts for this certification.</div>
         <div class="notice notice-success exam-access-notice" role="status" th:if="${param.alreadyPassed != null and param.alreadyPassed[0] == exam.code()}">You have already passed this certification.</div>

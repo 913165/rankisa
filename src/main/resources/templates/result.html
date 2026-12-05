@@ -11,18 +11,18 @@
 <body class="result-page">
 <header class="topbar">
     <a th:replace="~{fragments/brand :: brand(@{/}, 'RANKISA home')}"></a>
-    <span class="topbar-label" th:text="${examTitle ?: 'CERTIFICATION'} + ' RESULT'">CERTIFICATION RESULT</span>
+    <span class="topbar-label" th:text="${examTitle ?: 'CERTIFICATION'} + (${isPractice} ? ' PRACTICE RESULT' : ' RESULT')">CERTIFICATION RESULT</span>
     <div class="topbar-actions">
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
-        <div class="status-badge" aria-label="Exam submitted"><span class="status-dot"></span> Exam submitted</div>
+        <div class="status-badge" th:attr="aria-label=${isPractice} ? 'Practice test completed' : 'Exam submitted'"><span class="status-dot"></span><span th:text="${isPractice} ? 'Practice completed' : 'Exam submitted'">Exam submitted</span></div>
         <form class="logout-form" method="post" th:action="@{/logout}"><button class="signout-button" type="submit">Sign out</button></form>
     </div>
 </header>
 <main class="result-shell">
     <div class="result-icon" th:classappend="${result.passed()} ? ' result-success' : ' result-failure'" th:text="${result.passed()} ? '✓' : '×'">✓</div>
     <p class="eyebrow" th:text="${examTitle ?: 'PROFESSIONAL CERTIFICATION'}">PROFESSIONAL CERTIFICATION</p>
-    <h1 th:text="${result.passed()} ? 'Congratulations!' : 'Exam complete'">Exam complete</h1>
-    <p class="result-status" th:text="${result.passed()} ? 'You passed the exam.' : 'You did not reach the passing score.'">Result status</p>
+    <h1 th:text="${isPractice} ? 'Practice test complete' : (${result.passed()} ? 'Congratulations!' : 'Exam complete')">Exam complete</h1>
+    <p class="result-status" th:text="${isPractice} ? 'This practice score does not affect official attempts or grant a certificate.' : (${result.passed()} ? 'You passed the exam.' : 'You did not reach the passing score.')">Result status</p>
 
     <div class="score-panel">
         <div class="score-main"><strong th:text="${result.score()}">0</strong><span> / <span th:text="${result.total()}">60</span> points</span></div>
@@ -34,9 +34,10 @@
         <div><strong th:text="${result.answered()}">0</strong><span>Answered</span></div>
         <div><strong th:text="${result.total() - result.answered()}">0</strong><span>Unanswered</span></div>
     </div>
-    <a class="certificate-download" th:if="${result.passed()}" th:href="${certificateUrl}" target="_blank" rel="noopener">View / Print Certificate</a>
+    <a class="certificate-download" th:if="${!isPractice and result.passed()}" th:href="${certificateUrl}" target="_blank" rel="noopener">View / Print Certificate</a>
     <p class="timeout-note" th:if="${result.timeExpired()}">The time limit was reached. Your answers at submission were evaluated.</p>
-    <p class="final-note">Your result has been recorded.</p>
+    <a class="certificate-download" th:if="${isPractice}" th:href="@{/dashboard}">Back to dashboard</a>
+    <p class="final-note" th:unless="${isPractice}">Your result has been recorded.</p>
 </main>
 <footer th:replace="~{fragments/site-footer :: siteFooter}"></footer>
 </body>

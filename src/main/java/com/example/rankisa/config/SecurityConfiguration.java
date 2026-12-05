@@ -29,6 +29,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/payment/payu/success", "/payment/payu/failure").permitAll()
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers("/dashboard").hasRole("USER")
+                        .requestMatchers("/practice/**").hasRole("USER")
                         .anyRequest().hasRole("USER"))
                 .csrf(csrf -> csrf.ignoringRequestMatchers("/payment/payu/success", "/payment/payu/failure"))
                 .formLogin(form -> form
