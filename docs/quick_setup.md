@@ -1,5 +1,6 @@
 
-# Floor21 — Minimal Ubuntu Runtime Setup
+# rankisa — Minimal Ubuntu Runtime Setup
+
 
 ## 1. PostgreSQL (Docker)
 
@@ -35,7 +36,7 @@ chmod -R 777 *
 ```
 
 
-# Start Floor21
+# Start rankisa in production with SSL
 
 ```bash
 nohup ./mvnw spring-boot:run -Dspring-boot.run.profiles=prod,ssl -q > /dev/null 2>&1 &
