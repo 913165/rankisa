@@ -57,9 +57,10 @@ body { margin: 0; min-height: 100vh; background: var(--page-bg); transition: bac
 .signout-button { padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-secondary); background: var(--surface); cursor: pointer; font: 600 11px 'DM Sans', sans-serif; white-space: nowrap; }
 .signout-button:hover { border-color: var(--border-control); background: var(--surface-soft); }
 .signout-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 35%, transparent); outline-offset: 2px; }
-.theme-toggle { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 20px; color: var(--text-secondary); background: var(--surface); cursor: pointer; font: 600 11px 'DM Sans', sans-serif; }
+.theme-toggle { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--text-secondary); background: var(--surface); cursor: pointer; }
 .theme-toggle:hover { background: var(--surface-soft); }
-.theme-icon { font-size: 15px; line-height: 1; }
+.theme-label { display: none; }
+.theme-icon { font-size: 22px; line-height: 1; }
 .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 360px; text-decoration: none; color: var(--ink); font-family: Manrope, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.5px; }
 .brand-row { display: flex; align-items: center; gap: 10px; }
 .brand-logo { display: block; width: 140px; height: auto; }
@@ -252,7 +253,7 @@ h1 { margin-bottom: 7px; font: 800 32px/1.2 Manrope, sans-serif; letter-spacing:
     .status-badge { padding: 7px 9px; font-size: 10px; }
     .status-badge { font-size: 0; padding: 7px; }
     .topbar-actions { gap: 7px; }
-    .theme-toggle { min-height: 32px; padding: 0 9px; }
+    .theme-toggle { width: 42px; height: 42px; padding: 0; }
     .exam-shell { width: calc(100% - 28px); margin-top: 25px; }
     .exam-layout { grid-template-columns: 1fr; }
     .exam-side { position: static; grid-template-columns: 1fr; }

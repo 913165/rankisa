@@ -7,6 +7,8 @@
 .home-certifications { display: contents; }
 .home-cert-heading { grid-column: 1; grid-row: 1; }
 .home-cert-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1; grid-row: 2; gap: 12px; min-width: 0; }
+.home-cert-view-all { grid-column: 1; grid-row: 3; justify-self: center; margin-top: 14px; color: var(--blue); font-size: 13px; font-weight: 700; text-decoration: none; }
+.home-cert-view-all:hover { text-decoration: underline; }
 .home-main > .auth-card { grid-column: 2; grid-row: 2; }
 .home-main > .login-card { border-color: color-mix(in srgb, var(--blue) 20%, var(--line)); background: color-mix(in srgb, var(--blue) 5%, var(--surface)); }
 :root:not([data-theme='dark']) .home-main > .login-card { border-color: var(--line); background: var(--surface); }
@@ -215,7 +217,7 @@
 @media (max-width: 1180px) {
     .home-layout, .home-main { grid-template-columns: 1fr; }
     .home-certifications { display: block; }
-    .home-cert-heading, .home-cert-list, .home-main > .auth-card { grid-column: auto; grid-row: auto; }
+    .home-cert-heading, .home-cert-list, .home-cert-view-all, .home-main > .auth-card { grid-column: auto; grid-row: auto; }
     .home-cert-list { gap: 12px; }
     .top-nav { position: static; transform: none; }
 }
