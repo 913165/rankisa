@@ -36,12 +36,13 @@ docker compose up -d
 
 ## Outgoing email
 
-Outgoing email uses Gmail SMTP (`smtp.gmail.com`, port `587`, STARTTLS) with `rankisaadmin@gmail.com` as the default sender. Welcome messages are sent on registration, and admins can email passed simulation certificates using a secure view/download link. Set `RANKISA_PUBLIC_BASE_URL` to the public site URL (for example, `https://rankisa.example`) so emailed links work outside the local machine. Add the Gmail App Password to the project-root `.env` file:
+Outgoing email uses Gmail SMTP (`smtp.gmail.com`, port `587`, STARTTLS) with `rankisaadmin@gmail.com` as the default sender. Welcome messages are sent on registration, paid exam invoices are emailed as PDF attachments, and admins can email passed simulation certificates using a secure view/download link. Invoices show the 18% GST-inclusive base price, GST amount, and total; learners can also download or resend an invoice from the dashboard. Set `RANKISA_PUBLIC_BASE_URL` to the public site URL (for example, `https://rankisa.example`) so emailed links work outside the local machine. If registered for GST, set the seller GSTIN using `RANKISA_GSTIN`. Add the Gmail App Password to the project-root `.env` file:
 
 ```properties
 RANKISA_MAIL_USERNAME=rankisaadmin@gmail.com
 RANKISA_MAIL_APP_PASSWORD=your-google-app-password
 RANKISA_PUBLIC_BASE_URL=https://your-public-site.example
+RANKISA_GSTIN=your-gstin-if-applicable
 ```
 
 Create an App Password in the Google Account security settings after enabling 2-Step Verification. Do not use the account's normal password. `.env` is ignored by Git; the application imports it on startup. You can override the sender with `RANKISA_MAIL_FROM` and the SMTP username with `RANKISA_MAIL_USERNAME` environment variables. Application code can send plain-text mail through `EmailService.send(recipient, subject, body)`.

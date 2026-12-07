@@ -2,8 +2,11 @@ package com.example.rankisa.service;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import com.example.rankisa.catalog.CertificationCatalog;
 import tools.jackson.databind.ObjectMapper;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -20,7 +23,8 @@ class QuestionBankServiceTest {
                 "data/questions-caap.json",
                 "data/questions-cahrp.json",
                 "data/questions-caifp.json",
-                "data/questions-caimp.json");
+                "data/questions-caimp.json",
+                "data/questions-caibp.json");
 
         var questions = questionBankService.questions("CAHRP");
         Assertions.assertEquals(60, questions.size());
@@ -45,5 +49,18 @@ class QuestionBankServiceTest {
                 QuestionBankService.Level.INTERMEDIATE, 25L,
                 QuestionBankService.Level.ADVANCED, 15L), marketingQuestions.stream()
                 .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+
+        var bankingQuestions = questionBankService.questions("CAIBP");
+        Assertions.assertEquals(60, bankingQuestions.size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 20L,
+                QuestionBankService.Level.INTERMEDIATE, 25L,
+                QuestionBankService.Level.ADVANCED, 15L), bankingQuestions.stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+
+        var catalog = new CertificationCatalog(999, 1999, 1999, 1999, 1999,
+                1999, 1999, 1999, 1999, 1999);
+        Assertions.assertEquals("Certified AI Banking Professional (CAIBP)", catalog.require("CAIBP").title());
+        Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "caibp-study-guide.pdf")));
     }
 }

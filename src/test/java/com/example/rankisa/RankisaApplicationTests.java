@@ -162,6 +162,43 @@ class RankisaApplicationTests {
     }
 
     @Test
+    void adminCanEmailInvoiceToSomeoneWhoPaidOutsideRankisa() {
+        String recipient = "outside-pay-" + java.util.UUID.randomUUID() + "@example.com";
+        try {
+            var attributes = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+            Assertions.assertEquals("redirect:/admin/invoices",
+                    adminController.issueInvoice("caa", " " + recipient + " ", "Ada", "Lovelace", attributes));
+            Assertions.assertTrue(String.valueOf(attributes.getFlashAttributes().get("invoiceIssueMessage"))
+                    .contains("sent to " + recipient));
+            verify(emailService).sendInvoice(
+                    org.mockito.ArgumentMatchers.eq(recipient),
+                    org.mockito.ArgumentMatchers.eq("Ada Lovelace"),
+                    org.mockito.ArgumentMatchers.argThat(invoice ->
+                            invoice.invoiceNumber().startsWith("RKI-M")
+                                    && invoice.totalAmount().toPlainString().equals("999.00")));
+            Assertions.assertEquals(0, jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM users WHERE username = ?", Integer.class, recipient));
+        } finally {
+            jdbcTemplate.update("DELETE FROM admin_issued_invoices WHERE recipient = ?", recipient);
+        }
+    }
+
+    @Test
+    void invalidInvoiceRequestDoesNotEmailInvoice() {
+        var attributes = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+        Assertions.assertEquals("redirect:/admin/invoices",
+                adminController.issueInvoice("CAA", "not-an-email", "", "Example", attributes));
+        Assertions.assertTrue(attributes.getFlashAttributes().containsKey("invoiceIssueError"));
+        org.mockito.Mockito.verify(emailService, org.mockito.Mockito.never()).sendInvoice(
+                org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.any());
+        Assertions.assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM admin_issued_invoices WHERE recipient = ?",
+                Integer.class, "not-an-email"));
+    }
+
+    @Test
     void loadsAllQuestionsAndExpectedDifficultyDistributionFromJson() {
         var questions = questionBankService.questions();
 

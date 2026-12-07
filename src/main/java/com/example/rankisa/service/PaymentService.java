@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -96,6 +97,17 @@ public class PaymentService {
             throw new IllegalArgumentException("Payment transaction not found.");
         }
         return payment;
+    }
+
+    public Optional<Payment> latestPaidForLearner(String username, String examCode) {
+        String normalizedUsername = username.trim().toLowerCase(Locale.ROOT);
+        String normalizedExamCode = certificationCatalog.require(examCode).code();
+        return paymentRepository.findLatestPaid(normalizedUsername, normalizedExamCode);
+    }
+
+    @Transactional
+    public void markInvoiceEmailSent(String transactionId) {
+        paymentRepository.markInvoiceEmailSent(transactionId, System.currentTimeMillis());
     }
 
     public boolean isMockMode() {

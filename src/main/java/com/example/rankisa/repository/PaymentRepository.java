@@ -26,7 +26,7 @@ public class PaymentRepository {
     public Optional<Payment> findByTransactionId(String transactionId) {
         List<Payment> rows = jdbcTemplate.query(
                 "SELECT id, transaction_id, username, exam_code, amount_rupees, provider, status, "
-                        + "gateway_payment_id, failure_reason, created_at, updated_at "
+                        + "gateway_payment_id, failure_reason, created_at, updated_at, invoice_email_sent_at "
                         + "FROM payments WHERE transaction_id = ?",
                 (resultSet, rowNumber) -> new Payment(
                         resultSet.getLong("id"),
@@ -39,7 +39,8 @@ public class PaymentRepository {
                         resultSet.getString("gateway_payment_id"),
                         resultSet.getString("failure_reason"),
                         resultSet.getLong("created_at"),
-                        resultSet.getLong("updated_at")),
+                        resultSet.getLong("updated_at"),
+                        (Long) resultSet.getObject("invoice_email_sent_at")),
                 transactionId);
         return rows.stream().findFirst();
     }
@@ -47,7 +48,7 @@ public class PaymentRepository {
     public Optional<Payment> findPending(String username, String examCode) {
         List<Payment> rows = jdbcTemplate.query(
                 "SELECT id, transaction_id, username, exam_code, amount_rupees, provider, status, "
-                        + "gateway_payment_id, failure_reason, created_at, updated_at "
+                        + "gateway_payment_id, failure_reason, created_at, updated_at, invoice_email_sent_at "
                         + "FROM payments WHERE username = ? AND exam_code = ? AND status = 'PENDING' "
                         + "ORDER BY created_at DESC, id DESC FETCH FIRST 1 ROW ONLY",
                 (resultSet, rowNumber) -> new Payment(
@@ -61,9 +62,40 @@ public class PaymentRepository {
                         resultSet.getString("gateway_payment_id"),
                         resultSet.getString("failure_reason"),
                         resultSet.getLong("created_at"),
-                        resultSet.getLong("updated_at")),
+                        resultSet.getLong("updated_at"),
+                        (Long) resultSet.getObject("invoice_email_sent_at")),
                 username, examCode);
         return rows.stream().findFirst();
+    }
+
+    public Optional<Payment> findLatestPaid(String username, String examCode) {
+        List<Payment> rows = jdbcTemplate.query(
+                "SELECT id, transaction_id, username, exam_code, amount_rupees, provider, status, "
+                        + "gateway_payment_id, failure_reason, created_at, updated_at, invoice_email_sent_at "
+                        + "FROM payments WHERE username = ? AND exam_code = ? AND status = 'PAID' "
+                        + "ORDER BY updated_at DESC, id DESC FETCH FIRST 1 ROW ONLY",
+                (resultSet, rowNumber) -> new Payment(
+                        resultSet.getLong("id"),
+                        resultSet.getString("transaction_id"),
+                        resultSet.getString("username"),
+                        resultSet.getString("exam_code"),
+                        resultSet.getInt("amount_rupees"),
+                        resultSet.getString("provider"),
+                        resultSet.getString("status"),
+                        resultSet.getString("gateway_payment_id"),
+                        resultSet.getString("failure_reason"),
+                        resultSet.getLong("created_at"),
+                        resultSet.getLong("updated_at"),
+                        (Long) resultSet.getObject("invoice_email_sent_at")),
+                username, examCode);
+        return rows.stream().findFirst();
+    }
+
+    public int markInvoiceEmailSent(String transactionId, long sentAt) {
+        return jdbcTemplate.update(
+                "UPDATE payments SET invoice_email_sent_at = ? "
+                        + "WHERE transaction_id = ? AND status = 'PAID' AND invoice_email_sent_at IS NULL",
+                sentAt, transactionId);
     }
 
     public int markPaid(String transactionId, String gatewayPaymentId, long now) {

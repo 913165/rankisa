@@ -6,6 +6,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
+import org.springframework.core.io.ByteArrayResource;
 import java.nio.charset.StandardCharsets;
 
 @Service
@@ -52,6 +53,38 @@ public class EmailService {
     public void sendIssuedCertificate(String recipient, String recipientName, String certificationTitle,
                                       String certificateUrl, String certificateId) {
         sendCertificateEmail(recipient, recipientName, certificationTitle, certificateUrl, certificateId, false);
+    }
+
+    public void sendInvoice(String recipient, String customerName, InvoiceService.Invoice invoice) {
+        try {
+            var message = mailSender.createMimeMessage();
+            var helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
+            helper.setFrom(senderAddress);
+            helper.setTo(recipient.trim());
+            helper.setSubject("Your RANKISA exam invoice: " + invoice.invoiceNumber());
+            String escapedName = org.springframework.web.util.HtmlUtils.htmlEscape(customerName);
+            String escapedTitle = org.springframework.web.util.HtmlUtils.htmlEscape(invoice.certificationTitle());
+            String text = "Hello " + customerName + ",\n\n"
+                    + "Payment for " + invoice.certificationTitle() + " is confirmed.\n"
+                    + "Invoice: " + invoice.invoiceNumber() + "\n"
+                    + "Actual Exam Price (Base Price): INR " + invoice.taxableAmount().toPlainString() + "\n"
+                    + "GST (18%): INR " + invoice.gstAmount().toPlainString() + "\n"
+                    + "Total Price (Including GST): INR " + invoice.totalAmount().toPlainString() + "\n\n"
+                    + "The invoice is attached to this email.\n\nRegards,\nRANKISA Admin";
+            String html = "<p>Hello " + escapedName + ",</p><p>Payment for "
+                    + escapedTitle + " is confirmed. Your invoice is attached.</p>"
+                    + "<p><strong>Invoice:</strong> "
+                    + org.springframework.web.util.HtmlUtils.htmlEscape(invoice.invoiceNumber()) + "<br>"
+                    + "Actual Exam Price (Base Price): INR " + invoice.taxableAmount().toPlainString() + "<br>"
+                    + "GST (18%): INR " + invoice.gstAmount().toPlainString() + "<br>"
+                    + "<strong>Total Price (Including GST): INR " + invoice.totalAmount().toPlainString()
+                    + "</strong></p><p>Regards,<br>RANKISA Admin</p>";
+            helper.setText(text, html);
+            helper.addAttachment(invoice.invoiceNumber() + ".pdf", new ByteArrayResource(invoice.pdfBytes()));
+            mailSender.send(message);
+        } catch (jakarta.mail.MessagingException exception) {
+            throw new MailPreparationException("Could not prepare the invoice email.", exception);
+        }
     }
 
     private void sendCertificateEmail(String recipient, String recipientName, String certificationTitle,

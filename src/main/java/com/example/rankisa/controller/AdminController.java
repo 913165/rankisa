@@ -7,7 +7,9 @@ import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
+import com.example.rankisa.service.InvoiceService;
 import com.example.rankisa.service.UserAccountService;
+import com.example.rankisa.service.SiteHitService;
 import org.springframework.mail.MailException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -37,6 +39,8 @@ public class AdminController {
     private final CertificateLinkService certificateLinkService;
     private final AdminIssuedCertificateService adminIssuedCertificateService;
     private final CertificationCatalog certificationCatalog;
+    private final SiteHitService siteHitService;
+    private final InvoiceService invoiceService;
     private final String publicBaseUrl;
 
     public AdminController(JdbcTemplate jdbcTemplate, ExamSimulationService simulationService,
@@ -46,6 +50,8 @@ public class AdminController {
                            CertificateLinkService certificateLinkService,
                            AdminIssuedCertificateService adminIssuedCertificateService,
                            CertificationCatalog certificationCatalog,
+                           SiteHitService siteHitService,
+                           InvoiceService invoiceService,
                            @Value("${rankisa.public-base-url:http://localhost:8080}") String publicBaseUrl) {
         this.jdbcTemplate = jdbcTemplate;
         this.simulationService = simulationService;
@@ -56,6 +62,8 @@ public class AdminController {
         this.certificateLinkService = certificateLinkService;
         this.adminIssuedCertificateService = adminIssuedCertificateService;
         this.certificationCatalog = certificationCatalog;
+        this.siteHitService = siteHitService;
+        this.invoiceService = invoiceService;
         this.publicBaseUrl = publicBaseUrl.trim().replaceAll("/+$", "");
     }
 
@@ -67,6 +75,10 @@ public class AdminController {
         model.addAttribute("adminCount", jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM users u JOIN authorities a ON u.username = a.username WHERE a.authority = 'ROLE_ADMIN'",
                 Integer.class));
+        model.addAttribute("certificationCount", certificationCatalog.all().size());
+        SiteHitService.HitCounts siteHits = siteHitService.counts();
+        model.addAttribute("siteHitCount", siteHits.total());
+        model.addAttribute("siteHitsLast48Hours", siteHits.last48Hours());
         model.addAttribute("activeSection", "dashboard");
         return "admin";
     }
@@ -126,6 +138,69 @@ public class AdminController {
                     "Could not send the certificate email. Check the mail configuration and try again.");
         }
         return "redirect:/admin/certificates";
+    }
+
+    @GetMapping("/invoices")
+    public String issueInvoicePage(Model model) {
+        model.addAttribute("certifications", certificationCatalog.all());
+        model.addAttribute("activeSection", "invoices");
+        return "admin-invoices";
+    }
+
+    @PostMapping("/invoices")
+    public String issueInvoice(@RequestParam String examCode, @RequestParam String recipient,
+                               @RequestParam String firstName, @RequestParam String lastName,
+                               RedirectAttributes redirectAttributes) {
+        String normalizedRecipient = recipient.trim().toLowerCase(java.util.Locale.ROOT);
+        String normalizedFirstName = firstName.trim();
+        String normalizedLastName = lastName.trim();
+        if (normalizedRecipient.length() > 254
+                || !normalizedRecipient.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+                || normalizedFirstName.isBlank() || normalizedFirstName.length() > 80
+                || normalizedLastName.isBlank() || normalizedLastName.length() > 80) {
+            redirectAttributes.addFlashAttribute("invoiceIssueError",
+                    "Enter a valid email address and first and last names (up to 80 characters each).");
+            return "redirect:/admin/invoices";
+        }
+
+        CertificationCatalog.Certification certification;
+        try {
+            certification = certificationCatalog.require(examCode.trim().toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("invoiceIssueError", "Select a valid certification.");
+            return "redirect:/admin/invoices";
+        }
+
+        if (certification.feeRupees() <= 0) {
+            redirectAttributes.addFlashAttribute("invoiceIssueError", "This certification has no fee to invoice.");
+            return "redirect:/admin/invoices";
+        }
+
+        long issuedAt = System.currentTimeMillis();
+        String pendingNumber = "TMP-" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+        Long invoiceId = jdbcTemplate.queryForObject(
+                "INSERT INTO admin_issued_invoices (invoice_number, exam_code, recipient, first_name, last_name, "
+                        + "amount_rupees, created_at) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id",
+                Long.class, pendingNumber, certification.code(), normalizedRecipient, normalizedFirstName,
+                normalizedLastName, certification.feeRupees(), issuedAt);
+        String invoiceNumber = "RKI-M" + String.format(java.util.Locale.ROOT, "%08d", invoiceId);
+        jdbcTemplate.update("UPDATE admin_issued_invoices SET invoice_number = ? WHERE id = ?",
+                invoiceNumber, invoiceId);
+
+        try {
+            String customerName = normalizedFirstName + " " + normalizedLastName;
+            InvoiceService.Invoice invoice = invoiceService.createIssued(invoiceNumber, issuedAt, customerName,
+                    normalizedRecipient, certification.title(), "External payment", certification.feeRupees());
+            emailService.sendInvoice(normalizedRecipient, customerName, invoice);
+            redirectAttributes.addFlashAttribute("invoiceIssueMessage",
+                    "Invoice " + invoice.invoiceNumber() + " sent to " + normalizedRecipient + ".");
+        } catch (MailException | EmailService.MailPreparationException
+                 | InvoiceService.InvoiceGenerationException exception) {
+            jdbcTemplate.update("DELETE FROM admin_issued_invoices WHERE id = ?", invoiceId);
+            redirectAttributes.addFlashAttribute("invoiceIssueError",
+                    "Could not send the invoice email. Check the mail configuration and try again.");
+        }
+        return "redirect:/admin/invoices";
     }
 
     @GetMapping("/users")

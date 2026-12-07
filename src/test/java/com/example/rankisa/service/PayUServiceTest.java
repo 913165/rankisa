@@ -37,7 +37,7 @@ class PayUServiceTest {
     @Test
     void validatesCallbackSignatureAndCheckoutIdentityBeforeAcceptingFailure() {
         Payment payment = new Payment(1, TRANSACTION_ID, EMAIL, "CAA", 1999,
-                "PAYU", "PENDING", null, null, 1, 1);
+                "PAYU", "PENDING", null, null, 1, 1, null);
         Map<String, String> fields = new HashMap<>(Map.of(
                 "key", KEY,
                 "txnid", TRANSACTION_ID,

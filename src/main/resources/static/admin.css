@@ -23,7 +23,7 @@
 .admin-welcome h2 { margin: 10px 0 5px; color: #202b49; font: 750 22px Manrope, sans-serif; }
 .admin-welcome p { max-width: 540px; margin: 0; color: #66728d; font-size: 12px; line-height: 1.6; }
 .welcome-art { position: absolute; right: 45px; color: rgb(66 99 235 / 10%); font-size: 130px; line-height: 1; }
-.admin-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 19px 0; }
+.admin-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin: 19px 0; }
 .admin-stat-card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 11px; row-gap: 6px; min-height: 125px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .stat-icon { display: grid; grid-row: 1 / 3; width: 37px; height: 37px; place-items: center; border-radius: 11px; font-size: 16px; }
 .stat-icon-blue { color: #4862d5; background: #edf0ff; }

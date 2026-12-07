@@ -18,11 +18,13 @@ public class CertificationCatalog {
             @Value("${rankisa.exam.caap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int accountingProfessionalFeeRupees,
             @Value("${rankisa.exam.cahrp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int hrProfessionalFeeRupees,
             @Value("${rankisa.exam.caifp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int financeProfessionalFeeRupees,
-            @Value("${rankisa.exam.caimp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int marketingProfessionalFeeRupees) {
+            @Value("${rankisa.exam.caimp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int marketingProfessionalFeeRupees,
+            @Value("${rankisa.exam.caibp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int bankingProfessionalFeeRupees) {
         if (associateFeeRupees < 0 || professionalFeeRupees < 0 || architectFeeRupees < 0
                 || generativeAiSpecialistFeeRupees < 0 || agenticAiSpecialistFeeRupees < 0
                 || accountingProfessionalFeeRupees < 0 || hrProfessionalFeeRupees < 0
-                || financeProfessionalFeeRupees < 0 || marketingProfessionalFeeRupees < 0) {
+                || financeProfessionalFeeRupees < 0 || marketingProfessionalFeeRupees < 0
+                || bankingProfessionalFeeRupees < 0) {
             throw new IllegalArgumentException("Certification fees cannot be negative.");
         }
         this.certifications = List.of(
@@ -116,7 +118,21 @@ public class CertificationCatalog {
                                 "AI for email, social media, and customer engagement",
                                 "Experimentation, measurement, and marketing performance",
                                 "Ethics, privacy, regulation, brand safety, and AI adoption"),
-                        60, 90, 70, marketingProfessionalFeeRupees));
+                        60, 90, 70, marketingProfessionalFeeRupees),
+                new Certification("CAIBP", "Certified AI Banking Professional (CAIBP)", "PROFESSIONAL LEVEL",
+                        "Apply AI across banking customer service, credit, fraud prevention, risk, compliance, and operations.",
+                        List.of(
+                                "AI foundations for banking",
+                                "Generative AI and prompting for banking",
+                                "AI in customer service and digital banking",
+                                "AI in credit, lending, and underwriting",
+                                "AI in fraud, payments, and financial crime",
+                                "AI in risk management and treasury",
+                                "AI in compliance, KYC, and regulatory reporting",
+                                "AI in operations and process automation",
+                                "Data, privacy, security, and model governance",
+                                "AI adoption, agents, and the future banking role"),
+                        60, 90, 70, bankingProfessionalFeeRupees));
     }
 
     public List<Certification> all() {

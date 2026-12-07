@@ -34,6 +34,7 @@ rankisa:
       merchant-salt: "${PAYU_MERCHANT_SALT:}"
   mail:
     from: "${RANKISA_MAIL_FROM:${spring.mail.username}}"
+  gstin: "${RANKISA_GSTIN:}"
   public-base-url: "${RANKISA_PUBLIC_BASE_URL:http://localhost:8080}"
   admin:
     email: "${RANKISA_ADMIN_EMAIL:}"
@@ -62,3 +63,5 @@ rankisa:
       fee-rupees: "${RANKISA_CAIFP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
     caimp:
       fee-rupees: "${RANKISA_CAIMP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    caibp:
+      fee-rupees: "${RANKISA_CAIBP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"

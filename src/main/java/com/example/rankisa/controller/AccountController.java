@@ -5,6 +5,7 @@ import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.EmailService;
+import com.example.rankisa.service.PaymentService;
 import com.example.rankisa.service.QuestionBankService;
 import com.example.rankisa.service.UserAccountService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -47,12 +48,13 @@ public class AccountController {
     private final CertificationCatalog catalog;
     private final QuestionBankService questionBankService;
     private final EmailService emailService;
+    private final PaymentService paymentService;
 
     public AccountController(UserAccountService userAccountService, JdbcTemplate jdbcTemplate,
                              ExamSimulationService simulationService, ExamAccessService examAccessService,
                              ExamAttemptService examAttemptService,
                              CertificationCatalog catalog, QuestionBankService questionBankService,
-                             EmailService emailService) {
+                             EmailService emailService, PaymentService paymentService) {
         this.userAccountService = userAccountService;
         this.jdbcTemplate = jdbcTemplate;
         this.simulationService = simulationService;
@@ -61,6 +63,7 @@ public class AccountController {
         this.catalog = catalog;
         this.questionBankService = questionBankService;
         this.emailService = emailService;
+        this.paymentService = paymentService;
     }
 
     @ModelAttribute("certifications")
@@ -247,6 +250,10 @@ public class AccountController {
             int questionCount = questionBankService.questions(certification.code()).size();
             ExamAttemptService.AttemptStatus attempts =
                     examAttemptService.status(authentication.getName(), certification.code());
+            var paidPayment = paymentService.latestPaidForLearner(authentication.getName(), certification.code())
+                    .orElse(null);
+            String invoiceTransactionId = paidPayment == null ? null : paidPayment.transactionId();
+            boolean invoiceEmailSent = paidPayment != null && paidPayment.invoiceEmailSentAt() != null;
             exams.add(new LearnerExam(
                     certification.code(),
                     certification.title(),
@@ -264,7 +271,9 @@ public class AccountController {
                     attempts.attemptsRemaining(),
                     attempts.passed(),
                     access.discountCode(),
-                    access.discountPercent()));
+                    access.discountPercent(),
+                    invoiceTransactionId,
+                    invoiceEmailSent));
         }
         model.addAttribute("exams", exams);
         return "dashboard";
@@ -273,6 +282,7 @@ public class AccountController {
     public record LearnerExam(String code, String title, String levelLabel, String summary, int questionCount,
                               int durationMinutes, int passPercent, int passingScore, int amountDue, boolean unlocked,
                               boolean inProgress, boolean submitted, int attemptsUsed,
-                              int attemptsRemaining, boolean passed, String discountCode, Integer discountPercent) {
+                              int attemptsRemaining, boolean passed, String discountCode, Integer discountPercent,
+                              String invoiceTransactionId, boolean invoiceEmailSent) {
     }
 }

@@ -37,11 +37,13 @@
 .auth-path-items small { color: var(--muted); font-size: 10px; line-height: 1.35; }
 .home-certifications h2 { margin: 0 0 14px; font: 750 26px Manrope, sans-serif; letter-spacing: -.4px; }
 .home-cert { display: grid; gap: 10px; margin-top: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.home-cert h3 { margin: 0 0 6px; font: 750 16px Manrope, sans-serif; letter-spacing: -.2px; }
+.home-cert h3 { min-height: 2.5em; margin: 0 0 6px; font: 750 16px/1.25 Manrope, sans-serif; letter-spacing: -.2px; }
 .home-cert .eyebrow { margin-bottom: 6px; }
-.home-cert p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.home-cert p:not(.eyebrow) { min-height: 4.65em; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .home-cert dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 0; }
 .home-cert dl div { display: grid; gap: 2px; }
+.home-cert-fee { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; color: var(--text-subtle); font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+.home-cert-fee strong { color: var(--ink); font: 700 14px Manrope, sans-serif; letter-spacing: 0; }
 .home-cert dt { color: var(--text-subtle); font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
 .home-cert dd { margin: 0; color: var(--ink); font: 700 14px Manrope, sans-serif; }
 .home-cert a { justify-self: start; color: var(--blue); font-size: 13px; font-weight: 700; text-decoration: none; }

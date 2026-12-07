@@ -62,7 +62,8 @@ public class QuestionBankService {
                                @Value("${rankisa.questions.caap-file:data/questions-caap.json}") String accountingProfessionalBankPath,
                                @Value("${rankisa.questions.cahrp-file:data/questions-cahrp.json}") String hrProfessionalBankPath,
                                @Value("${rankisa.questions.caifp-file:data/questions-caifp.json}") String financeProfessionalBankPath,
-                               @Value("${rankisa.questions.caimp-file:data/questions-caimp.json}") String marketingProfessionalBankPath) {
+                               @Value("${rankisa.questions.caimp-file:data/questions-caimp.json}") String marketingProfessionalBankPath,
+                               @Value("${rankisa.questions.caibp-file:data/questions-caibp.json}") String bankingProfessionalBankPath) {
         this.questionsByExam = Map.of(
                 "CAA", readBank(objectMapper, Path.of(associateBankPath), 60, ASSOCIATE_LEVEL_COUNTS),
                 "CAP", readBank(objectMapper, Path.of(professionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS),
@@ -75,7 +76,9 @@ public class QuestionBankService {
                 "CAIFP", readBank(objectMapper, Path.of(financeProfessionalBankPath), 60,
                         FINANCE_PROFESSIONAL_LEVEL_COUNTS),
                 "CAIMP", readBank(objectMapper, Path.of(marketingProfessionalBankPath), 60,
-                        MARKETING_PROFESSIONAL_LEVEL_COUNTS));
+                        MARKETING_PROFESSIONAL_LEVEL_COUNTS),
+                "CAIBP", readBank(objectMapper, Path.of(bankingProfessionalBankPath), 60,
+                        PROFESSIONAL_LEVEL_COUNTS));
     }
 
     public List<Question> questions() {
