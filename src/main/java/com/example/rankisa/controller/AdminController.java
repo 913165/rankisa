@@ -2,6 +2,7 @@ package com.example.rankisa.controller;
 
 import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.CertificateLinkService;
+import com.example.rankisa.service.AdminIssuedCertificateService;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
@@ -34,6 +35,7 @@ public class AdminController {
     private final EmailService emailService;
     private final UserAccountService userAccountService;
     private final CertificateLinkService certificateLinkService;
+    private final AdminIssuedCertificateService adminIssuedCertificateService;
     private final CertificationCatalog certificationCatalog;
     private final String publicBaseUrl;
 
@@ -42,6 +44,7 @@ public class AdminController {
                            EmailService emailService,
                            UserAccountService userAccountService,
                            CertificateLinkService certificateLinkService,
+                           AdminIssuedCertificateService adminIssuedCertificateService,
                            CertificationCatalog certificationCatalog,
                            @Value("${rankisa.public-base-url:http://localhost:8080}") String publicBaseUrl) {
         this.jdbcTemplate = jdbcTemplate;
@@ -51,6 +54,7 @@ public class AdminController {
         this.emailService = emailService;
         this.userAccountService = userAccountService;
         this.certificateLinkService = certificateLinkService;
+        this.adminIssuedCertificateService = adminIssuedCertificateService;
         this.certificationCatalog = certificationCatalog;
         this.publicBaseUrl = publicBaseUrl.trim().replaceAll("/+$", "");
     }
@@ -65,6 +69,63 @@ public class AdminController {
                 Integer.class));
         model.addAttribute("activeSection", "dashboard");
         return "admin";
+    }
+
+    @GetMapping("/certificates")
+    public String issueCertificatePage(Model model) {
+        model.addAttribute("certifications", certificationCatalog.all());
+        model.addAttribute("activeSection", "certificates");
+        model.addAttribute("certificateEnvironment", "prod");
+        return "admin-certificates";
+    }
+
+    @PostMapping("/certificates")
+    public String issueCertificate(@RequestParam String examCode, @RequestParam String recipient,
+                                   @RequestParam String firstName, @RequestParam String lastName,
+                                   @RequestParam String certificateEnvironment,
+                                   RedirectAttributes redirectAttributes) {
+        String normalizedRecipient = recipient.trim().toLowerCase(java.util.Locale.ROOT);
+        String normalizedFirstName = firstName.trim();
+        String normalizedLastName = lastName.trim();
+        String normalizedEnvironment = certificateEnvironment.trim().toLowerCase(java.util.Locale.ROOT);
+        if (!normalizedEnvironment.matches("local|prod")) {
+            redirectAttributes.addFlashAttribute("certificateIssueError", "Select Local or Production.");
+            return "redirect:/admin/certificates";
+        }
+        if (normalizedRecipient.length() > 254
+                || !normalizedRecipient.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+                || normalizedFirstName.isBlank() || normalizedFirstName.length() > 80
+                || normalizedLastName.isBlank() || normalizedLastName.length() > 80) {
+            redirectAttributes.addFlashAttribute("certificateIssueError",
+                    "Enter a valid email address and first and last names (up to 80 characters each).");
+            return "redirect:/admin/certificates";
+        }
+
+        CertificationCatalog.Certification certification;
+        try {
+            certification = certificationCatalog.require(examCode.trim().toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("certificateIssueError", "Select a valid certification.");
+            return "redirect:/admin/certificates";
+        }
+
+        var issued = adminIssuedCertificateService.issue(certification.code(), normalizedRecipient,
+                normalizedFirstName, normalizedLastName);
+        String certificateBaseUrl = "local".equals(normalizedEnvironment)
+                ? "http://localhost:8080"
+                : publicBaseUrl;
+        String certificateUrl = certificateBaseUrl + "/certificates/" + issued.token();
+        try {
+            emailService.sendIssuedCertificate(normalizedRecipient, issued.fullName(),
+                    certification.title(), certificateUrl, issued.certificateId());
+            redirectAttributes.addFlashAttribute("certificateIssueMessage",
+                    "Certificate " + issued.certificateId() + " sent to " + normalizedRecipient + ".");
+        } catch (MailException | EmailService.MailPreparationException exception) {
+            adminIssuedCertificateService.revoke(issued.token());
+            redirectAttributes.addFlashAttribute("certificateIssueError",
+                    "Could not send the certificate email. Check the mail configuration and try again.");
+        }
+        return "redirect:/admin/certificates";
     }
 
     @GetMapping("/users")

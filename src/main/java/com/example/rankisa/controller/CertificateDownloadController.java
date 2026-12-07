@@ -3,6 +3,7 @@ package com.example.rankisa.controller;
 import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.CertificateLinkService;
 import com.example.rankisa.service.CertificateTemplateService;
+import com.example.rankisa.service.AdminIssuedCertificateService;
 import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.UserAccountService;
 import org.springframework.http.HttpHeaders;
@@ -17,17 +18,20 @@ import java.nio.charset.StandardCharsets;
 @Controller
 public class CertificateDownloadController {
     private final CertificateLinkService certificateLinkService;
+    private final AdminIssuedCertificateService adminIssuedCertificateService;
     private final ExamSimulationService simulationService;
     private final CertificateTemplateService certificateTemplateService;
     private final UserAccountService userAccountService;
     private final CertificationCatalog certificationCatalog;
 
     public CertificateDownloadController(CertificateLinkService certificateLinkService,
+                                         AdminIssuedCertificateService adminIssuedCertificateService,
                                          ExamSimulationService simulationService,
                                          CertificateTemplateService certificateTemplateService,
                                          UserAccountService userAccountService,
                                          CertificationCatalog certificationCatalog) {
         this.certificateLinkService = certificateLinkService;
+        this.adminIssuedCertificateService = adminIssuedCertificateService;
         this.simulationService = simulationService;
         this.certificateTemplateService = certificateTemplateService;
         this.userAccountService = userAccountService;
@@ -38,7 +42,19 @@ public class CertificateDownloadController {
     public ResponseEntity<String> downloadCertificate(@PathVariable String token) {
         var simulationId = certificateLinkService.findSimulationId(token);
         if (simulationId.isEmpty()) {
-            return ResponseEntity.notFound().build();
+            var issuedCertificate = adminIssuedCertificateService.findByToken(token);
+            if (issuedCertificate.isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
+            var issued = issuedCertificate.get();
+            var certification = certificationCatalog.require(issued.examCode());
+            String certificate = certificateTemplateService.render(
+                    issued.fullName(), certification.title(), issued.certificateId());
+            return ResponseEntity.ok()
+                    .contentType(new MediaType("text", "html", StandardCharsets.UTF_8))
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"rankisa-"
+                            + certification.code().toLowerCase(java.util.Locale.ROOT) + "-certificate.html\"")
+                    .body(certificate);
         }
         var simulation = simulationService.findById(simulationId.getAsLong());
         if (simulation.isEmpty() || !"COMPLETED".equals(simulation.get().status())

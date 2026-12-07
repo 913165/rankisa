@@ -61,6 +61,18 @@ CREATE TABLE IF NOT EXISTS certificate_download_links (
 CREATE INDEX IF NOT EXISTS ix_certificate_download_links_simulation
     ON certificate_download_links(simulation_id);
 
+CREATE TABLE IF NOT EXISTS admin_issued_certificates (
+    token_hash CHAR(64) NOT NULL PRIMARY KEY,
+    certificate_id VARCHAR(100) NOT NULL UNIQUE,
+    exam_code VARCHAR(20) NOT NULL,
+    recipient VARCHAR(254) NOT NULL,
+    first_name VARCHAR(80) NOT NULL,
+    last_name VARCHAR(80) NOT NULL,
+    created_at BIGINT NOT NULL,
+    CONSTRAINT ck_admin_issued_certificates_code
+        CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP', 'CAHRP', 'CAIFP', 'CAIMP'))
+);
+
 CREATE TABLE IF NOT EXISTS exam_attempts (
     username VARCHAR(254) NOT NULL,
     exam_code VARCHAR(20) NOT NULL,

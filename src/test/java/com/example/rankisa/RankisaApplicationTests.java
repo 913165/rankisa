@@ -6,6 +6,7 @@ import com.example.rankisa.controller.AdminController;
 import com.example.rankisa.controller.CertificateDownloadController;
 import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.CertificateTemplateService;
+import com.example.rankisa.service.AdminIssuedCertificateService;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
@@ -97,6 +98,9 @@ class RankisaApplicationTests {
     private CertificateDownloadController certificateDownloadController;
 
     @Autowired
+    private AdminIssuedCertificateService adminIssuedCertificateService;
+
+    @Autowired
     private CertificateTemplateService certificateTemplateService;
 
     @Autowired
@@ -107,11 +111,54 @@ class RankisaApplicationTests {
 
     @MockitoBean
     private EmailService emailService;
+    private String issuedCertificateTestEmail;
 
     @AfterEach
     void clearTestLearnerName() {
         jdbcTemplate.update("UPDATE users SET first_name = '', last_name = '' WHERE username = ?",
                 "datatest@rankisa.in");
+        if (issuedCertificateTestEmail != null) {
+            jdbcTemplate.update("DELETE FROM admin_issued_certificates WHERE recipient = ?", issuedCertificateTestEmail);
+            issuedCertificateTestEmail = null;
+        }
+    }
+
+    @Test
+    void adminCanIssueCertificateAndRecipientCanDownloadIt() {
+        issuedCertificateTestEmail = "manual-cert-" + java.util.UUID.randomUUID() + "@example.com";
+        var attributes = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+        Assertions.assertEquals("redirect:/admin/certificates",
+                adminController.issueCertificate("CAA", " " + issuedCertificateTestEmail + " ",
+                        "Taylor", "Example", "local", attributes));
+        Assertions.assertTrue(attributes.getFlashAttributes().containsKey("certificateIssueMessage"));
+
+        var certificateUrl = org.mockito.ArgumentCaptor.forClass(String.class);
+        verify(emailService).sendIssuedCertificate(
+                org.mockito.ArgumentMatchers.eq(issuedCertificateTestEmail),
+                org.mockito.ArgumentMatchers.eq("Taylor Example"),
+                org.mockito.ArgumentMatchers.eq(certificationCatalog.require("CAA").title()),
+                certificateUrl.capture(),
+                org.mockito.ArgumentMatchers.startsWith("RKS-CAA-"));
+        Assertions.assertTrue(certificateUrl.getValue().startsWith("http://localhost:8080/certificates/"));
+
+        String token = certificateUrl.getValue().substring(certificateUrl.getValue().lastIndexOf('/') + 1);
+        var response = certificateDownloadController.downloadCertificate(token);
+        Assertions.assertEquals(HttpStatus.OK, response.getStatusCode());
+        Assertions.assertTrue(response.getBody().contains("Taylor Example"));
+        Assertions.assertTrue(response.getBody().contains("RKS-CAA-"));
+        adminIssuedCertificateService.revoke(token);
+    }
+
+    @Test
+    void invalidManualCertificateRequestDoesNotCreateOrEmailCertificate() {
+        var attributes = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+        Assertions.assertEquals("redirect:/admin/certificates",
+                adminController.issueCertificate("UNKNOWN", "not-an-email", "", "Example", "local", attributes));
+        Assertions.assertTrue(attributes.getFlashAttributes().containsKey("certificateIssueError"));
+        org.mockito.Mockito.verifyNoInteractions(emailService);
+        Assertions.assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM admin_issued_certificates WHERE recipient = ?",
+                Integer.class, "not-an-email"));
     }
 
     @Test

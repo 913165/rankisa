@@ -77,6 +77,11 @@
 .discount-create-form label { display: grid; gap: 6px; color: var(--text-secondary); font-size: 12px; font-weight: 600; }
 .discount-create-form input { height: 40px; min-width: 160px; padding: 0 10px; border: 1px solid var(--border-control); border-radius: 8px; color: var(--ink); background: var(--surface); font: 13px 'DM Sans', sans-serif; }
 .discount-create-form input:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 15%, transparent); }
+.certificate-issue-form { display: grid; max-width: 720px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.certificate-issue-form label { display: grid; gap: 6px; color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.certificate-issue-form input, .certificate-issue-form select { width: 100%; height: 42px; padding: 0 11px; border: 1px solid var(--border-control); border-radius: 8px; color: var(--ink); background: var(--surface); font: 13px 'DM Sans', sans-serif; }
+.certificate-issue-form input:focus, .certificate-issue-form select:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 15%, transparent); }
+.certificate-issue-form .button { justify-self: start; }
 .discount-code-table th:nth-child(1), .discount-code-table td:nth-child(1) { width: 24%; }
 .discount-code-table th:nth-child(2), .discount-code-table td:nth-child(2) { width: 16%; }
 .discount-code-table th:nth-child(3), .discount-code-table td:nth-child(3) { width: 22%; }
@@ -199,6 +204,7 @@
     .admin-stat-card { min-height: 91px; }
     .admin-panel { padding: 15px; }
     .account-table { min-width: 940px; }
+    .certificate-issue-form { grid-template-columns: minmax(0, 1fr); }
     .account-table th, .account-table td { padding: 10px 7px; }
     .exam-review-layout { grid-template-columns: minmax(0, 1fr); }
     .exam-overview-panel { position: static; grid-row: 1; }
