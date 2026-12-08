@@ -1,8 +1,10 @@
 package com.example.rankisa.config;
 
+import com.example.rankisa.service.SiteHitOrigin;
 import com.example.rankisa.service.SiteHitService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
@@ -26,9 +28,15 @@ public class SiteHitTrackingConfiguration implements WebMvcConfigurer {
     @Component
     static class SitePageHitInterceptor implements HandlerInterceptor {
         private final SiteHitService siteHitService;
+        private final java.util.List<String> localAddresses;
 
-        SitePageHitInterceptor(SiteHitService siteHitService) {
+        SitePageHitInterceptor(SiteHitService siteHitService,
+                               @Value("${rankisa.site-hits.local-addresses:}") String localAddresses) {
             this.siteHitService = siteHitService;
+            this.localAddresses = java.util.Arrays.stream(localAddresses.split(","))
+                    .map(String::trim)
+                    .filter(address -> !address.isEmpty())
+                    .toList();
         }
 
         @Override
@@ -44,7 +52,7 @@ public class SiteHitTrackingConfiguration implements WebMvcConfigurer {
             if (path.equals("/admin") || path.startsWith("/admin/") || path.equals("/error")) {
                 return;
             }
-            siteHitService.recordHit();
+            siteHitService.recordHit(SiteHitOrigin.isLocal(request, localAddresses));
         }
     }
 }

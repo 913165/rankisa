@@ -12,18 +12,24 @@ public class SiteHitService {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public void recordHit() {
-        jdbcTemplate.update("INSERT INTO site_page_hits (hit_at) VALUES (?)", System.currentTimeMillis());
+    public void recordHit(boolean local) {
+        jdbcTemplate.update("INSERT INTO site_page_hits (hit_at, local) VALUES (?, ?)",
+                System.currentTimeMillis(), local);
     }
 
     public HitCounts counts() {
-        long now = System.currentTimeMillis();
-        Long total = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM site_page_hits", Long.class);
-        Long recent = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM site_page_hits WHERE hit_at >= ?", Long.class, now - LAST_48_HOURS_MILLIS);
-        return new HitCounts(total == null ? 0 : total, recent == null ? 0 : recent);
+        long since = System.currentTimeMillis() - LAST_48_HOURS_MILLIS;
+        return jdbcTemplate.queryForObject(
+                "SELECT "
+                        + "COUNT(*) FILTER (WHERE local = FALSE), "
+                        + "COUNT(*) FILTER (WHERE local = FALSE AND hit_at >= ?), "
+                        + "COUNT(*) FILTER (WHERE local = TRUE) "
+                        + "FROM site_page_hits",
+                (resultSet, rowNumber) -> new HitCounts(
+                        resultSet.getLong(1), resultSet.getLong(2), resultSet.getLong(3)),
+                since);
     }
 
-    public record HitCounts(long total, long last48Hours) {
+    public record HitCounts(long external, long externalLast48Hours, long local) {
     }
 }

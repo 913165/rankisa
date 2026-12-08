@@ -41,7 +41,7 @@
             <p class="exam-access-lead">Pay securely to unlock this certification exam, or enter a discount code.</p>
             <div class="notice notice-error" role="alert" th:if="${param.paymentRequired != null and param.paymentRequired[0] == exam.code()}">Pay the exam fee or apply a discount code before starting.</div>
             <div class="notice notice-error" role="alert" th:if="${param.paymentFailed != null and param.paymentFailed[0] == exam.code()}">Payment was not completed. You can try again.</div>
-            <div class="exam-access-price"><span>Amount due</span><strong th:text="'₹' + ${#numbers.formatInteger(exam.amountDue(), 1, 'COMMA')}">₹999</strong><small th:if="${exam.discountCode() != null}" th:text="${exam.discountCode()} + ' · ' + ${exam.discountPercent()} + '% off'">SAVE50 · 50% off</small></div>
+            <div class="exam-access-price"><span>Amount due</span><strong th:text="'₹' + ${#numbers.formatInteger(exam.amountDue(), 1, 'COMMA')}">₹1,999</strong><small th:if="${exam.discountCode() != null}" th:text="${exam.discountCode()} + ' · ' + ${exam.discountPercent()} + '% off'">SAVE50 · 50% off</small></div>
             <div class="exam-access-actions">
                 <form method="post" th:action="@{/exam/access/code}">
                     <input type="hidden" name="examCode" th:value="${exam.code()}">

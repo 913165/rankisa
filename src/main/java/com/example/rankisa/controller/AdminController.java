@@ -77,8 +77,9 @@ public class AdminController {
                 Integer.class));
         model.addAttribute("certificationCount", certificationCatalog.all().size());
         SiteHitService.HitCounts siteHits = siteHitService.counts();
-        model.addAttribute("siteHitCount", siteHits.total());
-        model.addAttribute("siteHitsLast48Hours", siteHits.last48Hours());
+        model.addAttribute("siteHitCount", siteHits.external());
+        model.addAttribute("siteHitsLast48Hours", siteHits.externalLast48Hours());
+        model.addAttribute("localSiteHitCount", siteHits.local());
         model.addAttribute("activeSection", "dashboard");
         return "admin";
     }

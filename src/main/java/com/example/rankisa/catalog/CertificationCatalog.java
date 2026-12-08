@@ -10,7 +10,7 @@ public class CertificationCatalog {
     private final List<Certification> certifications;
 
     public CertificationCatalog(
-            @Value("${rankisa.exam.caa.fee-rupees:999}") int associateFeeRupees,
+            @Value("${rankisa.exam.caa.fee-rupees:1999}") int associateFeeRupees,
             @Value("${rankisa.exam.cap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int professionalFeeRupees,
             @Value("${rankisa.exam.caia.fee-rupees:1999}") int architectFeeRupees,
             @Value("${rankisa.exam.cgas.fee-rupees:1999}") int generativeAiSpecialistFeeRupees,

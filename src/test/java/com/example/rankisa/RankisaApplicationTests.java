@@ -175,7 +175,7 @@ class RankisaApplicationTests {
                     org.mockito.ArgumentMatchers.eq("Ada Lovelace"),
                     org.mockito.ArgumentMatchers.argThat(invoice ->
                             invoice.invoiceNumber().startsWith("RKI-M")
-                                    && invoice.totalAmount().toPlainString().equals("999.00")));
+                                    && invoice.totalAmount().toPlainString().equals("1999.00")));
             Assertions.assertEquals(0, jdbcTemplate.queryForObject(
                     "SELECT COUNT(*) FROM users WHERE username = ?", Integer.class, recipient));
         } finally {
@@ -244,7 +244,7 @@ class RankisaApplicationTests {
         var certification = certificationCatalog.require("CGAS");
 
         Assertions.assertEquals("Certified Generative AI Specialist (CGAS)", certification.title());
-        Assertions.assertEquals(999, certification.feeRupees());
+        Assertions.assertEquals(1999, certification.feeRupees());
         Assertions.assertEquals(60, questionBankService.questions(certification.code()).size());
         Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "cgas-study-guide.pdf")));
 

@@ -19,7 +19,7 @@
             <div><dt>Pass</dt><dd th:text="${certification.passPercent()} + '%'">70%</dd></div>
             <div><dt>Attempts</dt><dd>2</dd></div>
         </dl>
-        <div class="home-cert-fee"><span>Exam fee</span><strong th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹999</strong></div>
+        <div class="home-cert-fee"><span>Exam fee</span><strong th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹1,999</strong></div>
         <a th:href="@{/pricing/{code}(code=${certification.code()})}">View certification <span aria-hidden="true">→</span></a>
     </article>
     </div>
