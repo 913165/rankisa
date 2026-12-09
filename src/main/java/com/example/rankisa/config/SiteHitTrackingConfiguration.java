@@ -49,7 +49,8 @@ public class SiteHitTrackingConfiguration implements WebMvcConfigurer {
                 return;
             }
             String path = request.getRequestURI().substring(request.getContextPath().length());
-            if (path.equals("/admin") || path.startsWith("/admin/") || path.equals("/error")) {
+            if (path.equals("/admin") || path.startsWith("/admin/") || path.equals("/error")
+                    || path.equals("/sitemap.xml") || path.equals("/robots.txt")) {
                 return;
             }
             siteHitService.recordHit(SiteHitOrigin.isLocal(request, localAddresses));
