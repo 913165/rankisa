@@ -1,23 +1,37 @@
 package com.example.rankisa.service;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.mail.MailSendException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.springframework.web.util.HtmlUtils;
 
-import org.springframework.core.io.ByteArrayResource;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 @Service
 public class EmailService {
     private final JavaMailSender mailSender;
     private final String senderAddress;
+    private final String publicBaseUrl;
+    private final String welcomeTemplate;
 
     public EmailService(JavaMailSender mailSender,
-                        @Value("${rankisa.mail.from}") String senderAddress) {
+                        @Value("${rankisa.mail.from}") String senderAddress,
+                        @Value("${rankisa.public-base-url:http://localhost:8080}") String publicBaseUrl) {
         this.mailSender = mailSender;
         this.senderAddress = senderAddress;
+        this.publicBaseUrl = publicBaseUrl.trim().replaceAll("/+$", "");
+        try {
+            this.welcomeTemplate = new String(
+                    new ClassPathResource("mail/welcome.html").getContentAsByteArray(), StandardCharsets.UTF_8);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Welcome email template is missing.", exception);
+        }
     }
 
     public void send(String recipient, String subject, String body) {
@@ -36,13 +50,30 @@ public class EmailService {
     }
 
     public void sendWelcome(String recipient, String firstName) {
-        String subject = "Welcome to RANKISA";
-        String body = "Hello " + firstName + ",\n\n"
-                + "Welcome to RANKISA! Your account has been created successfully.\n"
-                + "Sign in to explore certifications and begin your learning journey.\n\n"
-                + "Regards,\n"
-                + "RANKISA Admin";
-        send(recipient, subject, body);
+        String normalizedRecipient = recipient.trim();
+        String text = "Hello " + firstName + ",\n\n"
+                + "Your RANKISA account is ready. Pick a certification, grab the study guide, "
+                + "and start building confidence in your AI skills.\n\n"
+                + "Sign in: " + publicBaseUrl + "/login\n"
+                + "Certifications: " + publicBaseUrl + "/pricing\n\n"
+                + "Questions? Reply to this email or write to " + senderAddress + ".\n\n"
+                + "Wishing you success,\nTeam RANKISA";
+        String html = welcomeTemplate
+                .replace("{{firstName}}", HtmlUtils.htmlEscape(firstName))
+                .replace("{{email}}", HtmlUtils.htmlEscape(normalizedRecipient))
+                .replace("{{baseUrl}}", publicBaseUrl)
+                .replace("{{supportEmail}}", HtmlUtils.htmlEscape(senderAddress));
+        try {
+            var message = mailSender.createMimeMessage();
+            var helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
+            helper.setFrom(senderAddress);
+            helper.setTo(normalizedRecipient);
+            helper.setSubject("Welcome to RANKISA");
+            helper.setText(text, html);
+            mailSender.send(message);
+        } catch (jakarta.mail.MessagingException exception) {
+            throw new MailSendException("Could not prepare the welcome email.", exception);
+        }
     }
 
     public void sendPasswordReset(String recipient, String firstName, String resetUrl) {
