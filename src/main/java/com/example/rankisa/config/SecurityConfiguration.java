@@ -25,7 +25,7 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/login", "/register", "/pricing", "/pricing/**", "/certificates/**", "/sitemap.xml", "/robots.txt", "/styles.css", "/theme.js", "/password-toggle.js", "/simulation-admin.js", "/attempts-admin.js", "/exam.js", "/account.css", "/admin.css", "/rankisa_logo.svg", "/rankisa_logo_dark.svg", "/favicon.svg", "/favicon.ico").permitAll()
+                        .requestMatchers("/", "/login", "/register", "/forgot-password", "/reset-password", "/pricing", "/pricing/**", "/certificates/**", "/sitemap.xml", "/robots.txt", "/styles.css", "/theme.js", "/password-toggle.js", "/simulation-admin.js", "/attempts-admin.js", "/exam.js", "/account.css", "/admin.css", "/rankisa_logo.svg", "/rankisa_logo_dark.svg", "/favicon.svg", "/favicon.ico").permitAll()
                         .requestMatchers("/payment/payu/success", "/payment/payu/failure").permitAll()
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers("/dashboard").hasRole("USER")

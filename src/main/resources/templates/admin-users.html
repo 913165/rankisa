@@ -50,6 +50,11 @@
              th:text="${attemptLimitMessage}"></div>
         <div class="notice notice-error account-save-notice" role="alert" th:if="${attemptLimitError}"
              th:text="${attemptLimitError}"></div>
+        <div class="notice notice-success account-save-notice" role="status" th:if="${param.deleted}">The internal
+            account was permanently deleted.
+        </div>
+        <div class="notice notice-error account-save-notice" role="alert" th:if="${accountDeleteError}"
+             th:text="${accountDeleteError}"></div>
         <form method="post" th:action="@{/admin/users/account-types}">
             <div class="account-table-wrap">
                 <table class="account-table">
@@ -92,6 +97,11 @@
                                  th:if="${user.role() == 'USER' and user.accountType() == 'INTERNAL'}">
                                 <button class="button button-review generate-simulation-button" type="button"
                                         th:attr="data-learner-email=${user.email()}">Generate
+                                </button>
+                                <button class="button button-danger" type="submit"
+                                        th:attr="form=${'delete-user-' + row.index}"
+                                        th:data-confirm="${'Permanently delete ' + user.email() + ' and its exams, attempts, and payments? This cannot be undone.'}"
+                                        onclick="return confirm(this.dataset.confirm)">Delete
                                 </button>
                             </div>
                             <span class="account-na"
@@ -169,6 +179,10 @@
     </form>
 </dialog>
 <th:block th:each="user, row : ${users}">
+    <form method="post" th:if="${user.role() == 'USER' and user.accountType() == 'INTERNAL'}"
+          th:id="'delete-user-' + ${row.index}" th:action="@{/admin/users/delete}">
+        <input type="hidden" name="learnerEmail" th:value="${user.email()}">
+    </form>
     <form method="post" th:if="${user.role() == 'USER' and !user.attemptOptions().isEmpty()}"
           th:id="'attempt-update-' + ${row.index}" th:action="@{/admin/users/attempts}">
         <input type="hidden" name="learnerEmail" th:value="${user.email()}">

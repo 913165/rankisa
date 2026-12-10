@@ -101,6 +101,10 @@
 .discount-code-table .button { min-height: 32px; padding: 0 10px; font-size: 11px; }
 .account-na { color: var(--text-subtle); }
 .account-exam-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.button-danger { min-height: 32px; padding: 0 12px; border-color: #e7b4ae; color: #b42318; background: transparent; }
+.button-danger:hover { background: #fdeceb; }
+:root[data-theme='dark'] .button-danger { border-color: #6b3030; color: #ffb4ab; }
+:root[data-theme='dark'] .button-danger:hover { background: #3a2224; }
 .view-exam-result { min-height: 30px; padding: 0 10px; font-size: 10px; text-decoration: none; }
 .generate-simulation-dialog { width: min(460px, calc(100% - 32px)); padding: 25px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: var(--surface); box-shadow: 0 24px 80px rgb(0 0 0 / 28%); }
 .generate-simulation-dialog::backdrop { background: rgb(12 18 31 / 55%); backdrop-filter: blur(3px); }

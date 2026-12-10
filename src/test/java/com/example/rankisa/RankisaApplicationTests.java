@@ -37,6 +37,9 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
 @SpringBootTest(properties = {
@@ -569,6 +572,41 @@ class RankisaApplicationTests {
     }
 
     @Test
+    void forgottenPasswordCanBeResetFromTheEmailedLink() {
+        String email = "reset-password-test@example.com";
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+
+        try {
+            Assertions.assertTrue(userAccountService.register("Ada", "Lovelace", email, "old-password-123"));
+            var model = new org.springframework.ui.ExtendedModelMap();
+            Assertions.assertEquals("redirect:/forgot-password?sent",
+                    accountController.forgotPassword(email, model));
+            var resetUrl = org.mockito.ArgumentCaptor.forClass(String.class);
+            verify(emailService).sendPasswordReset(eq(email), eq("Ada"), resetUrl.capture());
+            String token = resetUrl.getValue().substring(resetUrl.getValue().indexOf("token=") + "token=".length());
+            Assertions.assertTrue(resetUrl.getValue().startsWith("https://rankisa.example/reset-password?token="));
+
+            Assertions.assertEquals("redirect:/login?passwordReset",
+                    accountController.resetPassword(token, "new-password-123", "new-password-123", model));
+            Assertions.assertTrue(passwordEncoder.matches("new-password-123",
+                    userDetailsManager.loadUserByUsername(email).getPassword()));
+            Assertions.assertEquals("reset-password",
+                    accountController.resetPassword(token, "another-password-1", "another-password-1", model));
+
+            var missing = new org.springframework.ui.ExtendedModelMap();
+            Assertions.assertEquals("redirect:/forgot-password?sent",
+                    accountController.forgotPassword("missing-reset@example.com", missing));
+            verify(emailService, never()).sendPasswordReset(eq("missing-reset@example.com"), anyString(), anyString());
+        } finally {
+            if (userDetailsManager.userExists(email)) {
+                userDetailsManager.deleteUser(email);
+            }
+        }
+    }
+
+    @Test
     void requiresPaymentOrADiscountCodeBeforeTheExamCanStart() {
         String email = "checkout-test@example.com";
         jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
@@ -688,6 +726,59 @@ class RankisaApplicationTests {
             jdbcTemplate.update("DELETE FROM exam_access WHERE username = ?", email);
             jdbcTemplate.update("DELETE FROM discount_codes WHERE code = ?", discountCode);
             userDetailsManager.deleteUser(email);
+        }
+    }
+
+    @Test
+    void internalNonAdminAccountCanBeDeletedPermanently() {
+        String email = "internal-delete-test@rankisa.in";
+        String externalEmail = "external-delete-test@example.com";
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+        if (userDetailsManager.userExists(externalEmail)) {
+            userDetailsManager.deleteUser(externalEmail);
+        }
+        userDetailsManager.createUser(User.withUsername(email)
+                .password(passwordEncoder.encode("internal-delete-pass"))
+                .authorities("ROLE_USER")
+                .build());
+        userDetailsManager.createUser(User.withUsername(externalEmail)
+                .password(passwordEncoder.encode("external-delete-pass"))
+                .authorities("ROLE_USER")
+                .build());
+        jdbcTemplate.update("UPDATE users SET account_type = 'INTERNAL' WHERE username = ?", email);
+        jdbcTemplate.update("UPDATE users SET account_type = 'EXTERNAL' WHERE username = ?", externalEmail);
+        jdbcTemplate.update(
+                "INSERT INTO exam_access (username, exam_code, status, amount_due, created_at) VALUES (?, 'CAA', 'PAID', 0, ?)",
+                email, System.currentTimeMillis());
+
+        try {
+            Assertions.assertEquals("redirect:/admin/users?deleted", adminController.deleteInternalLearner(
+                    email, new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap()));
+            Assertions.assertFalse(userDetailsManager.userExists(email));
+            Assertions.assertEquals(0, jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM exam_access WHERE username = ?", Integer.class, email));
+
+            var externalRedirect = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+            Assertions.assertEquals("redirect:/admin/users",
+                    adminController.deleteInternalLearner(externalEmail, externalRedirect));
+            Assertions.assertTrue(externalRedirect.getFlashAttributes().containsKey("accountDeleteError"));
+            Assertions.assertTrue(userDetailsManager.userExists(externalEmail));
+
+            var adminRedirect = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+            Assertions.assertEquals("redirect:/admin/users",
+                    adminController.deleteInternalLearner("admin@rankisa.in", adminRedirect));
+            Assertions.assertTrue(adminRedirect.getFlashAttributes().containsKey("accountDeleteError"));
+            Assertions.assertTrue(userDetailsManager.userExists("admin@rankisa.in"));
+        } finally {
+            jdbcTemplate.update("DELETE FROM exam_access WHERE username IN (?, ?)", email, externalEmail);
+            if (userDetailsManager.userExists(email)) {
+                userDetailsManager.deleteUser(email);
+            }
+            if (userDetailsManager.userExists(externalEmail)) {
+                userDetailsManager.deleteUser(externalEmail);
+            }
         }
     }
 

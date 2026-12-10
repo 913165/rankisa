@@ -45,6 +45,18 @@ public class EmailService {
         send(recipient, subject, body);
     }
 
+    public void sendPasswordReset(String recipient, String firstName, String resetUrl) {
+        String subject = "Reset your RANKISA password";
+        String body = "Hello " + firstName + ",\n\n"
+                + "We received a request to reset your RANKISA password.\n"
+                + "Open this link within 60 minutes to choose a new password:\n"
+                + resetUrl + "\n\n"
+                + "If you did not ask for this, you can ignore this email. Your password will stay the same.\n\n"
+                + "Regards,\n"
+                + "RANKISA Admin";
+        send(recipient, subject, body);
+    }
+
     public void sendCertificate(String recipient, String learnerName, String certificationTitle,
                                 String certificateUrl, String certificateId) {
         sendCertificateEmail(recipient, learnerName, certificationTitle, certificateUrl, certificateId, true);

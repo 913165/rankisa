@@ -68,6 +68,9 @@
 .auth-card-heading > p:last-child { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .auth-form { display: grid; gap: 10px; }
 .auth-form label { margin-top: 5px; color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.password-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.password-label-row a { color: var(--blue); font-size: 12px; font-weight: 700; text-decoration: none; }
+.password-label-row a:hover { text-decoration: underline; }
 .auth-form input { width: 100%; height: 45px; padding: 0 12px; border: 1px solid var(--border-control); border-radius: 8px; outline: none; color: var(--ink); background: var(--surface); font: 13px 'DM Sans', sans-serif; }
 .password-input-wrap { position: relative; }
 .password-input-wrap input { padding-right: 64px; }

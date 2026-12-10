@@ -5,11 +5,13 @@ import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.EmailService;
+import com.example.rankisa.service.PasswordResetService;
 import com.example.rankisa.service.PaymentService;
 import com.example.rankisa.service.QuestionBankService;
 import com.example.rankisa.service.UserAccountService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
@@ -49,12 +51,16 @@ public class AccountController {
     private final QuestionBankService questionBankService;
     private final EmailService emailService;
     private final PaymentService paymentService;
+    private final PasswordResetService passwordResetService;
+    private final String publicBaseUrl;
 
     public AccountController(UserAccountService userAccountService, JdbcTemplate jdbcTemplate,
                              ExamSimulationService simulationService, ExamAccessService examAccessService,
                              ExamAttemptService examAttemptService,
                              CertificationCatalog catalog, QuestionBankService questionBankService,
-                             EmailService emailService, PaymentService paymentService) {
+                             EmailService emailService, PaymentService paymentService,
+                             PasswordResetService passwordResetService,
+                             @Value("${rankisa.public-base-url:http://localhost:8080}") String publicBaseUrl) {
         this.userAccountService = userAccountService;
         this.jdbcTemplate = jdbcTemplate;
         this.simulationService = simulationService;
@@ -64,6 +70,8 @@ public class AccountController {
         this.questionBankService = questionBankService;
         this.emailService = emailService;
         this.paymentService = paymentService;
+        this.passwordResetService = passwordResetService;
+        this.publicBaseUrl = publicBaseUrl.trim().replaceAll("/+$", "");
     }
 
     @ModelAttribute("certifications")
@@ -202,6 +210,68 @@ public class AccountController {
             return "redirect:/login?registered&welcomeEmailFailed";
         }
         return "redirect:/login?registered";
+    }
+
+    @GetMapping("/forgot-password")
+    public String forgotPasswordPage() {
+        return "forgot-password";
+    }
+
+    @PostMapping("/forgot-password")
+    public String forgotPassword(@RequestParam String email, Model model) {
+        String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+        if (!normalizedEmail.matches(EMAIL_PATTERN) || normalizedEmail.length() > 254) {
+            model.addAttribute("error", "Enter a valid email address.");
+            model.addAttribute("email", email);
+            return "forgot-password";
+        }
+        String token = passwordResetService.createToken(normalizedEmail);
+        if (token != null) {
+            String resetUrl = publicBaseUrl + "/reset-password?token=" + token;
+            try {
+                String firstName = userAccountService.profile(normalizedEmail).firstName();
+                emailService.sendPasswordReset(normalizedEmail, firstName.isBlank() ? "there" : firstName, resetUrl);
+            } catch (MailException exception) {
+                logger.error("The password reset email could not be sent to {}.", normalizedEmail, exception);
+                model.addAttribute("error", "We couldn't send the reset email. Please try again.");
+                model.addAttribute("email", email);
+                return "forgot-password";
+            }
+        }
+        return "redirect:/forgot-password?sent";
+    }
+
+    @GetMapping("/reset-password")
+    public String resetPasswordPage(@RequestParam(required = false) String token, Model model) {
+        if (token == null || token.isBlank()) {
+            model.addAttribute("error", "This reset link is invalid or has expired. Request a new one.");
+            return "reset-password";
+        }
+        model.addAttribute("token", token);
+        return "reset-password";
+    }
+
+    @PostMapping("/reset-password")
+    public String resetPassword(@RequestParam String token,
+                                @RequestParam String password,
+                                @RequestParam String confirmPassword,
+                                Model model) {
+        int passwordBytes = password.getBytes(StandardCharsets.UTF_8).length;
+        if (passwordBytes < 10 || passwordBytes > 72) {
+            model.addAttribute("error", "Use a password between 10 and 72 UTF-8 bytes.");
+            model.addAttribute("token", token);
+            return "reset-password";
+        }
+        if (!password.equals(confirmPassword)) {
+            model.addAttribute("error", "The passwords do not match.");
+            model.addAttribute("token", token);
+            return "reset-password";
+        }
+        if (!passwordResetService.resetPassword(token, password)) {
+            model.addAttribute("error", "This reset link is invalid or has expired. Request a new one.");
+            return "reset-password";
+        }
+        return "redirect:/login?passwordReset";
     }
 
     @GetMapping("/profile")

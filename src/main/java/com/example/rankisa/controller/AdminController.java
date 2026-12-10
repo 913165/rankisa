@@ -13,6 +13,7 @@ import com.example.rankisa.service.SiteHitService;
 import org.springframework.mail.MailException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
@@ -41,12 +42,14 @@ public class AdminController {
     private final CertificationCatalog certificationCatalog;
     private final SiteHitService siteHitService;
     private final InvoiceService invoiceService;
+    private final UserDetailsManager userDetailsManager;
     private final String publicBaseUrl;
 
     public AdminController(JdbcTemplate jdbcTemplate, ExamSimulationService simulationService,
                            ExamAccessService examAccessService, ExamAttemptService examAttemptService,
                            EmailService emailService,
                            UserAccountService userAccountService,
+                           UserDetailsManager userDetailsManager,
                            CertificateLinkService certificateLinkService,
                            AdminIssuedCertificateService adminIssuedCertificateService,
                            CertificationCatalog certificationCatalog,
@@ -64,6 +67,7 @@ public class AdminController {
         this.certificationCatalog = certificationCatalog;
         this.siteHitService = siteHitService;
         this.invoiceService = invoiceService;
+        this.userDetailsManager = userDetailsManager;
         this.publicBaseUrl = publicBaseUrl.trim().replaceAll("/+$", "");
     }
 
@@ -286,6 +290,24 @@ public class AdminController {
             redirectAttributes.addFlashAttribute("attemptLimitError", exception.getMessage());
         }
         return "redirect:/admin/users";
+    }
+
+    @PostMapping("/users/delete")
+    public String deleteInternalLearner(@RequestParam String learnerEmail, RedirectAttributes redirectAttributes) {
+        String normalizedEmail = learnerEmail.trim().toLowerCase(java.util.Locale.ROOT);
+        Integer eligible = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM users u JOIN authorities a ON u.username = a.username "
+                        + "WHERE u.username = ? AND u.account_type = 'INTERNAL' AND a.authority = 'ROLE_USER' "
+                        + "AND NOT EXISTS (SELECT 1 FROM authorities admin_role WHERE admin_role.username = u.username "
+                        + "AND admin_role.authority = 'ROLE_ADMIN')",
+                Integer.class, normalizedEmail);
+        if (eligible == null || eligible != 1) {
+            redirectAttributes.addFlashAttribute("accountDeleteError",
+                    "Only internal accounts that are not administrators can be deleted.");
+            return "redirect:/admin/users";
+        }
+        userDetailsManager.deleteUser(normalizedEmail);
+        return "redirect:/admin/users?deleted";
     }
 
     @PostMapping("/simulations/generate")
