@@ -55,8 +55,23 @@
                 <button class="password-toggle" type="button" aria-controls="confirm-password" aria-label="Show password" aria-pressed="false">Show</button>
             </div>
             <p class="field-hint">Use at least 10 characters; passwords are limited to 72 UTF-8 bytes.</p>
-            <button class="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+            <button class="auth-submit" type="submit">
+                <span class="submit-label">Create account <span aria-hidden="true">→</span></span>
+                <span class="submit-progress" role="status"><span class="submit-spinner" aria-hidden="true"></span>Creating your account</span>
+            </button>
         </form>
+        <script>
+            document.querySelector(".register-card form").addEventListener("submit", function (event) {
+                if (this.dataset.submitting === "true") {
+                    event.preventDefault();
+                    return;
+                }
+                this.dataset.submitting = "true";
+                var button = this.querySelector(".auth-submit");
+                button.classList.add("is-busy");
+                button.setAttribute("aria-busy", "true");
+            });
+        </script>
         <p class="auth-switch">Already have an account? <a th:href="@{/login}">Sign in</a></p>
     </section>
     </div>
