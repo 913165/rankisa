@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -63,22 +64,26 @@ public class QuestionBankService {
                                @Value("${rankisa.questions.cahrp-file:data/questions-cahrp.json}") String hrProfessionalBankPath,
                                @Value("${rankisa.questions.caifp-file:data/questions-caifp.json}") String financeProfessionalBankPath,
                                @Value("${rankisa.questions.caimp-file:data/questions-caimp.json}") String marketingProfessionalBankPath,
-                               @Value("${rankisa.questions.caibp-file:data/questions-caibp.json}") String bankingProfessionalBankPath) {
-        this.questionsByExam = Map.of(
-                "CAA", readBank(objectMapper, Path.of(associateBankPath), 60, ASSOCIATE_LEVEL_COUNTS),
-                "CAP", readBank(objectMapper, Path.of(professionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS),
-                "CAIA", readBank(objectMapper, Path.of(architectBankPath), 60, ARCHITECT_LEVEL_COUNTS),
-                "CGAS", readBank(objectMapper, Path.of(generativeAiSpecialistBankPath), 60, SPECIALIST_LEVEL_COUNTS),
-                "CAAIS", readBank(objectMapper, Path.of(agenticAiSpecialistBankPath), 60,
-                        AGENTIC_SPECIALIST_LEVEL_COUNTS),
-                "CAAP", readBank(objectMapper, Path.of(accountingProfessionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS),
-                "CAHRP", readBank(objectMapper, Path.of(hrProfessionalBankPath), 60, HR_PROFESSIONAL_LEVEL_COUNTS),
-                "CAIFP", readBank(objectMapper, Path.of(financeProfessionalBankPath), 60,
-                        FINANCE_PROFESSIONAL_LEVEL_COUNTS),
-                "CAIMP", readBank(objectMapper, Path.of(marketingProfessionalBankPath), 60,
-                        MARKETING_PROFESSIONAL_LEVEL_COUNTS),
-                "CAIBP", readBank(objectMapper, Path.of(bankingProfessionalBankPath), 60,
-                        PROFESSIONAL_LEVEL_COUNTS));
+                               @Value("${rankisa.questions.caibp-file:data/questions-caibp.json}") String bankingProfessionalBankPath,
+                               @Value("${rankisa.questions.cad-file:data/questions-cad.json}") String softwareDeveloperBankPath) {
+        Map<String, List<Question>> loaded = new HashMap<>();
+        loaded.put("CAA", readBank(objectMapper, Path.of(associateBankPath), 60, ASSOCIATE_LEVEL_COUNTS));
+        loaded.put("CAP", readBank(objectMapper, Path.of(professionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CAIA", readBank(objectMapper, Path.of(architectBankPath), 60, ARCHITECT_LEVEL_COUNTS));
+        loaded.put("CGAS", readBank(objectMapper, Path.of(generativeAiSpecialistBankPath), 60, SPECIALIST_LEVEL_COUNTS));
+        loaded.put("CAAIS", readBank(objectMapper, Path.of(agenticAiSpecialistBankPath), 60,
+                AGENTIC_SPECIALIST_LEVEL_COUNTS));
+        loaded.put("CAAP", readBank(objectMapper, Path.of(accountingProfessionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CAHRP", readBank(objectMapper, Path.of(hrProfessionalBankPath), 60, HR_PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CAIFP", readBank(objectMapper, Path.of(financeProfessionalBankPath), 60,
+                FINANCE_PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CAIMP", readBank(objectMapper, Path.of(marketingProfessionalBankPath), 60,
+                MARKETING_PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CAIBP", readBank(objectMapper, Path.of(bankingProfessionalBankPath), 60,
+                PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CAD", readBank(objectMapper, Path.of(softwareDeveloperBankPath), 60,
+                PROFESSIONAL_LEVEL_COUNTS));
+        this.questionsByExam = Map.copyOf(loaded);
     }
 
     public List<Question> questions() {

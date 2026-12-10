@@ -11594,3 +11594,97 @@ java.lang.IllegalStateException: ApplicationContext failure threshold (1) exceed
 2026-12-09T22:41:54.727+05:30 INFO  c.e.r.c.SitemapControllerTest - Started SitemapControllerTest in 3.19 seconds (process running for 4.262)
 2026-12-09T22:41:55.488+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
 2026-12-09T22:41:55.491+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-10T01:01:21.136+05:30 WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m6s110ms863µs).
+2026-12-10T01:03:43.024+05:30 WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m40s570ms289µs500ns).
+2026-12-10T12:55:28.783+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-10T12:55:28.791+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-10T12:55:28.796+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-10T12:55:28.798+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-10T12:55:33.728+05:30 INFO  c.example.rankisa.RankisaApplication - Starting RankisaApplication using Java 25.0.2 with PID 27264 (C:\Users\tinum\IdeaProjects\RANKISA\target\classes started by tinum in C:\Users\tinum\IdeaProjects\RANKISA)
+2026-12-10T12:55:33.731+05:30 INFO  c.example.rankisa.RankisaApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-10T12:55:34.588+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-10T12:55:34.598+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-10T12:55:34.600+05:30 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-10T12:55:34.600+05:30 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-10T12:55:34.637+05:30 INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 869 ms
+2026-12-10T12:55:34.706+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-10T12:55:34.807+05:30 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3aed69dd
+2026-12-10T12:55:34.808+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-10T12:55:34.992+05:30 INFO  o.s.s.p.JdbcUserDetailsManager - No authentication manager set. Reauthentication of users when changing passwords will not be performed.
+2026-12-10T12:55:35.456+05:30 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsManager
+2026-12-10T12:55:35.740+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-10T12:55:35.751+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-10T12:55:35.759+05:30 INFO  c.example.rankisa.RankisaApplication - Started RankisaApplication in 2.498 seconds (process running for 3.072)
+2026-12-10T13:03:52.555+05:30 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T13:03:52.556+05:30 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-10T13:03:52.557+05:30 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-10T13:15:58.015+05:30 INFO  c.e.r.c.SitemapControllerTest - Starting SitemapControllerTest using Java 25.0.2 with PID 32668 (started by tinum in C:\Users\tinum\IdeaProjects\RANKISA)
+2026-12-10T13:15:58.017+05:30 INFO  c.e.r.c.SitemapControllerTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-10T13:15:59.064+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-10T13:15:59.253+05:30 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@d6b532f
+2026-12-10T13:15:59.255+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-10T13:15:59.473+05:30 INFO  o.s.s.p.JdbcUserDetailsManager - No authentication manager set. Reauthentication of users when changing passwords will not be performed.
+2026-12-10T13:16:00.277+05:30 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsManager
+2026-12-10T13:16:00.839+05:30 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-10T13:16:00.840+05:30 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-10T13:16:00.846+05:30 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 4 ms
+2026-12-10T13:16:00.972+05:30 INFO  c.e.r.c.SitemapControllerTest - Started SitemapControllerTest in 3.339 seconds (process running for 4.348)
+2026-12-10T13:16:02.434+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-10T13:16:02.438+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-10T13:16:19.560+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-10T13:16:19.566+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-10T13:16:19.570+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-10T13:16:19.574+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-10T13:16:25.249+05:30 INFO  c.example.rankisa.RankisaApplication - Starting RankisaApplication using Java 25.0.2 with PID 29256 (C:\Users\tinum\IdeaProjects\RANKISA\target\classes started by tinum in C:\Users\tinum\IdeaProjects\RANKISA)
+2026-12-10T13:16:25.251+05:30 INFO  c.example.rankisa.RankisaApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-10T13:16:26.919+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-10T13:16:26.931+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-10T13:16:26.933+05:30 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-10T13:16:26.933+05:30 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-10T13:16:26.990+05:30 INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1700 ms
+2026-12-10T13:16:27.089+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-10T13:16:27.211+05:30 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@67f63d26
+2026-12-10T13:16:27.212+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-10T13:16:27.429+05:30 INFO  o.s.s.p.JdbcUserDetailsManager - No authentication manager set. Reauthentication of users when changing passwords will not be performed.
+2026-12-10T13:16:27.888+05:30 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsManager
+2026-12-10T13:16:28.206+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-10T13:16:28.219+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-10T13:16:28.224+05:30 INFO  c.example.rankisa.RankisaApplication - Started RankisaApplication in 3.487 seconds (process running for 4.137)
+2026-12-10T13:16:30.964+05:30 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T13:16:30.964+05:30 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-10T13:16:30.965+05:30 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-10T13:20:48.773+05:30 INFO  c.e.r.c.SitemapControllerTest - Starting SitemapControllerTest using Java 25.0.2 with PID 39104 (started by tinum in C:\Users\tinum\IdeaProjects\RANKISA)
+2026-12-10T13:20:48.776+05:30 INFO  c.e.r.c.SitemapControllerTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-10T13:20:49.813+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-10T13:20:50.006+05:30 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1ae924f1
+2026-12-10T13:20:50.008+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-10T13:20:50.233+05:30 INFO  o.s.s.p.JdbcUserDetailsManager - No authentication manager set. Reauthentication of users when changing passwords will not be performed.
+2026-12-10T13:20:51.036+05:30 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsManager
+2026-12-10T13:20:51.635+05:30 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-10T13:20:51.636+05:30 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-10T13:20:51.641+05:30 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 4 ms
+2026-12-10T13:20:51.768+05:30 INFO  c.e.r.c.SitemapControllerTest - Started SitemapControllerTest in 3.402 seconds (process running for 4.448)
+2026-12-10T13:20:53.077+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-10T13:20:53.082+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-10T13:21:14.374+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-10T13:21:14.386+05:30 INFO  o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-10T13:21:14.391+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-10T13:21:14.393+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-10T13:21:17.731+05:30 INFO  c.example.rankisa.RankisaApplication - Starting RankisaApplication using Java 25.0.2 with PID 42572 (C:\Users\tinum\IdeaProjects\RANKISA\target\classes started by tinum in C:\Users\tinum\IdeaProjects\RANKISA)
+2026-12-10T13:21:17.735+05:30 INFO  c.example.rankisa.RankisaApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-10T13:21:19.595+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-10T13:21:19.605+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-10T13:21:19.606+05:30 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-10T13:21:19.606+05:30 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-10T13:21:19.644+05:30 INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1862 ms
+2026-12-10T13:21:19.731+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-10T13:21:19.856+05:30 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@c1050f2
+2026-12-10T13:21:19.857+05:30 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-10T13:21:20.047+05:30 INFO  o.s.s.p.JdbcUserDetailsManager - No authentication manager set. Reauthentication of users when changing passwords will not be performed.
+2026-12-10T13:21:20.554+05:30 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsManager
+2026-12-10T13:21:20.970+05:30 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-10T13:21:20.980+05:30 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-10T13:21:20.987+05:30 INFO  c.example.rankisa.RankisaApplication - Started RankisaApplication in 3.893 seconds (process running for 5.011)
+2026-12-10T13:21:21.875+05:30 INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T13:21:21.876+05:30 INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-10T13:21:21.877+05:30 INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms

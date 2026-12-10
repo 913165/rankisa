@@ -44,4 +44,56 @@ class SitemapControllerTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString(
                         "Sitemap: https://rankisa.in/sitemap.xml")));
     }
+
+    @Test
+    void certificationPagesShowTheSharedDetailFormat() throws Exception {
+        var cad = mockMvc.perform(get("/pricing/CAD"))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        org.junit.jupiter.api.Assertions.assertTrue(cad.contains("Who it's for"));
+        org.junit.jupiter.api.Assertions.assertTrue(cad.contains("Java developers"));
+        org.junit.jupiter.api.Assertions.assertTrue(cad.contains("No machine learning background needed."));
+        org.junit.jupiter.api.Assertions.assertTrue(cad.contains("Exam blueprint"));
+        org.junit.jupiter.api.Assertions.assertTrue(cad.contains("Retrieval-augmented generation (RAG)"));
+        org.junit.jupiter.api.Assertions.assertTrue(cad.contains("Deploy a secure, monitored AI backend with Docker"));
+
+        for (CertificationCatalog.Certification certification : catalog.all()) {
+            var page = mockMvc.perform(get("/pricing/" + certification.code()))
+                    .andExpect(status().isOk())
+                    .andReturn()
+                    .getResponse()
+                    .getContentAsString();
+            org.junit.jupiter.api.Assertions.assertTrue(page.contains("Who it's for"), certification.code());
+            org.junit.jupiter.api.Assertions.assertTrue(page.contains("Prerequisites"), certification.code());
+            org.junit.jupiter.api.Assertions.assertTrue(page.contains("What's covered"), certification.code());
+            org.junit.jupiter.api.Assertions.assertTrue(page.contains("Exam blueprint"), certification.code());
+            org.junit.jupiter.api.Assertions.assertTrue(page.contains("What you'll be able to do"), certification.code());
+            org.junit.jupiter.api.Assertions.assertFalse(certification.detail().audience().isEmpty(), certification.code());
+            org.junit.jupiter.api.Assertions.assertFalse(certification.detail().topics().isEmpty(), certification.code());
+        }
+    }
+
+    @Test
+    void homePageShowsFourCertificationsWithCadInPlaceOfArchitect() throws Exception {
+        var page = mockMvc.perform(get("/login"))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        int listStart = page.indexOf("home-cert-list");
+        int listEnd = page.indexOf("home-cert-view-all");
+        var home = page.substring(listStart, listEnd);
+        org.junit.jupiter.api.Assertions.assertEquals(4, home.split("class=\"home-cert\"", -1).length - 1);
+        org.junit.jupiter.api.Assertions.assertTrue(home.contains("Certified AI Associate (CAA)"));
+        org.junit.jupiter.api.Assertions.assertTrue(home.contains("Certified AI Software Developer (CAD)"));
+        org.junit.jupiter.api.Assertions.assertTrue(home.contains("Certified Generative AI Specialist (CGAS)"));
+        org.junit.jupiter.api.Assertions.assertTrue(home.contains("Certified Agentic AI Specialist (CAAIS)"));
+        org.junit.jupiter.api.Assertions.assertFalse(home.contains("Certified AI Architect (CAIA)"));
+        int cad = home.indexOf("Certified AI Software Developer (CAD)");
+        int associate = home.indexOf("Certified AI Associate (CAA)");
+        int generative = home.indexOf("Certified Generative AI Specialist (CGAS)");
+        org.junit.jupiter.api.Assertions.assertTrue(associate < cad && cad < generative);
+    }
 }

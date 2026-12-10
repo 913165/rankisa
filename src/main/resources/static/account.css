@@ -159,6 +159,17 @@
 .covered-list { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
 .covered-list li { display: flex; gap: 10px; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
 .covered-list li::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; margin-top: 7px; border-radius: 50%; background: var(--blue); }
+.covered-list li small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.audience-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.audience-chips span { padding: 5px 12px; border-radius: 999px; background: var(--selected-bg); color: var(--blue); font-size: 12.5px; font-weight: 650; }
+.certification-prerequisites, .certification-note { margin: 10px 0 0; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.certification-note { color: var(--muted); font-size: 12.5px; }
+.blueprint { display: grid; gap: 9px; margin-top: 12px; }
+.blueprint-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
+.blueprint-name { color: var(--text-secondary); font-size: 13px; line-height: 1.4; }
+.blueprint-bar { height: 6px; margin-top: 4px; border-radius: 3px; background: var(--selected-bg); overflow: hidden; }
+.blueprint-bar i { display: block; height: 6px; border-radius: 3px; background: var(--blue); }
+.blueprint-percent { color: var(--ink); font-size: 13px; font-weight: 650; text-align: right; }
 .guide-link { justify-self: start; margin-top: 16px; color: var(--blue); font-size: 14px; font-weight: 700; text-decoration: none; }
 .guide-link:hover { text-decoration: underline; }
 .certification-detail-card .start-exam-link { justify-self: start; width: auto; margin-top: 22px; }
@@ -266,6 +277,7 @@
     .pricing-amount strong { font-size: 28px; }
     .certification-card { grid-template-columns: 1fr; padding: 22px; }
     .certification-copy { grid-column: auto; }
+    .certification-detail-card .certification-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .certification-details { justify-content: space-between; gap: 10px; }
     .start-exam-link { width: 100%; }
     .exam-access-actions, .exam-access form { align-items: stretch; }

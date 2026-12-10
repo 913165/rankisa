@@ -1,0 +1,782 @@
+[
+  {
+    "id": "cad-001",
+    "topic": "AI and software development fundamentals",
+    "level": "EASY",
+    "prompt": "What is a token in a large language model?",
+    "options": [
+      "A password that allows an application to call the model API on behalf of a user or service",
+      "A single line of code that the model compiles before it runs a request",
+      "A piece of text, such as a word or part of a word, that the model reads and generates",
+      "A unit of money that the provider pays to the developer for each request"
+    ],
+    "correctAnswer": "A piece of text, such as a word or part of a word, that the model reads and generates"
+  },
+  {
+    "id": "cad-002",
+    "topic": "AI and software development fundamentals",
+    "level": "EASY",
+    "prompt": "What does the context window of a model limit?",
+    "options": [
+      "The number of users who can call the model at the same time from one application during a busy hour",
+      "The total amount of text, in tokens, that the model can take in and produce in one request",
+      "The number of human languages that the model is able to understand and answer in",
+      "The amount of time that the model may spend training on new data each week"
+    ],
+    "correctAnswer": "The total amount of text, in tokens, that the model can take in and produce in one request"
+  },
+  {
+    "id": "cad-003",
+    "topic": "Large language models and API integration",
+    "level": "EASY",
+    "prompt": "What is streaming in an LLM API?",
+    "options": [
+      "Receiving the response in small parts as it is generated, so that users see text sooner",
+      "Saving each response to a video file so that it can be played back later on",
+      "Sending several requests at once to the same model to compare their answers",
+      "Compressing the prompt so that it travels faster across the network to the model and costs less"
+    ],
+    "correctAnswer": "Receiving the response in small parts as it is generated, so that users see text sooner"
+  },
+  {
+    "id": "cad-004",
+    "topic": "Large language models and API integration",
+    "level": "EASY",
+    "prompt": "Where should an application keep its LLM API key?",
+    "options": [
+      "Written into the source code, so that it is available wherever the code is run",
+      "Inside front-end JavaScript, so that the browser can call the provider directly",
+      "In the project README in a public repository, so that the whole team can find it",
+      "In a secrets manager or server-side configuration, outside the source code"
+    ],
+    "correctAnswer": "In a secrets manager or server-side configuration, outside the source code"
+  },
+  {
+    "id": "cad-005",
+    "topic": "Prompt engineering and structured outputs",
+    "level": "EASY",
+    "prompt": "What is a system instruction in a chat model request?",
+    "options": [
+      "An instruction that sets the model's role, rules and style for the conversation",
+      "A command that restarts the server on which the model is running at the time",
+      "A message that the user types to report a fault in the application to support staff",
+      "A setting that lets the model change its own code during a conversation"
+    ],
+    "correctAnswer": "An instruction that sets the model's role, rules and style for the conversation"
+  },
+  {
+    "id": "cad-006",
+    "topic": "Prompt engineering and structured outputs",
+    "level": "EASY",
+    "prompt": "What is few-shot prompting?",
+    "options": [
+      "Training the model for a few hours on a small set of the developer's examples from scratch",
+      "Giving a few worked examples in the prompt so that the model follows the pattern",
+      "Sending the same prompt a few times and keeping the shortest of the answers",
+      "Limiting the model to a few words in each answer that it gives to a user"
+    ],
+    "correctAnswer": "Giving a few worked examples in the prompt so that the model follows the pattern"
+  },
+  {
+    "id": "cad-007",
+    "topic": "Embeddings and vector databases",
+    "level": "EASY",
+    "prompt": "What is an embedding?",
+    "options": [
+      "A copy of a document that has been stored inside another document for backup in case of loss",
+      "A short summary of a document that is written by the author of the text",
+      "A list of numbers that represents the meaning of text, so similar items sit close together",
+      "A code that encrypts a document so that mainly the owner is able to read it"
+    ],
+    "correctAnswer": "A list of numbers that represents the meaning of text, so similar items sit close together"
+  },
+  {
+    "id": "cad-008",
+    "topic": "Embeddings and vector databases",
+    "level": "EASY",
+    "prompt": "What does cosine similarity measure between two embeddings?",
+    "options": [
+      "How many words the two texts have in common after common words are removed",
+      "How far apart in time the two texts were written by their respective authors on the same subject",
+      "How many tokens the two texts cost when they are sent to the model together",
+      "How closely the two vectors point in the same direction, which indicates similar meaning"
+    ],
+    "correctAnswer": "How closely the two vectors point in the same direction, which indicates similar meaning"
+  },
+  {
+    "id": "cad-009",
+    "topic": "Retrieval-augmented generation (RAG)",
+    "level": "EASY",
+    "prompt": "What happens at query time in a basic RAG pipeline?",
+    "options": [
+      "Relevant chunks are retrieved and added to the prompt, and the model answers from them",
+      "The model is retrained on all documents before it answers each user question that is submitted",
+      "The user is asked to find the right document and paste it into the chat box",
+      "The documents are deleted from the index once the model has read them once"
+    ],
+    "correctAnswer": "Relevant chunks are retrieved and added to the prompt, and the model answers from them"
+  },
+  {
+    "id": "cad-010",
+    "topic": "Retrieval-augmented generation (RAG)",
+    "level": "EASY",
+    "prompt": "What is chunking?",
+    "options": [
+      "Joining all documents into one file so that the index has fewer records to store and search",
+      "Removing the vowels from the text so that the embeddings take up less space",
+      "Splitting documents into smaller pieces that can be embedded and retrieved separately",
+      "Translating the documents into a single language before they are stored"
+    ],
+    "correctAnswer": "Splitting documents into smaller pieces that can be embedded and retrieved separately"
+  },
+  {
+    "id": "cad-011",
+    "topic": "AI application development frameworks",
+    "level": "EASY",
+    "prompt": "What does a model abstraction layer in a framework such as Spring AI or LangChain give developers?",
+    "options": [
+      "A promise that all models from different providers give identical answers",
+      "A way to run any model without an API key or a network connection",
+      "A common interface, so that providers can be switched with limited code changes",
+      "An automatic fix for each hallucination that the model produces in a reply in each case"
+    ],
+    "correctAnswer": "A common interface, so that providers can be switched with limited code changes"
+  },
+  {
+    "id": "cad-012",
+    "topic": "AI application development frameworks",
+    "level": "EASY",
+    "prompt": "What is chat memory in an AI application?",
+    "options": [
+      "Earlier messages from the conversation that are supplied to the model with later requests",
+      "A permanent increase in the model's own parameters after each conversation it has with a user",
+      "A backup of the application's source code that is stored in a database",
+      "The amount of RAM that the server has available while the model is running"
+    ],
+    "correctAnswer": "Earlier messages from the conversation that are supplied to the model with later requests"
+  },
+  {
+    "id": "cad-013",
+    "topic": "AI agents and tool integration",
+    "level": "EASY",
+    "prompt": "What is an AI agent?",
+    "options": [
+      "Software that uses a model to plan and call tools in steps to reach a goal",
+      "A person who sells AI products to companies on behalf of a technology vendor",
+      "A database that stores the embeddings for each document that a firm owns",
+      "A form of cache that keeps the answers to the questions asked most often"
+    ],
+    "correctAnswer": "Software that uses a model to plan and call tools in steps to reach a goal"
+  },
+  {
+    "id": "cad-014",
+    "topic": "AI agents and tool integration",
+    "level": "EASY",
+    "prompt": "What does human-in-the-loop mean for an agent workflow?",
+    "options": [
+      "A person types each token of the model's answer by hand in real time",
+      "A person has to restart the agent each hour so that it keeps running to prevent a crash",
+      "A person trains the model again from scratch after each user request",
+      "A person reviews or approves selected steps, such as risky or irreversible ones"
+    ],
+    "correctAnswer": "A person reviews or approves selected steps, such as risky or irreversible ones"
+  },
+  {
+    "id": "cad-015",
+    "topic": "AI testing, evaluation and quality",
+    "level": "EASY",
+    "prompt": "Why mock the LLM API in unit tests?",
+    "options": [
+      "Mocks make the real model more accurate when the application goes live later for users",
+      "Mocks are required by each provider before an application can be deployed",
+      "Tests run fast, cost nothing and give repeatable results with no network dependence",
+      "Mocks allow the tests to send real customer data to the provider's servers"
+    ],
+    "correctAnswer": "Tests run fast, cost nothing and give repeatable results with no network dependence"
+  },
+  {
+    "id": "cad-016",
+    "topic": "AI testing, evaluation and quality",
+    "level": "EASY",
+    "prompt": "What is a regression test for prompts?",
+    "options": [
+      "A test that checks whether the model's size has shrunk since it was released, and how many parameters were removed",
+      "Re-running a fixed set of cases after a change to check that earlier results have not got worse",
+      "A review in which the prompt is rewritten each time that a new user joins",
+      "A test that runs mainly once, on the day when the prompt is first created"
+    ],
+    "correctAnswer": "Re-running a fixed set of cases after a change to check that earlier results have not got worse"
+  },
+  {
+    "id": "cad-017",
+    "topic": "AI security and responsible development",
+    "level": "EASY",
+    "prompt": "What is prompt injection?",
+    "options": [
+      "A way of adding more memory to a model so that it can read longer prompts",
+      "Input crafted to make the model ignore or override the application's instructions",
+      "A database attack that changes the rows in the tables of the application",
+      "A method of speeding up a prompt by removing words that the model does not need from the prompt"
+    ],
+    "correctAnswer": "Input crafted to make the model ignore or override the application's instructions"
+  },
+  {
+    "id": "cad-018",
+    "topic": "AI security and responsible development",
+    "level": "EASY",
+    "prompt": "Why should model output be validated before downstream code uses it?",
+    "options": [
+      "It may be malformed or unsafe, and trusting it can cause errors or let attacks reach other systems",
+      "Output from a model has already been checked by the provider and is usually safe",
+      "Validation makes the model faster because it has less text to generate each time in each response",
+      "Validation is needed mainly when the output is shown to a user in a web page"
+    ],
+    "correctAnswer": "It may be malformed or unsafe, and trusting it can cause errors or let attacks reach other systems"
+  },
+  {
+    "id": "cad-019",
+    "topic": "AI deployment, monitoring and scalability",
+    "level": "EASY",
+    "prompt": "Why package an AI service in a Docker container?",
+    "options": [
+      "It makes the model more accurate by training it again during each deployment",
+      "It removes the need for monitoring because containers cannot fail in service",
+      "It gives a consistent, repeatable environment from development to production",
+      "It lets the service run with no network or any configuration at all"
+    ],
+    "correctAnswer": "It gives a consistent, repeatable environment from development to production"
+  },
+  {
+    "id": "cad-020",
+    "topic": "AI deployment, monitoring and scalability",
+    "level": "EASY",
+    "prompt": "How can caching reduce the cost of an AI application?",
+    "options": [
+      "By storing the API keys in the cache so that they can stay unchanged for years or months",
+      "By reusing stored responses or embeddings for repeated requests instead of paying again",
+      "By making the model answer questions before the users have typed them in",
+      "By deleting old logs so that fewer tokens are charged on the next request"
+    ],
+    "correctAnswer": "By reusing stored responses or embeddings for repeated requests instead of paying again"
+  },
+  {
+    "id": "cad-021",
+    "topic": "AI and software development fundamentals",
+    "level": "INTERMEDIATE",
+    "prompt": "A team must keep customer documents inside its own network and cannot send them to an outside provider. Which option fits best?",
+    "options": [
+      "A public cloud API left on its default settings, because it is the quickest to start and needs no hardware",
+      "A longer prompt, because long prompts hide the customer data from the provider",
+      "A smaller context window, so that less of the data leaves the network each time",
+      "A locally or privately hosted model, accepting the extra cost of running and maintaining it"
+    ],
+    "correctAnswer": "A locally or privately hosted model, accepting the extra cost of running and maintaining it"
+  },
+  {
+    "id": "cad-022",
+    "topic": "AI and software development fundamentals",
+    "level": "INTERMEDIATE",
+    "prompt": "A developer sets the temperature close to 0 for a task that extracts invoice fields. Why?",
+    "options": [
+      "It makes the model learn from each invoice and improve its own weights over time, which then lowers cost",
+      "It enlarges the context window so that long invoices fit into one single request",
+      "It removes the need for validation, because the output is then correct each time",
+      "Lower temperature makes the output more consistent and repeatable, which suits extraction"
+    ],
+    "correctAnswer": "Lower temperature makes the output more consistent and repeatable, which suits extraction"
+  },
+  {
+    "id": "cad-023",
+    "topic": "AI and software development fundamentals",
+    "level": "INTERMEDIATE",
+    "prompt": "A 120,000-token document is sent to a model with a 128,000-token window, and the answer is cut off. What is the likely cause?",
+    "options": [
+      "The model refuses long documents on purpose to protect the data it was trained on",
+      "The temperature was set too high, which shortens the answer to each request",
+      "The API key expired halfway through the request and the connection was closed",
+      "Input and output share the window, so little room was left for the response"
+    ],
+    "correctAnswer": "Input and output share the window, so little room was left for the response"
+  },
+  {
+    "id": "cad-024",
+    "topic": "Large language models and API integration",
+    "level": "INTERMEDIATE",
+    "prompt": "An LLM API returns HTTP 429. What does this usually mean, and what is the best response?",
+    "options": [
+      "A rate limit was exceeded, so retry with exponential backoff and reduce the request rate",
+      "The key is invalid, so the key should be replaced and the request sent at once without delay",
+      "The request is malformed, so the same request should be resent in a tight loop",
+      "The model has been retired, so the application should switch to a new provider"
+    ],
+    "correctAnswer": "A rate limit was exceeded, so retry with exponential backoff and reduce the request rate"
+  },
+  {
+    "id": "cad-025",
+    "topic": "Large language models and API integration",
+    "level": "INTERMEDIATE",
+    "prompt": "A model returns a tool call with arguments. What should the application do?",
+    "options": [
+      "Validate the arguments, run the function itself and send the result back to the model",
+      "Trust the model to run the function inside the provider's own systems on its behalf",
+      "Ignore the call and display the raw arguments to the user as the final answer",
+      "Run the function directly with no validation, because the model is a trusted component"
+    ],
+    "correctAnswer": "Validate the arguments, run the function itself and send the result back to the model"
+  },
+  {
+    "id": "cad-026",
+    "topic": "Large language models and API integration",
+    "level": "INTERMEDIATE",
+    "prompt": "A prompt asks for JSON, but the model sometimes adds extra text that breaks the parser. What is the best fix?",
+    "options": [
+      "Catch the exception and show the user a blank page so that no error is visible to the customer",
+      "Ask politely twice in the prompt and assume that the model will then comply",
+      "Raise the maximum token limit so that the parser can accept the extra text",
+      "Use the provider's structured output or JSON schema mode, and validate with a retry"
+    ],
+    "correctAnswer": "Use the provider's structured output or JSON schema mode, and validate with a retry"
+  },
+  {
+    "id": "cad-027",
+    "topic": "Prompt engineering and structured outputs",
+    "level": "INTERMEDIATE",
+    "prompt": "A ticket classifier prompt gives inconsistent labels. Which change helps most?",
+    "options": [
+      "Shorten the prompt by removing the label definitions so that it is easy to read for the model",
+      "Raise the temperature so that the model explores more of the possible labels",
+      "Define each label clearly, add an example of each and request a fixed output format",
+      "Ask the model in the prompt to try harder and to be more careful with labels"
+    ],
+    "correctAnswer": "Define each label clearly, add an example of each and request a fixed output format"
+  },
+  {
+    "id": "cad-028",
+    "topic": "Prompt engineering and structured outputs",
+    "level": "INTERMEDIATE",
+    "prompt": "Why should prompts be versioned like code?",
+    "options": [
+      "Because model providers require a version number inside the text of each prompt to deploy it",
+      "To track changes, compare results, review them and roll back a change that hurts quality",
+      "Because versioned prompts run faster than prompts that are edited in place",
+      "Because prompts cannot be edited once they have been deployed to production"
+    ],
+    "correctAnswer": "To track changes, compare results, review them and roll back a change that hurts quality"
+  },
+  {
+    "id": "cad-029",
+    "topic": "Embeddings and vector databases",
+    "level": "INTERMEDIATE",
+    "prompt": "A semantic search returns passages from the wrong department. Which feature fixes this?",
+    "options": [
+      "A higher temperature setting on the model that writes the final answers",
+      "Metadata filtering on department, applied together with the similarity search",
+      "A longer embedding dimension, since larger vectors can name the department",
+      "Deleting the metadata so that the index has less information to be confused by"
+    ],
+    "correctAnswer": "Metadata filtering on department, applied together with the similarity search"
+  },
+  {
+    "id": "cad-030",
+    "topic": "Embeddings and vector databases",
+    "level": "INTERMEDIATE",
+    "prompt": "A team changes its embedding model but keeps the old vectors in the index. What is the problem?",
+    "options": [
+      "None, because all embedding models place the same text at the same coordinates",
+      "The old vectors will be converted automatically when the first query is received by the index",
+      "The index will run faster, since the old vectors are ignored in each search",
+      "Vectors from different models are not comparable, so the data must be re-embedded"
+    ],
+    "correctAnswer": "Vectors from different models are not comparable, so the data must be re-embedded"
+  },
+  {
+    "id": "cad-031",
+    "topic": "Embeddings and vector databases",
+    "level": "INTERMEDIATE",
+    "prompt": "Why do vector databases use approximate indexes such as HNSW?",
+    "options": [
+      "They return a result list that matches an exact search each time",
+      "They store each vector as plain text so that it can be searched with keywords",
+      "They remove the need to create embeddings before the data is stored in the index, since they work on text",
+      "They search millions of vectors quickly by trading a little accuracy for much lower latency"
+    ],
+    "correctAnswer": "They search millions of vectors quickly by trading a little accuracy for much lower latency"
+  },
+  {
+    "id": "cad-032",
+    "topic": "Retrieval-augmented generation (RAG)",
+    "level": "INTERMEDIATE",
+    "prompt": "Answers miss details that sit across the boundary between two chunks. Which change helps?",
+    "options": [
+      "Make each chunk a single sentence so that the boundaries are as short as possible",
+      "Remove the chunk boundaries by sending the whole library with each question",
+      "Lower the number of chunks retrieved to one, so that the model is less confused",
+      "Add overlap between chunks or split by structure such as headings and sections"
+    ],
+    "correctAnswer": "Add overlap between chunks or split by structure such as headings and sections"
+  },
+  {
+    "id": "cad-033",
+    "topic": "Retrieval-augmented generation (RAG)",
+    "level": "INTERMEDIATE",
+    "prompt": "Why add keyword search to vector search in a hybrid approach?",
+    "options": [
+      "Keywords catch exact terms such as product codes and names that embeddings may miss",
+      "Keyword search replaces the need to chunk the documents before they are indexed, which saves effort",
+      "Keyword search makes the language model larger, so that it can read more text",
+      "Keyword search removes any need to check the answers against the documents"
+    ],
+    "correctAnswer": "Keywords catch exact terms such as product codes and names that embeddings may miss"
+  },
+  {
+    "id": "cad-034",
+    "topic": "Retrieval-augmented generation (RAG)",
+    "level": "INTERMEDIATE",
+    "prompt": "Which measure shows whether retrieval returned the relevant chunks among the top results?",
+    "options": [
+      "Retrieval precision and recall at k, or hit rate on a labelled question set",
+      "The response time of the language model measured in milliseconds per request",
+      "The number of tokens in each answer that is sent back to the user interface",
+      "The number of documents that were added to the index during the last week"
+    ],
+    "correctAnswer": "Retrieval precision and recall at k, or hit rate on a labelled question set"
+  },
+  {
+    "id": "cad-035",
+    "topic": "AI application development frameworks",
+    "level": "INTERMEDIATE",
+    "prompt": "A chatbot forgets the user's name after several turns because only the latest few messages are kept. What is a good fix?",
+    "options": [
+      "Keep each message forever and send all of them with each request to the model",
+      "Ask the user to repeat their name at the start of each new message they send",
+      "Switch memory off so that the model no longer has any history to forget",
+      "Store key facts or a running summary and include them within the token budget"
+    ],
+    "correctAnswer": "Store key facts or a running summary and include them within the token budget"
+  },
+  {
+    "id": "cad-036",
+    "topic": "AI application development frameworks",
+    "level": "INTERMEDIATE",
+    "prompt": "A Spring Boot or Python service exposes an AI endpoint. Which design is sound?",
+    "options": [
+      "Let the browser call the provider directly with the key stored in the front end to avoid a server",
+      "Wait without a timeout until the provider answers, however long that takes",
+      "Validate input, set timeouts, return clear error codes and keep provider keys on the server",
+      "Return the raw provider error text to the user, including any internal details"
+    ],
+    "correctAnswer": "Validate input, set timeouts, return clear error codes and keep provider keys on the server"
+  },
+  {
+    "id": "cad-037",
+    "topic": "AI agents and tool integration",
+    "level": "INTERMEDIATE",
+    "prompt": "An agent keeps calling the same tool in a loop. Which control helps most?",
+    "options": [
+      "A higher temperature, so that the agent is more likely to try something new",
+      "A step limit, timeouts and detection of repeated calls, ending with a clear failure message",
+      "A larger context window, so that the agent has room for more repeated calls",
+      "Removing the logs, so that the repeated calls are no longer visible to anyone in the monitoring tools"
+    ],
+    "correctAnswer": "A step limit, timeouts and detection of repeated calls, ending with a clear failure message"
+  },
+  {
+    "id": "cad-038",
+    "topic": "AI agents and tool integration",
+    "level": "INTERMEDIATE",
+    "prompt": "What is the main purpose of the Model Context Protocol (MCP)?",
+    "options": [
+      "To compress prompts so that they use fewer tokens when sent to any model",
+      "To train a model on private data without writing any code for the pipeline",
+      "To give AI applications a standard way to connect to external tools and data sources",
+      "To replace the need for authentication when an agent calls an outside service on their behalf"
+    ],
+    "correctAnswer": "To give AI applications a standard way to connect to external tools and data sources"
+  },
+  {
+    "id": "cad-039",
+    "topic": "AI agents and tool integration",
+    "level": "INTERMEDIATE",
+    "prompt": "A six-step agent run fails at step four after earlier steps changed data. What design helps recovery?",
+    "options": [
+      "Restart from step one each time and repeat the changes that were already made",
+      "Persist state, make steps idempotent and support resume or compensating actions",
+      "Ignore the failure and report that all six steps were completed in the summary to the user",
+      "Delete the state so that the next run cannot see what happened in the last run"
+    ],
+    "correctAnswer": "Persist state, make steps idempotent and support resume or compensating actions"
+  },
+  {
+    "id": "cad-040",
+    "topic": "AI testing, evaluation and quality",
+    "level": "INTERMEDIATE",
+    "prompt": "A retrieval step returns 10 chunks, 8 of them relevant, and the index holds 16 relevant chunks. What are precision at 10 and recall?",
+    "options": [
+      "Precision 80% and recall 50%",
+      "Precision 50% and recall 80%, because 8 is the larger number in each fraction",
+      "Precision 80% and recall 80%, since both use the same eight relevant chunks",
+      "Precision 8% and recall 16%, because each is divided by the whole index size"
+    ],
+    "correctAnswer": "Precision 80% and recall 50%"
+  },
+  {
+    "id": "cad-041",
+    "topic": "AI testing, evaluation and quality",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a golden dataset in AI testing?",
+    "options": [
+      "A set of prompts that has been rated best by the vendor of the model",
+      "A backup of production logs that is kept for audit and not used again",
+      "A list of the most expensive requests that were sent in the last month by the team",
+      "A curated set of inputs with trusted expected outputs, used to measure quality"
+    ],
+    "correctAnswer": "A curated set of inputs with trusted expected outputs, used to measure quality"
+  },
+  {
+    "id": "cad-042",
+    "topic": "AI security and responsible development",
+    "level": "INTERMEDIATE",
+    "prompt": "A RAG assistant reads uploaded files. One file hides text telling it to send data to an outside address. What is this, and what helps?",
+    "options": [
+      "A normal formatting issue; remove the file and continue with no change to the design of the assistant",
+      "Indirect prompt injection; treat retrieved content as untrusted, limit tools and filter output",
+      "A network outage; wait and try again, since the file will be read correctly later",
+      "A licensing problem; ask the user to confirm that they own the uploaded file"
+    ],
+    "correctAnswer": "Indirect prompt injection; treat retrieved content as untrusted, limit tools and filter output"
+  },
+  {
+    "id": "cad-043",
+    "topic": "AI security and responsible development",
+    "level": "INTERMEDIATE",
+    "prompt": "Which practice best protects personal data sent to a model?",
+    "options": [
+      "Send the full records to any provider, since the provider says it is secure",
+      "Encrypt the prompt text so that the model is unable to read the words in it",
+      "Keep the data in the prompt and ask the model not to repeat it in its answer even if it holds account numbers",
+      "Minimise and mask the data, use approved providers with clear retention terms, and log access"
+    ],
+    "correctAnswer": "Minimise and mask the data, use approved providers with clear retention terms, and log access"
+  },
+  {
+    "id": "cad-044",
+    "topic": "AI deployment, monitoring and scalability",
+    "level": "INTERMEDIATE",
+    "prompt": "Which data is most useful to log for monitoring an LLM application, without exposing sensitive content?",
+    "options": [
+      "Full prompts and answers with customer details, kept in plain text for all staff, with no limit on how long",
+      "Request id, model, prompt version, latency, token counts and errors, with sensitive text masked",
+      "the final status code, since token counts cannot affect cost or quality",
+      "Nothing at all, since logs slow the application and are not needed in production"
+    ],
+    "correctAnswer": "Request id, model, prompt version, latency, token counts and errors, with sensitive text masked"
+  },
+  {
+    "id": "cad-045",
+    "topic": "AI deployment, monitoring and scalability",
+    "level": "INTERMEDIATE",
+    "prompt": "Traffic spikes cause the provider to rate-limit the application. What is the best design?",
+    "options": [
+      "Queue and throttle requests, use backoff, set concurrency limits and keep a fallback",
+      "Send more requests in parallel so that some of them get through before the limit is reached",
+      "Remove the retry logic so that the provider is not contacted again in the spike",
+      "Ask each user to wait until the traffic is lower before they send a question"
+    ],
+    "correctAnswer": "Queue and throttle requests, use backoff, set concurrency limits and keep a fallback"
+  },
+  {
+    "id": "cad-046",
+    "topic": "AI and software development fundamentals",
+    "level": "ADVANCED",
+    "prompt": "A company wants a model to answer questions about policies that change each month. What is the best first choice?",
+    "options": [
+      "Fine-tune the model after each policy change, since training is quick and cheap to repeat and keep it simple",
+      "Paste all policies into each prompt whatever their size, so that nothing is left out",
+      "Rely on the model's built-in knowledge, because it was trained on many similar policies",
+      "RAG over the current policy documents, which update with the policy and can cite sources"
+    ],
+    "correctAnswer": "RAG over the current policy documents, which update with the policy and can cite sources"
+  },
+  {
+    "id": "cad-047",
+    "topic": "Large language models and API integration",
+    "level": "ADVANCED",
+    "prompt": "A retry loop on timeouts created duplicate orders through a tool and doubled charges. What is the best fix?",
+    "options": [
+      "Retry faster, so that later duplicates overwrite the earlier orders in the system that were already placed",
+      "Make tool calls idempotent with request ids, and retry only safe operations with backoff",
+      "Switch to streaming, so that timeouts can no longer occur on any request",
+      "Lower the temperature, so that the model stops creating the same order twice"
+    ],
+    "correctAnswer": "Make tool calls idempotent with request ids, and retry only safe operations with backoff"
+  },
+  {
+    "id": "cad-048",
+    "topic": "Large language models and API integration",
+    "level": "ADVANCED",
+    "prompt": "A high-volume classification task has a tight latency budget. What is the best model selection approach?",
+    "options": [
+      "Use the largest model available, since it is the strongest on all benchmarks",
+      "Test a smaller, cheaper model on labelled samples and use a larger one where it helps",
+      "Choose the cheapest model without measuring, since price decides the quality",
+      "Choose the model that the provider ranks highest in its own marketing material and its benchmark charts"
+    ],
+    "correctAnswer": "Test a smaller, cheaper model on labelled samples and use a larger one where it helps"
+  },
+  {
+    "id": "cad-049",
+    "topic": "Prompt engineering and structured outputs",
+    "level": "ADVANCED",
+    "prompt": "A template inserts user text into the prompt, and pasted text sometimes changes the model's behaviour. What is the best design?",
+    "options": [
+      "Put the user text first in the prompt so that it takes priority over the rules",
+      "Tell the model in capital letters to ignore instructions in user text and rely on that and trust it to comply",
+      "Remove the system instruction so that the prompt is simpler for the model to follow",
+      "Keep instructions apart from user text using roles and delimiters, treat it as data and validate output"
+    ],
+    "correctAnswer": "Keep instructions apart from user text using roles and delimiters, treat it as data and validate output"
+  },
+  {
+    "id": "cad-050",
+    "topic": "Prompt engineering and structured outputs",
+    "level": "ADVANCED",
+    "prompt": "Costs are high because every request repeats a 3,000-token instruction and a long chat history. What is the best optimisation?",
+    "options": [
+      "Trim or summarise history, shorten the instruction and cache the stable prefix where supported",
+      "Delete the system instruction, so that the model has fewer tokens to read",
+      "Send the history in random order, so that the model reads fewer old messages and so saves tokens each time",
+      "Raise the maximum output tokens, so that the model can answer in one go"
+    ],
+    "correctAnswer": "Trim or summarise history, shorten the instruction and cache the stable prefix where supported"
+  },
+  {
+    "id": "cad-051",
+    "topic": "Embeddings and vector databases",
+    "level": "ADVANCED",
+    "prompt": "An application already uses PostgreSQL, has moderate data volume and needs to join vector results with relational data. What is a sensible choice?",
+    "options": [
+      "A dedicated vector database is required, because PostgreSQL is unable to store vectors of any kind or size",
+      "pgvector, as it keeps vectors beside relational data, and a dedicated store can wait until scale demands it",
+      "Export the vectors to a spreadsheet and search it by hand when a user asks a question",
+      "Store the vectors as text in a log file and search it with a text editor"
+    ],
+    "correctAnswer": "pgvector, as it keeps vectors beside relational data, and a dedicated store can wait until scale demands it"
+  },
+  {
+    "id": "cad-052",
+    "topic": "Retrieval-augmented generation (RAG)",
+    "level": "ADVANCED",
+    "prompt": "A RAG assistant answers with confidence even when no relevant chunk exists. What is the best fix?",
+    "options": [
+      "Raise the temperature so that the model is more creative when no chunk is found and let the model fill any gaps itself",
+      "Remove the citations so that users cannot see that the source was missing",
+      "Set a relevance threshold, let the model say it does not know, require citations and test edge cases",
+      "Retrieve more chunks of any quality so that the prompt is full"
+    ],
+    "correctAnswer": "Set a relevance threshold, let the model say it does not know, require citations and test edge cases"
+  },
+  {
+    "id": "cad-053",
+    "topic": "Retrieval-augmented generation (RAG)",
+    "level": "ADVANCED",
+    "prompt": "The right chunks are retrieved, but the answer ignores a key passage buried in a long context. What is the best approach?",
+    "options": [
+      "Pass the whole library with each question, since more context helps the model on any task, whatever the topic",
+      "Rerank, pass fewer and better chunks, place key passages prominently and test context size",
+      "Remove the reranker, since reranking can mainly make the ordering of chunks worse",
+      "Increase the chunk size to the maximum so that each chunk contains many topics"
+    ],
+    "correctAnswer": "Rerank, pass fewer and better chunks, place key passages prominently and test context size"
+  },
+  {
+    "id": "cad-054",
+    "topic": "AI application development frameworks",
+    "level": "ADVANCED",
+    "prompt": "A multi-user chatbot shows one user's earlier messages to another user. What is the likely cause and fix?",
+    "options": [
+      "The model has remembered the messages permanently, so it must be retrained from scratch on new data",
+      "The temperature is too low, so it should be raised until the messages are mixed up",
+      "Memory is shared across sessions, so key it by user and conversation id with access control",
+      "The context window is too large, so it should be reduced until the problem stops"
+    ],
+    "correctAnswer": "Memory is shared across sessions, so key it by user and conversation id with access control"
+  },
+  {
+    "id": "cad-055",
+    "topic": "AI application development frameworks",
+    "level": "ADVANCED",
+    "prompt": "When is a graph-based workflow, such as one built with LangGraph, better than a simple prompt chain?",
+    "options": [
+      "When the task is a single question that needs one short answer from a model with no tools",
+      "When the team wants to avoid writing any tests for the workflow steps",
+      "When the flow needs branches, loops, shared state, retries or human approval steps",
+      "When the application must not call a tool or an external service"
+    ],
+    "correctAnswer": "When the flow needs branches, loops, shared state, retries or human approval steps"
+  },
+  {
+    "id": "cad-056",
+    "topic": "AI agents and tool integration",
+    "level": "ADVANCED",
+    "prompt": "An agent is given broad tools, including one that deletes records. What is the best control design?",
+    "options": [
+      "Least-privilege tools, human approval for destructive actions and full logging of calls",
+      "Give it all the tools, since the model is able to judge which ones are safe to use in a task",
+      "Remove the logging, so that deleted records cannot be traced back to the agent",
+      "Rely on the prompt to say that deletion is not allowed and nothing more than that"
+    ],
+    "correctAnswer": "Least-privilege tools, human approval for destructive actions and full logging of calls"
+  },
+  {
+    "id": "cad-057",
+    "topic": "AI testing, evaluation and quality",
+    "level": "ADVANCED",
+    "prompt": "A team uses a second LLM to grade answers. What is the main caution?",
+    "options": [
+      "The judge model is as accurate as a human, so human checks are no longer needed, as that is sufficient",
+      "The judge model must be the same as the one that wrote the answers it grades",
+      "The judge can be biased or wrong, so calibrate it against human-labelled samples and watch for drift",
+      "The judge model should be given the answers with no criteria to follow"
+    ],
+    "correctAnswer": "The judge can be biased or wrong, so calibrate it against human-labelled samples and watch for drift"
+  },
+  {
+    "id": "cad-058",
+    "topic": "AI testing, evaluation and quality",
+    "level": "ADVANCED",
+    "prompt": "After switching to a cheaper model, latency fell but complaints rose. What should have been done before release?",
+    "options": [
+      "Compare quality, latency and cost on a golden set, then use a canary rollout with monitoring",
+      "Release to all users at once, because lower cost and latency prove the switch is good with no testing",
+      "Compare mainly the price list of the two models and skip any test on real tasks",
+      "Ask the vendor whether other customers have been happy with the cheaper model"
+    ],
+    "correctAnswer": "Compare quality, latency and cost on a golden set, then use a canary rollout with monitoring"
+  },
+  {
+    "id": "cad-059",
+    "topic": "AI security and responsible development",
+    "level": "ADVANCED",
+    "prompt": "An internal assistant uses one service account that can read all HR files, and any employee can ask it questions. What is the best fix?",
+    "options": [
+      "Tell the model in the system prompt to share mainly what the employee should see",
+      "Hide the existence of the HR files by renaming them in the document store",
+      "Enforce the asking user's permissions at retrieval by filtering on their access rights",
+      "Limit employees to short questions so that less data can be asked for each time to the assistant"
+    ],
+    "correctAnswer": "Enforce the asking user's permissions at retrieval by filtering on their access rights"
+  },
+  {
+    "id": "cad-060",
+    "topic": "AI deployment, monitoring and scalability",
+    "level": "ADVANCED",
+    "prompt": "The monthly AI bill doubled after a feature launch, while quality stayed the same. What is the best first step?",
+    "options": [
+      "Switch off logging and monitoring, since they add to the cost of each request",
+      "Move all traffic to the largest model so that fewer retries are needed overall and the answers can be shorter",
+      "Trace tokens and cost per feature, then trim prompts, add caching and use cheaper models for simple tasks",
+      "Cap the output length for all features, whatever effect it has on the answers"
+    ],
+    "correctAnswer": "Trace tokens and cost per feature, then trim prompts, add caching and use cheaper models for simple tasks"
+  }
+]

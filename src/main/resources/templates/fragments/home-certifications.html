@@ -7,11 +7,12 @@
         <h2>Explore our certifications</h2>
     </div>
     <div class="home-cert-list">
-    <article class="home-cert" th:each="certification : ${certifications}" th:unless="${certification.code() == 'CAP' or certification.code() == 'CAAP' or certification.code() == 'CAHRP' or certification.code() == 'CAIFP' or certification.code() == 'CAIMP' or certification.code() == 'CAIBP'}">
+    <th:block th:each="code : ${ {'CAA', 'CAD', 'CGAS', 'CAAIS'} }">
+    <article class="home-cert" th:each="certification : ${certifications}" th:if="${certification.code() == code}">
         <div>
             <p class="eyebrow" th:text="${certification.levelLabel()}">BASIC LEVEL</p>
             <h3 th:text="${certification.title()}">Certified AI Associate (CAA) – Basic Level</h3>
-            <p th:text="${certification.code() == 'CAA' ? 'Learn AI fundamentals, machine learning, data, effective prompting, and responsible everyday use.' : certification.code() == 'CAIA' ? 'Design production AI systems with enterprise architecture, LLMs, agents, RAG, and security.' : certification.code() == 'CGAS' ? 'Build generative AI solutions with LLMs, prompts, embeddings, RAG, agents, and multimodal tools.' : 'Design and operate agentic AI with planning, tool use, memory, orchestration, and safety.'}">Explore the skills covered in this certification.</p>
+            <p th:text="${certification.code() == 'CAA' ? 'Learn AI fundamentals, machine learning, data, effective prompting, and responsible everyday use.' : certification.code() == 'CGAS' ? 'Build generative AI solutions with LLMs, prompts, embeddings, RAG, agents, and multimodal tools.' : certification.code() == 'CAD' ? 'Build AI software with model APIs, prompts, retrieval, agents, testing, and secure deployment.' : 'Design and operate agentic AI with planning, tool use, memory, orchestration, and safety.'}">Explore the skills covered in this certification.</p>
         </div>
         <dl>
             <div><dt>Questions</dt><dd th:text="${certification.questionCount()}">60</dd></div>
@@ -22,6 +23,7 @@
         <div class="home-cert-fee"><span>Exam fee</span><strong th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹1,999</strong></div>
         <a th:href="@{/pricing/{code}(code=${certification.code()})}">View certification <span aria-hidden="true">→</span></a>
     </article>
+    </th:block>
     </div>
     <a class="home-cert-view-all" th:href="@{/pricing}">View all certifications <span aria-hidden="true">→</span></a>
 </div>

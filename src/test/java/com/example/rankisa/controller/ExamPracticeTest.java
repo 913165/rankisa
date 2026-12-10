@@ -30,7 +30,7 @@ class ExamPracticeTest {
     private final ExamAccessService examAccessService = mock(ExamAccessService.class);
     private final ExamAttemptService examAttemptService = mock(ExamAttemptService.class);
     private final CertificationCatalog catalog = new CertificationCatalog(
-            999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999);
+            999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999);
     private final ExamController examController = new ExamController(
             questionBankService, examAccessService, examAttemptService, catalog,
             mock(CertificateTemplateService.class), mock(UserAccountService.class));

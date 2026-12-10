@@ -26,10 +26,36 @@
             <div><strong>2</strong><span>Attempts included</span></div>
             <div><strong th:text="'₹' + ${#numbers.formatInteger(certification.feeRupees(), 1, 'COMMA')}">₹1,999</strong><span>Exam fee</span></div>
         </div>
+        <h2>Who it's for</h2>
+        <div class="audience-chips">
+            <span th:each="audience : ${certification.detail().audience()}" th:text="${audience}">Java developers</span>
+        </div>
+        <h2>Prerequisites</h2>
+        <p class="certification-prerequisites" th:text="${certification.detail().prerequisites()}">Working knowledge of Java or Python, REST APIs, and JSON.</p>
         <h2>What's covered</h2>
         <ul class="covered-list">
-            <li th:each="topic : ${certification.covered()}" th:text="${topic}">Topic</li>
+            <li th:each="topic : ${certification.detail().topics()}">
+                <div>
+                    <span th:text="${topic.title()}">Topic</span>
+                    <small th:text="${topic.detail()}">Short description</small>
+                </div>
+            </li>
         </ul>
+        <h2>Exam blueprint</h2>
+        <div class="blueprint">
+            <div class="blueprint-row" th:each="item : ${certification.detail().blueprint()}">
+                <div>
+                    <div class="blueprint-name" th:text="${item.name()}">Topic</div>
+                    <div class="blueprint-bar"><i th:style="'width:' + ${item.percent() * 100.0 / certification.detail().blueprintScale()} + '%'"></i></div>
+                </div>
+                <div class="blueprint-percent" th:text="${item.percent()} + '%'">10%</div>
+            </div>
+        </div>
+        <h2>What you'll be able to do</h2>
+        <ul class="covered-list">
+            <li th:each="outcome : ${certification.detail().outcomes()}" th:text="${outcome}">Outcome</li>
+        </ul>
+        <p class="certification-note" th:text="${certification.detail().note()}">Questions are scenario-based.</p>
         <a class="guide-link" th:href="@{/pricing/{code}/guide(code=${certification.code()})}" th:download="|${certification.code()}-study-guide.pdf|">Download study guide (PDF)</a>
         <a class="auth-submit start-exam-link" th:href="@{/dashboard}" th:if="${signedIn}">Go to dashboard <span aria-hidden="true">→</span></a>
         <a class="auth-submit start-exam-link" th:href="@{/register}" th:unless="${signedIn}">Create account <span aria-hidden="true">→</span></a>

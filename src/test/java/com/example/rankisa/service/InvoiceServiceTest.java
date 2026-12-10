@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class InvoiceServiceTest {
     private final InvoiceService invoiceService = new InvoiceService(
             new CertificationCatalog(999, 1999, 1999, 1999, 1999,
-                    1999, 1999, 1999, 1999, 1999),
+                    1999, 1999, 1999, 1999, 1999, 1999),
             "");
 
     @Test

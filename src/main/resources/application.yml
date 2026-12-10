@@ -67,3 +67,5 @@ rankisa:
       fee-rupees: "${RANKISA_CAIMP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
     caibp:
       fee-rupees: "${RANKISA_CAIBP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    cad:
+      fee-rupees: "${RANKISA_CAD_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
