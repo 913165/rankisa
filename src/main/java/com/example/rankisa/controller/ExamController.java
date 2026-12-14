@@ -3,10 +3,10 @@ package com.example.rankisa.controller;
 import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.catalog.CertificationCatalog.Certification;
 import com.example.rankisa.service.CertificateTemplateService;
+import com.example.rankisa.service.CredentialService;
 import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.QuestionBankService;
-import com.example.rankisa.service.UserAccountService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -24,7 +24,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.UUID;
 import java.nio.charset.StandardCharsets;
 
 @Controller
@@ -35,26 +34,26 @@ public class ExamController {
     private final ExamAttemptService examAttemptService;
     private final CertificationCatalog catalog;
     private final CertificateTemplateService certificateTemplateService;
-    private final UserAccountService userAccountService;
+    private final CredentialService credentialService;
 
     public ExamController(QuestionBankService questionBankService, ExamAccessService examAccessService,
                           ExamAttemptService examAttemptService,
                           CertificationCatalog catalog, CertificateTemplateService certificateTemplateService,
-                          UserAccountService userAccountService) {
+                          CredentialService credentialService) {
         this.questionBankService = questionBankService;
         this.examAccessService = examAccessService;
         this.examAttemptService = examAttemptService;
         this.catalog = catalog;
         this.certificateTemplateService = certificateTemplateService;
-        this.userAccountService = userAccountService;
+        this.credentialService = credentialService;
     }
 
     @GetMapping("/exam/{code}")
-    public String exam(@PathVariable String code, HttpSession session, Model model) {
+    public String exam(@PathVariable String code, HttpSession session, Model model, Authentication authentication) {
         Certification certification = catalog.require(code);
         ExamResult result = (ExamResult) session.getAttribute(resultKey(certification.code()));
         if (result != null) {
-            return showResult(certification, result, false, model);
+            return showResult(certification, result, false, authentication, model);
         }
 
         SessionExam sessionExam = (SessionExam) session.getAttribute(examKey(certification.code()));
@@ -65,11 +64,12 @@ public class ExamController {
     }
 
     @GetMapping("/practice/{code}")
-    public String practiceExam(@PathVariable String code, HttpSession session, Model model) {
+    public String practiceExam(@PathVariable String code, HttpSession session, Model model,
+                               Authentication authentication) {
         Certification certification = catalog.require(code);
         ExamResult result = (ExamResult) session.getAttribute(practiceResultKey(certification.code()));
         if (result != null) {
-            return showResult(certification, result, true, model);
+            return showResult(certification, result, true, authentication, model);
         }
         SessionExam sessionExam = (SessionExam) session.getAttribute(practiceExamKey(certification.code()));
         if (sessionExam == null) {
@@ -148,7 +148,7 @@ public class ExamController {
         String examAttribute = practice ? practiceExamKey(certification.code()) : examKey(certification.code());
         ExamResult existingResult = (ExamResult) session.getAttribute(resultAttribute);
         if (existingResult != null) {
-            return showResult(certification, existingResult, practice, model);
+            return showResult(certification, existingResult, practice, authentication, model);
         }
 
         SessionExam sessionExam = (SessionExam) session.getAttribute(examAttribute);
@@ -180,18 +180,27 @@ public class ExamController {
         ExamResult result = new ExamResult(score, total, sessionExam.passingScore(), score >= sessionExam.passingScore(),
                 answered, timeExpired);
         if (!practice) {
-            examAttemptService.completeAttempt(authentication.getName(), certification.code(), result.passed());
+            examAttemptService.completeAttempt(authentication.getName(), certification.code(), result.passed(),
+                    score, total);
         }
         session.setAttribute(resultAttribute, result);
-        return showResult(certification, result, practice, model);
+        return showResult(certification, result, practice, authentication, model);
     }
 
-    private String showResult(Certification certification, ExamResult result, boolean practice, Model model) {
+    private String showResult(Certification certification, ExamResult result, boolean practice,
+                              Authentication authentication, Model model) {
         model.addAttribute("result", result);
         model.addAttribute("examTitle", certification.title());
         model.addAttribute("isPractice", practice);
         if (!practice) {
             model.addAttribute("certificateUrl", "/exam/" + certification.code() + "/certificate");
+        }
+        if (!practice && result.passed() && authentication != null) {
+            CredentialService.Share share = credentialService.share(authentication.getName(), certification.code());
+            model.addAttribute("certificateId", share.certificateId());
+            model.addAttribute("credentialUrl", share.publicUrl());
+            model.addAttribute("linkedInUrl", share.linkedInUrl());
+            model.addAttribute("credentialExpiresOn", share.expiresOnLabel());
         }
         return "result";
     }
@@ -204,14 +213,9 @@ public class ExamController {
         if (result == null || !result.passed()) {
             return ResponseEntity.notFound().build();
         }
-        String certificateId = (String) session.getAttribute(certificateIdKey(certification.code()));
-        if (certificateId == null) {
-            certificateId = "RKS-" + certification.code() + "-" + UUID.randomUUID().toString()
-                    .substring(0, 8).toUpperCase(Locale.ROOT);
-            session.setAttribute(certificateIdKey(certification.code()), certificateId);
-        }
+        CredentialService.Share share = credentialService.share(authentication.getName(), certification.code());
         String certificate = certificateTemplateService.render(
-                userAccountService.fullName(authentication.getName()), certification.title(), certificateId);
+                share.holderName(), certification.title(), share.certificateId(), share.issuedOn());
         return ResponseEntity.ok()
                 .contentType(new MediaType("text", "html", StandardCharsets.UTF_8))
                 .header(HttpHeaders.CONTENT_DISPOSITION,
@@ -269,10 +273,6 @@ public class ExamController {
 
     private static String practiceResultKey(String examCode) {
         return "practice-result:" + examCode;
-    }
-
-    private static String certificateIdKey(String examCode) {
-        return "certificate-id:" + examCode;
     }
 
     public record SessionExam(List<QuestionBankService.Question> questions, long startedAt, int passingScore,

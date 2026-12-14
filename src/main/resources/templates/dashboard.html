@@ -9,6 +9,7 @@
     <link rel="stylesheet" th:href="@{/account.css}">
     <script th:src="@{/theme.js}" defer></script>
     <script th:src="@{/dashboard.js}" defer></script>
+    <script th:src="@{/credential-share.js}" defer></script>
 </head>
 <body class="workspace-page">
 <header class="topbar workspace-topbar">
@@ -35,6 +36,18 @@
             <button class="button button-secondary" type="submit">Email invoice again</button>
         </form>
         <p class="exam-attempt-status" th:if="${exam.unlocked() and !exam.passed() and exam.attemptsRemaining() > 0}" th:text="'Two attempts included · ' + ${exam.attemptsRemaining()} + ' remaining'">Two attempts included · 2 remaining</p>
+        <section class="attempt-history" th:if="${exam.attemptsUsed() > 0}">
+            <p class="attempt-history-title">Previous attempts</p>
+            <ul th:if="${!exam.attemptHistory().isEmpty()}">
+                <li th:each="attempt : ${exam.attemptHistory()}">
+                    <span th:text="${attempt.completedOnLabel()}">13 Dec 2026, 6:40 pm</span>
+                    <strong th:text="${attempt.score()} + ' / ' + ${attempt.total()}">51 / 60</strong>
+                    <span th:text="${attempt.percent()} + '%'">85%</span>
+                    <span th:text="${attempt.passed()} ? 'Passed' : 'Not passed'">Passed</span>
+                </li>
+            </ul>
+            <p th:if="${exam.attemptHistory().size() < exam.attemptsUsed()}">Scores for earlier attempts were not saved.</p>
+        </section>
         <div class="notice notice-error exam-access-notice" role="alert" th:if="${param.attemptsExhausted != null and param.attemptsExhausted[0] == exam.code()}">You have used both attempts for this certification.</div>
         <div class="notice notice-success exam-access-notice" role="status" th:if="${param.alreadyPassed != null and param.alreadyPassed[0] == exam.code()}">You have already passed this certification.</div>
         <section class="exam-access" th:if="${!exam.unlocked() and !exam.inProgress() and !exam.submitted()}">
@@ -57,7 +70,16 @@
         <button class="auth-submit start-exam-link" type="button" th:if="${exam.unlocked() and exam.attemptsRemaining() > 0 and !exam.passed() and !exam.inProgress() and !exam.submitted()}" th:attr="data-start-action=@{/exam/{code}/start(code=${exam.code()})},data-questions=${exam.questionCount()},data-minutes=${exam.durationMinutes()},data-pass=${exam.passingScore() + ' / ' + exam.questionCount()}">Start Exam <span aria-hidden="true">→</span></button>
         <a class="auth-submit start-exam-link" th:href="@{/exam/{code}(code=${exam.code()})}" th:if="${exam.inProgress()}">Resume Exam <span aria-hidden="true">→</span></a>
         <a class="auth-submit start-exam-link" th:href="@{/exam/{code}(code=${exam.code()})}" th:if="${exam.submitted()}">View Result <span aria-hidden="true">→</span></a>
-        <p class="exam-access-lead" th:if="${exam.passed()}">You have passed this certification.</p>
+        <section class="credential-share" th:if="${exam.passed()}">
+            <p class="exam-access-lead">You have passed. Share this link so anyone can verify the credential.</p>
+            <p class="credential-id">Credential ID <strong th:text="${exam.certificateId()}">RKS-CAD-1</strong></p>
+            <p class="credential-id">Valid until <strong th:text="${exam.credentialExpiresOn()}">December 12, 2029</strong></p>
+            <p class="credential-url" th:text="${exam.credentialUrl()}">https://rankisa.in/credentials/RKS-CAD-1</p>
+            <div class="credential-actions">
+                <button class="button button-secondary" type="button" th:attr="data-copy-credential=${exam.credentialUrl()}">Copy link</button>
+                <a class="button button-primary" th:href="${exam.linkedInUrl()}" target="_blank" rel="noopener">Add to LinkedIn</a>
+            </div>
+        </section>
         <p class="exam-access-lead" th:if="${exam.unlocked() and !exam.passed() and exam.attemptsRemaining() == 0}">No attempts remain for this certification.</p>
     </section>
     </div>

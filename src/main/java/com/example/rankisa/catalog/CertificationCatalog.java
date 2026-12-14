@@ -20,12 +20,14 @@ public class CertificationCatalog {
             @Value("${rankisa.exam.caifp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int financeProfessionalFeeRupees,
             @Value("${rankisa.exam.caimp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int marketingProfessionalFeeRupees,
             @Value("${rankisa.exam.caibp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int bankingProfessionalFeeRupees,
+            @Value("${rankisa.exam.caba.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int businessAnalystFeeRupees,
             @Value("${rankisa.exam.cad.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int softwareDeveloperFeeRupees) {
         if (associateFeeRupees < 0 || professionalFeeRupees < 0 || architectFeeRupees < 0
                 || generativeAiSpecialistFeeRupees < 0 || agenticAiSpecialistFeeRupees < 0
                 || accountingProfessionalFeeRupees < 0 || hrProfessionalFeeRupees < 0
                 || financeProfessionalFeeRupees < 0 || marketingProfessionalFeeRupees < 0
-                || bankingProfessionalFeeRupees < 0 || softwareDeveloperFeeRupees < 0) {
+                || bankingProfessionalFeeRupees < 0 || businessAnalystFeeRupees < 0
+                || softwareDeveloperFeeRupees < 0) {
             throw new IllegalArgumentException("Certification fees cannot be negative.");
         }
         this.certifications = List.of(
@@ -267,6 +269,41 @@ public class CertificationCatalog {
                                         "Plan agent adoption without giving up accountability"),
                                 "Questions use banking scenarios. They do not replace regulatory or credit policy."),
                         bankingProfessionalFeeRupees),
+                exam("CABA", "Certified AI Business Analyst (CABA)", "PROFESSIONAL LEVEL",
+                        "Use AI for requirements, process models, user stories, analysis, prototypes, and testing, with the analyst still accountable.",
+                        detail(List.of("Business analysts", "Product analysts", "Process analysts", "Requirements leads", "Moving into AI"),
+                                "Working knowledge of business analysis, such as requirements, stakeholders, or process models. No programming background needed.",
+                                List.of(
+                                        topic("Introduction to AI for business analysts", "What generative AI and language models can draft, and what the analyst must still judge"),
+                                        topic("Prompt engineering", "Roles, context, constraints, output format, and reusable prompt templates"),
+                                        topic("AI for requirements gathering", "Interviews, workshops, and checking AI notes against what stakeholders actually said"),
+                                        topic("AI for BRD documentation", "Business need, scope, functional requirements, and quality constraints"),
+                                        topic("AI for user stories", "Story format, acceptance criteria, INVEST, and splitting epics"),
+                                        topic("AI for process modelling", "AS-IS and TO-BE processes, and BPMN decisions"),
+                                        topic("AI for gap and impact analysis", "Current state versus the desired future, and who the change affects"),
+                                        topic("AI for data analysis", "Questions, SQL, and checking the numbers before they go into a requirement"),
+                                        topic("AI for wireframes and prototyping", "Low-detail layouts and interactive models used to test a design"),
+                                        topic("AI for testing and QA", "Test cases and user acceptance testing tied back to requirements"),
+                                        topic("AI agents for business analysts", "Connecting tools to sources, including MCP, without handing over the decision"),
+                                        topic("Real-world business analysis project", "Starting from the problem, stakeholders, and objectives")),
+                                List.of(blueprint("Introduction to AI for business analysts", 8),
+                                        blueprint("Prompt engineering", 8),
+                                        blueprint("AI for requirements gathering", 8),
+                                        blueprint("AI for BRD documentation", 8),
+                                        blueprint("AI for user stories", 8),
+                                        blueprint("AI for process modelling", 9),
+                                        blueprint("AI for gap and impact analysis", 8),
+                                        blueprint("AI for data analysis", 9),
+                                        blueprint("AI for wireframes and prototyping", 8),
+                                        blueprint("AI for testing and QA", 8),
+                                        blueprint("AI agents for business analysts", 9),
+                                        blueprint("Real-world business analysis project", 9)),
+                                List.of("Draft requirements and stories with AI, then confirm them with stakeholders",
+                                        "Model an AS-IS and TO-BE process and explain the gap",
+                                        "Turn analysis into wireframes, prototypes, and test cases",
+                                        "Keep business judgment, sources, and acceptance with the analyst"),
+                                "Questions use business-analysis scenarios. They do not replace stakeholder agreement or a signed-off requirement."),
+                        businessAnalystFeeRupees),
                 exam("CAD", "Certified AI Software Developer (CAD)", "PROFESSIONAL LEVEL",
                         "Build AI applications with language-model APIs, prompts, retrieval, agents, testing, and secure deployment.",
                         detail(List.of("Java developers", "Python developers", "Full-stack engineers", "Backend developers", "Moving into AI"),

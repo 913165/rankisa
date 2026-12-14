@@ -1,6 +1,7 @@
 package com.example.rankisa.controller;
 
 import com.example.rankisa.catalog.CertificationCatalog;
+import com.example.rankisa.service.CredentialService;
 import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.ExamSimulationService;
@@ -47,6 +48,7 @@ public class AccountController {
     private final ExamSimulationService simulationService;
     private final ExamAccessService examAccessService;
     private final ExamAttemptService examAttemptService;
+    private final CredentialService credentialService;
     private final CertificationCatalog catalog;
     private final QuestionBankService questionBankService;
     private final EmailService emailService;
@@ -56,7 +58,7 @@ public class AccountController {
 
     public AccountController(UserAccountService userAccountService, JdbcTemplate jdbcTemplate,
                              ExamSimulationService simulationService, ExamAccessService examAccessService,
-                             ExamAttemptService examAttemptService,
+                             ExamAttemptService examAttemptService, CredentialService credentialService,
                              CertificationCatalog catalog, QuestionBankService questionBankService,
                              EmailService emailService, PaymentService paymentService,
                              PasswordResetService passwordResetService,
@@ -66,6 +68,7 @@ public class AccountController {
         this.simulationService = simulationService;
         this.examAccessService = examAccessService;
         this.examAttemptService = examAttemptService;
+        this.credentialService = credentialService;
         this.catalog = catalog;
         this.questionBankService = questionBankService;
         this.emailService = emailService;
@@ -202,14 +205,22 @@ public class AccountController {
             model.addAttribute("email", email);
             return "register";
         }
+        boolean welcomeSent = true;
         try {
             emailService.sendWelcome(normalizedEmail, normalizedFirstName);
         } catch (MailException exception) {
+            welcomeSent = false;
             logger.error("Account was created, but the welcome email could not be sent to {}.",
                     normalizedEmail, exception);
-            return "redirect:/login?registered&welcomeEmailFailed";
         }
-        return "redirect:/login?registered";
+        try {
+            emailService.notifyNewAccount(normalizedFirstName, normalizedLastName, normalizedEmail);
+        } catch (MailException exception) {
+            logger.error("Account was created, but the new-account notice could not be sent.", exception);
+        }
+        return welcomeSent
+                ? "redirect:/login?registered"
+                : "redirect:/login?registered&welcomeEmailFailed";
     }
 
     @GetMapping("/forgot-password")
@@ -324,6 +335,9 @@ public class AccountController {
                     .orElse(null);
             String invoiceTransactionId = paidPayment == null ? null : paidPayment.transactionId();
             boolean invoiceEmailSent = paidPayment != null && paidPayment.invoiceEmailSentAt() != null;
+            CredentialService.Share credential = attempts.passed()
+                    ? credentialService.share(authentication.getName(), certification.code()) : null;
+            var attemptHistory = examAttemptService.results(authentication.getName(), certification.code());
             exams.add(new LearnerExam(
                     certification.code(),
                     certification.title(),
@@ -343,7 +357,12 @@ public class AccountController {
                     access.discountCode(),
                     access.discountPercent(),
                     invoiceTransactionId,
-                    invoiceEmailSent));
+                    invoiceEmailSent,
+                    credential == null ? null : credential.certificateId(),
+                    credential == null ? null : credential.publicUrl(),
+                    credential == null ? null : credential.linkedInUrl(),
+                    credential == null ? null : credential.expiresOnLabel(),
+                    attemptHistory));
         }
         model.addAttribute("exams", exams);
         return "dashboard";
@@ -353,6 +372,9 @@ public class AccountController {
                               int durationMinutes, int passPercent, int passingScore, int amountDue, boolean unlocked,
                               boolean inProgress, boolean submitted, int attemptsUsed,
                               int attemptsRemaining, boolean passed, String discountCode, Integer discountPercent,
-                              String invoiceTransactionId, boolean invoiceEmailSent) {
+                              String invoiceTransactionId, boolean invoiceEmailSent,
+                              String certificateId, String credentialUrl, String linkedInUrl,
+                              String credentialExpiresOn,
+                              java.util.List<ExamAttemptService.AttemptResult> attemptHistory) {
     }
 }

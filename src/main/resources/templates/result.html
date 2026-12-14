@@ -7,6 +7,7 @@
     <title th:text="${examTitle ?: 'Exam result'} + ' | RANKISA'">Exam result | RANKISA</title>
     <link rel="stylesheet" th:href="@{/styles.css}">
     <script th:src="@{/theme.js}" defer></script>
+    <script th:src="@{/credential-share.js}" defer></script>
 </head>
 <body class="result-page">
 <header class="topbar">
@@ -35,6 +36,16 @@
         <div><strong th:text="${result.total() - result.answered()}">0</strong><span>Unanswered</span></div>
     </div>
     <a class="certificate-download" th:if="${!isPractice and result.passed()}" th:href="${certificateUrl}" target="_blank" rel="noopener">View / Print Certificate</a>
+    <section class="credential-share" th:if="${!isPractice and result.passed() and credentialUrl != null}">
+        <p class="credential-id">Credential ID <strong th:text="${certificateId}">RKS-CAD-1</strong></p>
+        <p class="credential-id">Valid until <strong th:text="${credentialExpiresOn}">December 12, 2029</strong></p>
+        <p class="credential-url" th:text="${credentialUrl}">https://rankisa.in/credentials/RKS-CAD-1</p>
+        <p class="credential-note">Put this link in the LinkedIn credential URL. Show credential opens this RANKISA page.</p>
+        <div class="credential-actions">
+            <button class="button button-secondary" type="button" th:attr="data-copy-credential=${credentialUrl}">Copy link</button>
+            <a class="button button-primary" th:href="${linkedInUrl}" target="_blank" rel="noopener">Add to LinkedIn</a>
+        </div>
+    </section>
     <p class="timeout-note" th:if="${result.timeExpired()}">The time limit was reached. Your answers at submission were evaluated.</p>
     <a class="certificate-download" th:if="${isPractice}" th:href="@{/dashboard}">Back to dashboard</a>
     <p class="final-note" th:unless="${isPractice}">Your result has been recorded.</p>

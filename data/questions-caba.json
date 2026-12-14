@@ -1,0 +1,782 @@
+[
+  {
+    "id": "caba-001",
+    "topic": "Introduction to AI for business analysts",
+    "level": "EASY",
+    "prompt": "What is generative AI?",
+    "options": [
+      "AI that mainly sorts existing records into folders by date, with no new content produced",
+      "AI that replaces the database in which the organisation keeps all its customer records",
+      "AI that creates new content, such as text, tables or diagrams, in response to a prompt",
+      "AI that is built into a spreadsheet to add up each column of numbers on its own"
+    ],
+    "correctAnswer": "AI that creates new content, such as text, tables or diagrams, in response to a prompt"
+  },
+  {
+    "id": "caba-002",
+    "topic": "Introduction to AI for business analysts",
+    "level": "EASY",
+    "prompt": "What is a large language model (LLM)?",
+    "options": [
+      "A database that stores each document of the organisation in a very large table",
+      "A model trained on very large amounts of text so that it can understand and generate language",
+      "A spreadsheet function that translates cell contents into a number of languages for its staff and customers",
+      "A hardware device that is fitted in a server to make the network run faster"
+    ],
+    "correctAnswer": "A model trained on very large amounts of text so that it can understand and generate language"
+  },
+  {
+    "id": "caba-003",
+    "topic": "Prompt engineering",
+    "level": "EASY",
+    "prompt": "What is a prompt?",
+    "options": [
+      "The instruction and context that you give an AI tool in order to get a response",
+      "The time at which an AI tool starts to process all of the day's requests",
+      "A password that an analyst enters before the AI tool will open a document in the morning",
+      "A report that the AI tool prints when it has finished each of its tasks"
+    ],
+    "correctAnswer": "The instruction and context that you give an AI tool in order to get a response"
+  },
+  {
+    "id": "caba-004",
+    "topic": "Prompt engineering",
+    "level": "EASY",
+    "prompt": "Which elements make a prompt more effective?",
+    "options": [
+      "A very short request that leaves the tool to guess what the analyst wants",
+      "A long list of unrelated facts with no instruction on what to do with them",
+      "A polite greeting, repeated several times, and no description of the task",
+      "A clear role, task, context, constraints and output format"
+    ],
+    "correctAnswer": "A clear role, task, context, constraints and output format"
+  },
+  {
+    "id": "caba-005",
+    "topic": "AI for requirements gathering",
+    "level": "EASY",
+    "prompt": "What is requirement elicitation?",
+    "options": [
+      "Drawing out needs from stakeholders through interviews, workshops, observation and documents",
+      "Writing the final version of the code that the development team will release",
+      "Testing a finished product with real customers once it has been put live",
+      "Preparing the budget for a project before any stakeholder has been identified by the sponsor"
+    ],
+    "correctAnswer": "Drawing out needs from stakeholders through interviews, workshops, observation and documents"
+  },
+  {
+    "id": "caba-006",
+    "topic": "AI for requirements gathering",
+    "level": "EASY",
+    "prompt": "Which type of question is best at the start of a stakeholder interview?",
+    "options": [
+      "Yes or no questions that finish each topic in a few seconds and move on to the next on the topic",
+      "Open-ended questions that let the stakeholder describe goals and problems in their own words",
+      "Leading questions that suggest the answer that the analyst already expects to hear",
+      "Technical questions about the database design that the project team intends to use"
+    ],
+    "correctAnswer": "Open-ended questions that let the stakeholder describe goals and problems in their own words"
+  },
+  {
+    "id": "caba-007",
+    "topic": "AI for BRD documentation",
+    "level": "EASY",
+    "prompt": "What does a business requirements document (BRD) describe?",
+    "options": [
+      "The source code and the database tables that the developers have written for a project",
+      "The daily timesheets of the people who are working on the project team",
+      "The business need, objectives, scope and requirements of a project, in business terms",
+      "The marketing plan that the company will use once the product has been launched"
+    ],
+    "correctAnswer": "The business need, objectives, scope and requirements of a project, in business terms"
+  },
+  {
+    "id": "caba-008",
+    "topic": "AI for BRD documentation",
+    "level": "EASY",
+    "prompt": "What is a non-functional requirement?",
+    "options": [
+      "A requirement that the project team has decided to leave out of the project scope by the sponsor",
+      "A requirement that describes a feature which no user is going to need to use",
+      "A requirement that has been written by someone who is not a business analyst",
+      "A quality or constraint of the solution, such as performance, security or availability"
+    ],
+    "correctAnswer": "A quality or constraint of the solution, such as performance, security or availability"
+  },
+  {
+    "id": "caba-009",
+    "topic": "AI for user stories",
+    "level": "EASY",
+    "prompt": "What is the standard format of a user story?",
+    "options": [
+      "As a [role], I want [goal], so that [benefit]",
+      "Given [context], when [action], then [outcome], in the form of a test script",
+      "The system shall [action] within [time], in the form of a formal requirement",
+      "Step 1 [action], step 2 [action], step 3 [action], in the form of a procedure"
+    ],
+    "correctAnswer": "As a [role], I want [goal], so that [benefit]"
+  },
+  {
+    "id": "caba-010",
+    "topic": "AI for user stories",
+    "level": "EASY",
+    "prompt": "What do acceptance criteria describe?",
+    "options": [
+      "The names of the developers who have been assigned to build the story",
+      "The estimated cost of the story, expressed in days of effort per developer",
+      "The conditions that must be met for a story to be accepted as done",
+      "The colours and fonts that the screen for the story is going to use"
+    ],
+    "correctAnswer": "The conditions that must be met for a story to be accepted as done"
+  },
+  {
+    "id": "caba-011",
+    "topic": "AI for process modelling",
+    "level": "EASY",
+    "prompt": "What is an AS-IS process model?",
+    "options": [
+      "A design of how the process will work after the new system is introduced",
+      "A list of the software licences that the process team has bought so far",
+      "A description of how the process works today",
+      "A plan of the training sessions for the people who work in the process"
+    ],
+    "correctAnswer": "A description of how the process works today"
+  },
+  {
+    "id": "caba-012",
+    "topic": "AI for process modelling",
+    "level": "EASY",
+    "prompt": "What is BPMN?",
+    "options": [
+      "A standard notation for drawing business process models",
+      "A programming language that is used to build the screens of a web application",
+      "A database format that is used for storing the records of a business process",
+      "A project method that is used to plan the budget of a business process"
+    ],
+    "correctAnswer": "A standard notation for drawing business process models"
+  },
+  {
+    "id": "caba-013",
+    "topic": "AI for gap and impact analysis",
+    "level": "EASY",
+    "prompt": "What is a gap analysis?",
+    "options": [
+      "Comparing the current state with the desired future state to identify what is missing",
+      "Calculating the profit that a project is expected to make in its first year for the company",
+      "Listing the tests that have been run on a system before it is released",
+      "Measuring the time that a team spends in meetings during a project"
+    ],
+    "correctAnswer": "Comparing the current state with the desired future state to identify what is missing"
+  },
+  {
+    "id": "caba-014",
+    "topic": "AI for data analysis",
+    "level": "EASY",
+    "prompt": "What is SQL used for?",
+    "options": [
+      "Drawing process diagrams for the workflows that a business uses",
+      "Writing the text of requirements documents for a project team",
+      "Sending email messages to stakeholders of a project in bulk",
+      "Querying and managing data held in a relational database"
+    ],
+    "correctAnswer": "Querying and managing data held in a relational database"
+  },
+  {
+    "id": "caba-015",
+    "topic": "AI for wireframes and prototyping",
+    "level": "EASY",
+    "prompt": "What is a wireframe?",
+    "options": [
+      "A finished and fully coloured design of a screen with all the final images",
+      "A piece of code that makes a screen respond to the clicks of the user",
+      "A simple, low-detail layout of a screen that shows structure and the placement of content",
+      "A document that lists the legal terms for the use of a website by its users and its privacy policy"
+    ],
+    "correctAnswer": "A simple, low-detail layout of a screen that shows structure and the placement of content"
+  },
+  {
+    "id": "caba-016",
+    "topic": "AI for wireframes and prototyping",
+    "level": "EASY",
+    "prompt": "What is a prototype?",
+    "options": [
+      "The final version of a product after it has been released to each customer by the team",
+      "An interactive model of a product, used to test the design before it is built",
+      "A written report on the problems found in the version that is live today",
+      "A budget that shows the cost of building a product over the first year"
+    ],
+    "correctAnswer": "An interactive model of a product, used to test the design before it is built"
+  },
+  {
+    "id": "caba-017",
+    "topic": "AI for testing and QA",
+    "level": "EASY",
+    "prompt": "What is a test case?",
+    "options": [
+      "A list of the people who will use the system once it has gone live",
+      "A set of steps, inputs and expected results used to check a requirement",
+      "A budget estimate for the cost of testing a new system in the next year",
+      "A copy of the source code that the developers have written for a feature"
+    ],
+    "correctAnswer": "A set of steps, inputs and expected results used to check a requirement"
+  },
+  {
+    "id": "caba-018",
+    "topic": "AI for testing and QA",
+    "level": "EASY",
+    "prompt": "What is user acceptance testing (UAT)?",
+    "options": [
+      "Testing in which business users confirm that the solution meets their needs",
+      "Testing of the code by the developers before they hand it to the business",
+      "Testing of the network speed by the infrastructure team during the night",
+      "Testing of the training material by the human resources team of the company"
+    ],
+    "correctAnswer": "Testing in which business users confirm that the solution meets their needs"
+  },
+  {
+    "id": "caba-019",
+    "topic": "AI agents for business analysts",
+    "level": "EASY",
+    "prompt": "What is the Model Context Protocol (MCP)?",
+    "options": [
+      "A method for scoring the quality of the requirements in a business document",
+      "A format for drawing process diagrams that is used in business analysis",
+      "A standard way to connect AI tools to data sources and other tools",
+      "A programming language used to write the screens for a web application"
+    ],
+    "correctAnswer": "A standard way to connect AI tools to data sources and other tools"
+  },
+  {
+    "id": "caba-020",
+    "topic": "Real-world business analysis project",
+    "level": "EASY",
+    "prompt": "What is the first step in a real business analysis project?",
+    "options": [
+      "Write the test cases for the features that the system will have",
+      "Understand the business problem, objectives and stakeholders",
+      "Draw the wireframes for each screen of the finished product",
+      "Ask the developers to start building the features straight away"
+    ],
+    "correctAnswer": "Understand the business problem, objectives and stakeholders"
+  },
+  {
+    "id": "caba-021",
+    "topic": "Introduction to AI for business analysts",
+    "level": "INTERMEDIATE",
+    "prompt": "Which task is a business analyst best placed to keep, rather than hand to AI?",
+    "options": [
+      "Typing meeting notes word for word from a recording of the conversation",
+      "Reformatting a table of requirements into the layout of a standard template for the whole project",
+      "Fixing the spelling and grammar in the first draft of a status report",
+      "Judging business context, challenging assumptions and agreeing priorities with stakeholders"
+    ],
+    "correctAnswer": "Judging business context, challenging assumptions and agreeing priorities with stakeholders"
+  },
+  {
+    "id": "caba-022",
+    "topic": "Introduction to AI for business analysts",
+    "level": "INTERMEDIATE",
+    "prompt": "Why must an analyst check AI-generated requirements?",
+    "options": [
+      "AI tools remove all the nouns from a text, so the analyst has to add them back in in the document",
+      "AI tools are slower than people, so the analyst has to finish the writing on time",
+      "AI tools cannot produce a table, so the analyst has to build the layout by hand",
+      "AI can invent details or misread context, so they must be validated against sources"
+    ],
+    "correctAnswer": "AI can invent details or misread context, so they must be validated against sources"
+  },
+  {
+    "id": "caba-023",
+    "topic": "Prompt engineering",
+    "level": "INTERMEDIATE",
+    "prompt": "An analyst retypes the same long prompt for meeting notes every week. What is the best improvement?",
+    "options": [
+      "Make the prompt shorter each week until the tool no longer needs any detail",
+      "Ask a colleague to type the prompt each week so that the analyst saves time",
+      "Use a different tool each week so that the tool does not see the same prompt and so keep it fresh",
+      "Save a reusable prompt template with placeholders for project, audience and output format"
+    ],
+    "correctAnswer": "Save a reusable prompt template with placeholders for project, audience and output format"
+  },
+  {
+    "id": "caba-024",
+    "topic": "Prompt engineering",
+    "level": "INTERMEDIATE",
+    "prompt": "What is context engineering?",
+    "options": [
+      "Supplying the right background, such as documents, a glossary and constraints, so output fits the project",
+      "Building the physical rooms in which workshops are held with stakeholders",
+      "Writing code that converts a spreadsheet into a document in the correct layout",
+      "Removing all background information from a prompt so that it is short and clear and the tool starts fresh"
+    ],
+    "correctAnswer": "Supplying the right background, such as documents, a glossary and constraints, so output fits the project"
+  },
+  {
+    "id": "caba-025",
+    "topic": "AI for requirements gathering",
+    "level": "INTERMEDIATE",
+    "prompt": "AI turns an interview recording into a list of requirements. What should the analyst do before treating it as final?",
+    "options": [
+      "Review it against the recording or notes, resolve ambiguities and confirm it with the stakeholder",
+      "Send it straight to the development team, since the tool has used the exact words of the interview",
+      "Delete any requirement that the tool has written in more than one sentence",
+      "Ask the tool to confirm that its own list is correct and then close the matter"
+    ],
+    "correctAnswer": "Review it against the recording or notes, resolve ambiguities and confirm it with the stakeholder"
+  },
+  {
+    "id": "caba-026",
+    "topic": "AI for requirements gathering",
+    "level": "INTERMEDIATE",
+    "prompt": "Two stakeholders give conflicting requirements for a report. What is the best next step?",
+    "options": [
+      "Include both requirements and let the developers pick whichever is easier to build on the project",
+      "Choose the requirement from the stakeholder who has the most senior job title",
+      "Remove both requirements from the scope so that nobody is upset by the decision",
+      "Clarify the goals, trace them to business objectives and let the sponsor decide if needed"
+    ],
+    "correctAnswer": "Clarify the goals, trace them to business objectives and let the sponsor decide if needed"
+  },
+  {
+    "id": "caba-027",
+    "topic": "AI for BRD documentation",
+    "level": "INTERMEDIATE",
+    "prompt": "Which statement is a functional requirement?",
+    "options": [
+      "The system shall respond to each search request within two seconds at peak load",
+      "The system shall be available to users for 99.9% of the time in each month",
+      "The system shall let a customer download an invoice as a PDF file",
+      "The system shall encrypt all customer data while it is stored in the database"
+    ],
+    "correctAnswer": "The system shall let a customer download an invoice as a PDF file"
+  },
+  {
+    "id": "caba-028",
+    "topic": "AI for BRD documentation",
+    "level": "INTERMEDIATE",
+    "prompt": "Which requirement is best written?",
+    "options": [
+      "The system shall send a friendly and useful email to customers as soon as it can",
+      "The system shall email an order confirmation to the customer within five minutes of payment",
+      "The system shall have a fast and easy checkout that all customers will like",
+      "The system shall provide good order notifications to the customers where possible for the project"
+    ],
+    "correctAnswer": "The system shall email an order confirmation to the customer within five minutes of payment"
+  },
+  {
+    "id": "caba-029",
+    "topic": "AI for user stories",
+    "level": "INTERMEDIATE",
+    "prompt": "What does INVEST stand for in user story quality?",
+    "options": [
+      "Integrated, Numbered, Verified, Estimated, Scheduled, Tracked",
+      "Independent, Negotiable, Valuable, Estimable, Small, Testable",
+      "Internal, Necessary, Variable, Essential, Standard, Timed",
+      "Incremental, Noted, Visible, Evaluated, Signed, Tested"
+    ],
+    "correctAnswer": "Independent, Negotiable, Valuable, Estimable, Small, Testable"
+  },
+  {
+    "id": "caba-030",
+    "topic": "AI for user stories",
+    "level": "INTERMEDIATE",
+    "prompt": "AI writes \"As a customer, I want a complete online store.\" What is the best action?",
+    "options": [
+      "Accept it as a single story, since it names a role, a goal and a benefit",
+      "Send it to the developers as it is and let them decide how to split the work",
+      "Delete the role from the story so that it applies to each type of user",
+      "Treat it as an epic and split it into small, independent, testable stories"
+    ],
+    "correctAnswer": "Treat it as an epic and split it into small, independent, testable stories"
+  },
+  {
+    "id": "caba-031",
+    "topic": "AI for process modelling",
+    "level": "INTERMEDIATE",
+    "prompt": "In BPMN, which element shows a decision point where the flow can split?",
+    "options": [
+      "A start event, because it shows where the process begins for a customer",
+      "A pool, because it represents the organisation that owns the process",
+      "A message flow, because it carries a request from one participant to another",
+      "A gateway"
+    ],
+    "correctAnswer": "A gateway"
+  },
+  {
+    "id": "caba-032",
+    "topic": "AI for process modelling",
+    "level": "INTERMEDIATE",
+    "prompt": "What is the purpose of a TO-BE process model?",
+    "options": [
+      "To record the process as it is today, with all its problems left in place and unchanged",
+      "To list the people who will be made redundant when the process is changed",
+      "To store the log of each transaction that the process has handled to date",
+      "To show the improved future process, addressing the pain points found in the AS-IS model"
+    ],
+    "correctAnswer": "To show the improved future process, addressing the pain points found in the AS-IS model"
+  },
+  {
+    "id": "caba-033",
+    "topic": "AI for gap and impact analysis",
+    "level": "INTERMEDIATE",
+    "prompt": "What is root cause analysis?",
+    "options": [
+      "Finding the underlying cause of a problem instead of only treating its symptoms",
+      "Ranking the people in a team from the fastest worker to the slowest worker",
+      "Counting the number of defects that were raised in the last test cycle",
+      "Choosing which problem to fix first by looking at the cost of each solution in the project"
+    ],
+    "correctAnswer": "Finding the underlying cause of a problem instead of only treating its symptoms"
+  },
+  {
+    "id": "caba-034",
+    "topic": "AI for gap and impact analysis",
+    "level": "INTERMEDIATE",
+    "prompt": "Which tools are commonly used for root cause analysis?",
+    "options": [
+      "The 5 Whys and the fishbone (cause and effect) diagram",
+      "A Gantt chart and a burn-down chart that track the schedule of the project",
+      "A RACI matrix and a stakeholder map that show who is involved in decisions",
+      "A SWOT grid and a budget table that compare the options for the project"
+    ],
+    "correctAnswer": "The 5 Whys and the fishbone (cause and effect) diagram"
+  },
+  {
+    "id": "caba-035",
+    "topic": "AI for data analysis",
+    "level": "INTERMEDIATE",
+    "prompt": "Sales rose from 250,000 to 280,000. What is the percentage growth?",
+    "options": [
+      "10.7%, calculated as (280,000 - 250,000) / 280,000 x 100 using the new figure as base",
+      "30%, calculated as 280,000 - 250,000 and read as a percentage with no division",
+      "112%, calculated as 280,000 / 250,000 x 100 and reported as the growth rate",
+      "12%, calculated as (280,000 - 250,000) / 250,000 x 100"
+    ],
+    "correctAnswer": "12%, calculated as (280,000 - 250,000) / 250,000 x 100"
+  },
+  {
+    "id": "caba-036",
+    "topic": "AI for data analysis",
+    "level": "INTERMEDIATE",
+    "prompt": "Which SQL clause groups rows so that totals can be calculated for each region?",
+    "options": [
+      "ORDER BY region, which sorts the rows but does not combine them into totals",
+      "WHERE region, which filters the rows to a single region but does not group them",
+      "GROUP BY region, used with an aggregate function such as SUM",
+      "DISTINCT region, which removes duplicate regions and does not calculate totals"
+    ],
+    "correctAnswer": "GROUP BY region, used with an aggregate function such as SUM"
+  },
+  {
+    "id": "caba-037",
+    "topic": "AI for data analysis",
+    "level": "INTERMEDIATE",
+    "prompt": "AI writes a SQL query for monthly revenue. What should the analyst do before using the result?",
+    "options": [
+      "Run it once and send the figures to management, since the tool wrote valid code",
+      "Check the logic, test on a small sample with known answers and confirm the definition of revenue",
+      "Remove the filters from the query so that the totals look larger and more complete in the report to management",
+      "Ask the tool to say that the result is right, and accept the answer that it gives"
+    ],
+    "correctAnswer": "Check the logic, test on a small sample with known answers and confirm the definition of revenue"
+  },
+  {
+    "id": "caba-038",
+    "topic": "AI for wireframes and prototyping",
+    "level": "INTERMEDIATE",
+    "prompt": "How does a mockup differ from a wireframe?",
+    "options": [
+      "A mockup has no layout at all and shows mainly the text of the screen",
+      "A mockup is made after the product has gone live and users have given feedback on the real product",
+      "A mockup adds visual design, such as colours, fonts and images, to the structure of a wireframe",
+      "A mockup is a database design that shows the tables behind the screen"
+    ],
+    "correctAnswer": "A mockup adds visual design, such as colours, fonts and images, to the structure of a wireframe"
+  },
+  {
+    "id": "caba-039",
+    "topic": "AI for wireframes and prototyping",
+    "level": "INTERMEDIATE",
+    "prompt": "What should an AI-generated wireframe be checked against?",
+    "options": [
+      "The personal taste of the first person who looks at it in the review meeting",
+      "The approved requirements and user stories, along with usability and accessibility needs",
+      "The number of screens that the tool was able to produce in a single minute",
+      "The colour scheme that the tool chose when it created the layout for the page for each screen"
+    ],
+    "correctAnswer": "The approved requirements and user stories, along with usability and accessibility needs"
+  },
+  {
+    "id": "caba-040",
+    "topic": "AI for testing and QA",
+    "level": "INTERMEDIATE",
+    "prompt": "Which artefact shows that every requirement is covered by at least one test?",
+    "options": [
+      "A traceability matrix linking requirements to test cases",
+      "A Gantt chart that shows the dates of each test across the project",
+      "A risk register that lists the things that could go wrong in the project",
+      "A stakeholder map that shows who is interested in the project and why"
+    ],
+    "correctAnswer": "A traceability matrix linking requirements to test cases"
+  },
+  {
+    "id": "caba-041",
+    "topic": "AI for testing and QA",
+    "level": "INTERMEDIATE",
+    "prompt": "AI generates 50 test cases from one requirement. What should the analyst do next?",
+    "options": [
+      "Run all 50 at once and accept whatever results come back from the test run",
+      "Delete each test case that is longer than three lines, as it will be too complex for the test run",
+      "Count the test cases and report the number as proof that the testing is complete",
+      "Review them for relevance, duplicates, edge cases, negative paths and correct expected results"
+    ],
+    "correctAnswer": "Review them for relevance, duplicates, edge cases, negative paths and correct expected results"
+  },
+  {
+    "id": "caba-042",
+    "topic": "AI agents for business analysts",
+    "level": "INTERMEDIATE",
+    "prompt": "An analyst wants an agent to read uploaded documents and list requirements. Which control is most important?",
+    "options": [
+      "Full access to each system so that the agent can find the documents it needs",
+      "A defined scope, read-only access, a set output format and human review of the results",
+      "No logging, so that the agent is not slowed down by the writing of records",
+      "Automatic sending of the list to stakeholders as soon as the agent has finished in the project"
+    ],
+    "correctAnswer": "A defined scope, read-only access, a set output format and human review of the results"
+  },
+  {
+    "id": "caba-043",
+    "topic": "AI agents for business analysts",
+    "level": "INTERMEDIATE",
+    "prompt": "Which is a good use of an AI agent for a business analyst?",
+    "options": [
+      "Signing off the final requirements document on behalf of the project sponsor",
+      "Deciding the scope of the project without talking to any of the stakeholders",
+      "Approving changes to the budget when the project manager is out of the office for the whole team",
+      "Processing many documents and extracting requirements into a structured table for human review"
+    ],
+    "correctAnswer": "Processing many documents and extracting requirements into a structured table for human review"
+  },
+  {
+    "id": "caba-044",
+    "topic": "Real-world business analysis project",
+    "level": "INTERMEDIATE",
+    "prompt": "Which order best shows the flow of business analyst deliverables?",
+    "options": [
+      "Test cases, then user stories, then the BRD, then stakeholder requirements",
+      "Stakeholder requirements, then the BRD, then user stories with acceptance criteria, then test cases",
+      "The BRD, then test cases, then stakeholder requirements, then user stories",
+      "User stories, then test cases, then the stakeholders, then the BRD for the project of the project team"
+    ],
+    "correctAnswer": "Stakeholder requirements, then the BRD, then user stories with acceptance criteria, then test cases"
+  },
+  {
+    "id": "caba-045",
+    "topic": "Real-world business analysis project",
+    "level": "INTERMEDIATE",
+    "prompt": "What is the best final check before a BRD is signed off?",
+    "options": [
+      "A walkthrough with stakeholders to confirm scope, requirements and traceability",
+      "A check by the AI tool that the document has no spelling or grammar errors in the text",
+      "A count of the number of pages, to see that it matches the usual template",
+      "A review by the author alone, since nobody else knows the content as well"
+    ],
+    "correctAnswer": "A walkthrough with stakeholders to confirm scope, requirements and traceability"
+  },
+  {
+    "id": "caba-046",
+    "topic": "Introduction to AI for business analysts",
+    "level": "ADVANCED",
+    "prompt": "An analyst pastes a confidential client contract into a public chatbot to get a summary. What is the main problem?",
+    "options": [
+      "The summary will be too short, because public chatbots cannot read any contract text",
+      "The chatbot will charge the client for the pages, since contracts count as paid content by the page",
+      "The contract will be altered by the chatbot, so the client will have to sign it again",
+      "The confidential data may leave the organisation's control, so use an approved tool or redact it"
+    ],
+    "correctAnswer": "The confidential data may leave the organisation's control, so use an approved tool or redact it"
+  },
+  {
+    "id": "caba-047",
+    "topic": "Prompt engineering",
+    "level": "ADVANCED",
+    "prompt": "An AI summary of a workshop invents a deadline that nobody agreed. What is the best prompt change?",
+    "options": [
+      "Tell it to be more confident so that it fills each gap with the most likely detail",
+      "Tell it to use only the supplied notes, quote the source lines and mark anything missing as \"not stated\"",
+      "Ask it to write a longer summary so that the invented deadline is less visible",
+      "Delete the notes from the prompt so that the tool relies on its own general knowledge and its training data"
+    ],
+    "correctAnswer": "Tell it to use only the supplied notes, quote the source lines and mark anything missing as \"not stated\""
+  },
+  {
+    "id": "caba-048",
+    "topic": "AI for requirements gathering",
+    "level": "ADVANCED",
+    "prompt": "AI extracts the requirement \"the system should be fast\" from workshop notes. How should the analyst treat it?",
+    "options": [
+      "As a clear requirement, since the word fast is understood in the same way by everyone, as it is on most projects",
+      "As an ambiguous, untestable statement, and ask for a measurable target such as a response time",
+      "As a design detail, so it can be left out of the requirements document",
+      "As a non-functional requirement that needs no number because it is mainly a preference"
+    ],
+    "correctAnswer": "As an ambiguous, untestable statement, and ask for a measurable target such as a response time"
+  },
+  {
+    "id": "caba-049",
+    "topic": "AI for BRD documentation",
+    "level": "ADVANCED",
+    "prompt": "An AI-drafted BRD looks complete, but nobody can say why some requirements are included. What is the best fix?",
+    "options": [
+      "Accept the document, since a complete look shows that the tool has covered each topic for the whole project",
+      "Delete the objectives section, so that the requirements no longer need to be linked",
+      "Ask the AI tool to add more requirements until the document reaches the target length",
+      "Build a traceability matrix linking each requirement to an objective and source, and question orphans"
+    ],
+    "correctAnswer": "Build a traceability matrix linking each requirement to an objective and source, and question orphans"
+  },
+  {
+    "id": "caba-050",
+    "topic": "AI for user stories",
+    "level": "ADVANCED",
+    "prompt": "Which acceptance criterion for an account lockout is best?",
+    "options": [
+      "Given three wrong passwords, when the user tries again, then the account is locked and a reset link is offered",
+      "The account should be locked in a sensible way when a user makes too many mistakes",
+      "Lockout should work well and be easy for customers to understand and use",
+      "The system will be secure against attacks on passwords after the lockout feature is built by the security team in the first release"
+    ],
+    "correctAnswer": "Given three wrong passwords, when the user tries again, then the account is locked and a reset link is offered"
+  },
+  {
+    "id": "caba-051",
+    "topic": "AI for process modelling",
+    "level": "ADVANCED",
+    "prompt": "AI draws a process from a narrative but leaves out the path for a failed payment. What is the best action?",
+    "options": [
+      "Leave the model as it is, since exceptions are rare and do not belong in a diagram",
+      "Walk through the model with process owners, check each exception and handoff, and update it before use",
+      "Remove the payment step from the narrative so that the diagram looks complete",
+      "Ask the tool to redraw the diagram with a different layout and use whichever looks neater of the process"
+    ],
+    "correctAnswer": "Walk through the model with process owners, check each exception and handoff, and update it before use"
+  },
+  {
+    "id": "caba-052",
+    "topic": "AI for gap and impact analysis",
+    "level": "ADVANCED",
+    "prompt": "A new system will change how claims are approved. Which impact assessment output is most useful?",
+    "options": [
+      "A single sentence that says the change will have a positive effect on the business to the company",
+      "A copy of the supplier's brochure that lists the features of the new system",
+      "A list of affected people, processes, systems, data, training needs and risks, each with an owner",
+      "A chart of the number of claims that were approved in the last financial year"
+    ],
+    "correctAnswer": "A list of affected people, processes, systems, data, training needs and risks, each with an owner"
+  },
+  {
+    "id": "caba-053",
+    "topic": "AI for gap and impact analysis",
+    "level": "ADVANCED",
+    "prompt": "An AI tool reports \"no risks identified\" for a project. How should the analyst respond?",
+    "options": [
+      "Accept the result, since an AI tool is able to see each risk in a project plan without a human review",
+      "Treat it as incomplete, run a risk session, and record likelihood, impact, mitigation and owner",
+      "Remove the risk register from the project so that the report matches the tool",
+      "Ask the tool the same question until it lists risks, then use the longest list"
+    ],
+    "correctAnswer": "Treat it as incomplete, run a risk session, and record likelihood, impact, mitigation and owner"
+  },
+  {
+    "id": "caba-054",
+    "topic": "AI for data analysis",
+    "level": "ADVANCED",
+    "prompt": "An AI chart summary says \"sales rose 12%\", but the analyst suspects a data problem. What is the best step?",
+    "options": [
+      "Publish the finding, since the percentage comes from a chart made by an AI tool",
+      "Change the period of the chart until the percentage matches the expectation",
+      "Reconcile to the source data and check periods, filters, definitions and outliers first",
+      "Delete the outliers from the data without a check so that the trend looks smoother in the data"
+    ],
+    "correctAnswer": "Reconcile to the source data and check periods, filters, definitions and outliers first"
+  },
+  {
+    "id": "caba-055",
+    "topic": "AI for wireframes and prototyping",
+    "level": "ADVANCED",
+    "prompt": "Stakeholders approved a prototype because it looked right, but a validation rule was missing. How can this be prevented?",
+    "options": [
+      "Approve prototypes faster so that stakeholders have less time to look for gaps in the review",
+      "Show mainly the screens that look best and hide the screens with error messages",
+      "Trace screen elements to requirements and review business rules, error states and data",
+      "Ask the AI tool to make the prototype look more polished and professional"
+    ],
+    "correctAnswer": "Trace screen elements to requirements and review business rules, error states and data"
+  },
+  {
+    "id": "caba-056",
+    "topic": "AI for testing and QA",
+    "level": "ADVANCED",
+    "prompt": "A UAT defect shows that a requirement was ambiguous. What is the best response?",
+    "options": [
+      "Clarify it with the stakeholder, update documents and tests, and check related requirements",
+      "Log it as a user mistake and close it, since the system did what the text said",
+      "Fix mainly that screen and leave the written requirement as it was before the test in this release",
+      "Remove the test that found the defect so that the test results look cleaner"
+    ],
+    "correctAnswer": "Clarify it with the stakeholder, update documents and tests, and check related requirements"
+  },
+  {
+    "id": "caba-057",
+    "topic": "AI agents for business analysts",
+    "level": "ADVANCED",
+    "prompt": "An agent can edit tickets and send emails. Which control design is best?",
+    "options": [
+      "Full access to all tickets and mailboxes so that the agent works without delay on each of its tasks",
+      "Access to send email to any address, with logs deleted after each working day",
+      "Least-privilege access, approval before any external action and full logging of what it does",
+      "Approval for read actions, with write and send actions allowed freely"
+    ],
+    "correctAnswer": "Least-privilege access, approval before any external action and full logging of what it does"
+  },
+  {
+    "id": "caba-058",
+    "topic": "AI agents for business analysts",
+    "level": "ADVANCED",
+    "prompt": "An agent gives different requirement lists from the same documents on different days. What is the best approach?",
+    "options": [
+      "Fix the prompt and output format, add validation and a test set, and compare results over time",
+      "Run it again until the list matches what the analyst expected to see in advance",
+      "Switch to a larger model and stop checking, since the larger model will be steady for each document",
+      "Accept the first list each day, because the differences are likely to be small"
+    ],
+    "correctAnswer": "Fix the prompt and output format, add validation and a test set, and compare results over time"
+  },
+  {
+    "id": "caba-059",
+    "topic": "Real-world business analysis project",
+    "level": "ADVANCED",
+    "prompt": "Late in the project a stakeholder asks for a new feature, and stories were already drafted. What should the analyst do?",
+    "options": [
+      "Add the feature to the stories at once, since the tool can regenerate them quickly and review the impact later",
+      "Refuse the request, because the documents have already been approved once",
+      "Use change control: assess impact on scope, time and cost, get a sponsor decision, then update documents",
+      "Tell the developers directly and update the documents after the release is done"
+    ],
+    "correctAnswer": "Use change control: assess impact on scope, time and cost, get a sponsor decision, then update documents"
+  },
+  {
+    "id": "caba-060",
+    "topic": "Real-world business analysis project",
+    "level": "ADVANCED",
+    "prompt": "How should an analyst record the use of AI on a project?",
+    "options": [
+      "Hide the use of AI so that stakeholders believe the analyst wrote each word",
+      "Keep mainly the raw AI output and discard the reviewed versions to save storage on the project server",
+      "Disclose where AI helped, keep the reviewed final versions and follow the organisation's policy",
+      "Record the use of AI mainly when something goes wrong with the documents"
+    ],
+    "correctAnswer": "Disclose where AI helped, keep the reviewed final versions and follow the organisation's policy"
+  }
+]

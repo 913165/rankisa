@@ -194,6 +194,12 @@
 .learner-card .exam-access-lead { max-width: none; min-height: calc(1.6em * 3); }
 .learner-card .exam-access { min-width: 0; }
 .exam-attempt-status { margin: 0; color: var(--text-muted); font-size: 11px; font-weight: 600; }
+.attempt-history { display: grid; gap: 8px; }
+.attempt-history-title { margin: 0; color: var(--ink); font-size: 13px; font-weight: 700; }
+.attempt-history ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.attempt-history li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; color: var(--muted); font-size: 12px; }
+.attempt-history li strong { color: var(--ink); }
+.attempt-history p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .learner-card .exam-access-actions, .learner-card .exam-access form { flex-direction: column; align-items: stretch; width: 100%; }
 .learner-card .exam-access input, .learner-card .exam-access .button { width: 100%; min-width: 0; }
 .learner-card .start-exam-link { width: 100%; min-width: 0; align-self: stretch; margin-top: 0; }

@@ -41,14 +41,15 @@ public class AdminIssuedCertificateService {
             return Optional.empty();
         }
         List<CertificateDetails> certificates = jdbcTemplate.query(
-                "SELECT certificate_id, exam_code, recipient, first_name, last_name "
+                "SELECT certificate_id, exam_code, recipient, first_name, last_name, created_at "
                         + "FROM admin_issued_certificates WHERE token_hash = ?",
                 (resultSet, rowNumber) -> new CertificateDetails(
                         resultSet.getString("certificate_id"),
                         resultSet.getString("exam_code"),
                         resultSet.getString("recipient"),
                         resultSet.getString("first_name"),
-                        resultSet.getString("last_name")),
+                        resultSet.getString("last_name"),
+                        resultSet.getLong("created_at")),
                 hash(token));
         return certificates.stream().findFirst();
     }
@@ -77,7 +78,7 @@ public class AdminIssuedCertificateService {
     }
 
     public record CertificateDetails(String certificateId, String examCode, String recipient,
-                                     String firstName, String lastName) {
+                                     String firstName, String lastName, long createdAt) {
         public String fullName() {
             return firstName + " " + lastName;
         }

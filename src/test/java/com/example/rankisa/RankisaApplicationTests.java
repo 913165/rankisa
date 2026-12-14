@@ -4,6 +4,8 @@ import com.example.rankisa.controller.ExamController;
 import com.example.rankisa.controller.ExamSimulationController;
 import com.example.rankisa.controller.AdminController;
 import com.example.rankisa.controller.CertificateDownloadController;
+import com.example.rankisa.controller.CredentialController;
+import com.example.rankisa.service.CredentialService;
 import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.service.CertificateTemplateService;
 import com.example.rankisa.service.AdminIssuedCertificateService;
@@ -101,6 +103,12 @@ class RankisaApplicationTests {
     private CertificateDownloadController certificateDownloadController;
 
     @Autowired
+    private CredentialController credentialController;
+
+    @Autowired
+    private CredentialService credentialService;
+
+    @Autowired
     private AdminIssuedCertificateService adminIssuedCertificateService;
 
     @Autowired
@@ -150,6 +158,58 @@ class RankisaApplicationTests {
         Assertions.assertTrue(response.getBody().contains("Taylor Example"));
         Assertions.assertTrue(response.getBody().contains("RKS-CAA-"));
         adminIssuedCertificateService.revoke(token);
+    }
+
+    @Test
+    void passedExamPublishesACredentialThatLinkedInCanOpen() {
+        String email = "credential-" + java.util.UUID.randomUUID() + "@example.com";
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+        userDetailsManager.createUser(User.withUsername(email)
+                .password(passwordEncoder.encode("credential-test-password"))
+                .authorities("ROLE_USER")
+                .build());
+        jdbcTemplate.update("UPDATE users SET first_name = ?, last_name = ? WHERE username = ?",
+                "Ada", "Lovelace", email);
+        try {
+            examAttemptService.completeAttempt(email, "CABA", true);
+            CredentialService.Share share = credentialService.share(email, "CABA");
+            Assertions.assertEquals(share.certificateId(), credentialService.share(email, "CABA").certificateId());
+            Assertions.assertTrue(share.publicUrl().startsWith("https://rankisa.example/credentials/RKS-CABA-"));
+            Assertions.assertTrue(share.linkedInUrl().contains("startTask=CERTIFICATION_NAME"));
+            Assertions.assertTrue(share.linkedInUrl().contains("organizationName=RANKISA"));
+            Assertions.assertTrue(share.linkedInUrl().contains("certUrl="));
+            Assertions.assertEquals(share.issuedOn().plusYears(3), share.expiresOn());
+            Assertions.assertTrue(share.linkedInUrl().contains("expirationYear=" + share.expiresOn().getYear()));
+            Assertions.assertTrue(share.linkedInUrl().contains(share.certificateId()));
+
+            var page = credentialController.credential(share.certificateId());
+            Assertions.assertEquals(HttpStatus.OK, page.getStatus());
+            Assertions.assertEquals(Boolean.TRUE, page.getModel().get("verified"));
+            var credential = (CredentialService.PublicCredential) page.getModel().get("credential");
+            Assertions.assertEquals("Ada Lovelace", credential.holderName());
+            Assertions.assertEquals(certificationCatalog.require("CABA").title(), credential.certificationTitle());
+            Assertions.assertEquals(share.expiresOnLabel(), credential.expiresOnLabel());
+            Assertions.assertFalse(credential.expired());
+
+            var missing = credentialController.credential("RKS-CABA-DOESNOTEXIST");
+            Assertions.assertEquals(HttpStatus.NOT_FOUND, missing.getStatus());
+            Assertions.assertEquals(Boolean.FALSE, missing.getModel().get("verified"));
+
+            var issued = adminIssuedCertificateService.issue("CAD", "issued-cred@example.com", "Grace", "Hopper");
+            try {
+                var issuedPage = credentialController.credential(issued.certificateId());
+                Assertions.assertEquals(HttpStatus.OK, issuedPage.getStatus());
+                Assertions.assertEquals("Grace Hopper",
+                        ((CredentialService.PublicCredential) issuedPage.getModel().get("credential")).holderName());
+            } finally {
+                adminIssuedCertificateService.revoke(issued.token());
+            }
+        } finally {
+            jdbcTemplate.update("DELETE FROM exam_attempts WHERE username = ?", email);
+            userDetailsManager.deleteUser(email);
+        }
     }
 
     @Test
@@ -564,7 +624,52 @@ class RankisaApplicationTests {
                     accountController.register("Ada", "Lovelace", email,
                             "welcome-test-pass", "welcome-test-pass", model));
             verify(emailService).sendWelcome(email, "Ada");
+            verify(emailService).notifyNewAccount("Ada", "Lovelace", email);
         } finally {
+            if (userDetailsManager.userExists(email)) {
+                userDetailsManager.deleteUser(email);
+            }
+        }
+    }
+
+    @Test
+    void completedExamKeepsTheScoreAndDate() {
+        String email = "attempt-history-" + java.util.UUID.randomUUID() + "@example.com";
+        if (userDetailsManager.userExists(email)) {
+            userDetailsManager.deleteUser(email);
+        }
+        userDetailsManager.createUser(User.withUsername(email)
+                .password(passwordEncoder.encode("attempt-history-password"))
+                .authorities("ROLE_USER")
+                .build());
+        try {
+            examAttemptService.completeAttempt(email, "CAA", false, 30, 60);
+            examAttemptService.completeAttempt(email, "CAA", true, 50, 60);
+            var results = examAttemptService.results(email, "CAA");
+            Assertions.assertEquals(2, results.size());
+            Assertions.assertEquals(50, results.getFirst().score());
+            Assertions.assertEquals(60, results.getFirst().total());
+            Assertions.assertTrue(results.getFirst().passed());
+            Assertions.assertEquals(83, results.getFirst().percent());
+            Assertions.assertFalse(results.getFirst().completedOnLabel().isBlank());
+            Assertions.assertEquals(30, results.get(1).score());
+            Assertions.assertFalse(results.get(1).passed());
+
+            var model = new org.springframework.ui.ExtendedModelMap();
+            accountController.dashboard(new UsernamePasswordAuthenticationToken(
+                    email, "n/a", AuthorityUtils.createAuthorityList("ROLE_USER")),
+                    new MockHttpSession(), model);
+            var history = ((java.util.List<?>) model.getAttribute("exams")).stream()
+                    .map(com.example.rankisa.controller.AccountController.LearnerExam.class::cast)
+                    .filter(exam -> exam.code().equals("CAA"))
+                    .findFirst()
+                    .orElseThrow()
+                    .attemptHistory();
+            Assertions.assertEquals(2, history.size());
+            Assertions.assertEquals(50, history.getFirst().score());
+        } finally {
+            jdbcTemplate.update("DELETE FROM exam_attempt_results WHERE username = ?", email);
+            jdbcTemplate.update("DELETE FROM exam_attempts WHERE username = ?", email);
             if (userDetailsManager.userExists(email)) {
                 userDetailsManager.deleteUser(email);
             }
@@ -704,7 +809,7 @@ class RankisaApplicationTests {
 
             Assertions.assertEquals("redirect:/exam/CAA", examController.startExam("CAA", session, authentication));
             Assertions.assertEquals("exam", examController.exam(
-                    "CAA", session, new org.springframework.ui.ExtendedModelMap()));
+                    "CAA", session, new org.springframework.ui.ExtendedModelMap(), authentication));
             Assertions.assertEquals("result", examController.submit(
                     "CAA", Map.of(), session, authentication, new org.springframework.ui.ExtendedModelMap()));
             Assertions.assertEquals(0, examAttemptService.status(email, "CAA").attemptsRemaining());

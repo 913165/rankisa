@@ -5,7 +5,6 @@ import com.example.rankisa.service.CertificateTemplateService;
 import com.example.rankisa.service.ExamAccessService;
 import com.example.rankisa.service.ExamAttemptService;
 import com.example.rankisa.service.QuestionBankService;
-import com.example.rankisa.service.UserAccountService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpSession;
@@ -30,10 +29,10 @@ class ExamPracticeTest {
     private final ExamAccessService examAccessService = mock(ExamAccessService.class);
     private final ExamAttemptService examAttemptService = mock(ExamAttemptService.class);
     private final CertificationCatalog catalog = new CertificationCatalog(
-            999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999);
+            999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999, 1999);
     private final ExamController examController = new ExamController(
             questionBankService, examAccessService, examAttemptService, catalog,
-            mock(CertificateTemplateService.class), mock(UserAccountService.class));
+            mock(CertificateTemplateService.class), mock(com.example.rankisa.service.CredentialService.class));
     private final UsernamePasswordAuthenticationToken learner = new UsernamePasswordAuthenticationToken(
             "learner@example.com", "n/a", AuthorityUtils.createAuthorityList("ROLE_USER"));
 
@@ -56,7 +55,7 @@ class ExamPracticeTest {
             assertEquals("redirect:/practice/" + code, examController.startPractice(code, session));
 
             ExtendedModelMap examModel = new ExtendedModelMap();
-            assertEquals("exam", examController.practiceExam(code, session, examModel));
+            assertEquals("exam", examController.practiceExam(code, session, examModel, learner));
             assertEquals(Boolean.TRUE, examModel.getAttribute("isPractice"));
             assertEquals("/practice/" + code + "/submit", examModel.getAttribute("submitAction"));
             List<?> practiceQuestions = (List<?>) examModel.getAttribute("questions");
@@ -73,7 +72,7 @@ class ExamPracticeTest {
             assertFalse(result.passed());
 
             assertEquals("redirect:/dashboard",
-                    examController.exam(code, session, new ExtendedModelMap()));
+                    examController.exam(code, session, new ExtendedModelMap(), learner));
         }
 
         verify(examAccessService, never()).hasAccess(anyString(), anyString());

@@ -49,6 +49,14 @@ public class EmailService {
         mailSender.send(message);
     }
 
+    public void notifyNewAccount(String firstName, String lastName, String email) {
+        send(senderAddress,
+                "New RANKISA account: " + firstName + " " + lastName,
+                "A new learner account was created.\n\n"
+                        + "Name: " + firstName + " " + lastName + "\n"
+                        + "Email: " + email.trim() + "\n");
+    }
+
     public void sendWelcome(String recipient, String firstName) {
         String normalizedRecipient = recipient.trim();
         String text = "Hello " + firstName + ",\n\n"
@@ -147,20 +155,33 @@ public class EmailService {
             String text = "Hello " + recipientName + ",\n\n"
                     + certificateNotice + "! Use the link below to view and download your certificate:\n"
                     + certificateUrl + "\n\n"
-                    + "Certificate ID: " + certificateId + "\n\n"
-                    + "Regards,\nRANKISA Admin";
+                    + "Certificate ID: " + certificateId + "\n"
+                    + (passedExam ? "" : "Anyone can confirm it here:\n" + credentialUrl(certificateId) + "\n"
+                    + "Use that link as the credential URL on LinkedIn.\n"
+                    + "The credential is valid for 3 years from the issue date.\n")
+                    + "\nRegards,\nRANKISA Admin";
             String html = "<p>Hello " + org.springframework.web.util.HtmlUtils.htmlEscape(recipientName) + ",</p>"
                     + "<p>" + org.springframework.web.util.HtmlUtils.htmlEscape(certificateNotice)
                     + "! Use the link below to view and download your certificate:</p>"
                     + "<p><a href=\"" + org.springframework.web.util.HtmlUtils.htmlEscape(certificateUrl)
                     + "\">View / Download Certificate</a></p>"
                     + "<p>Certificate ID: " + org.springframework.web.util.HtmlUtils.htmlEscape(certificateId)
-                    + "</p><p>Regards,<br>RANKISA Admin</p>";
+                    + "</p>"
+                    + (passedExam ? "" : "<p>Anyone can confirm this credential here:<br><a href=\""
+                    + org.springframework.web.util.HtmlUtils.htmlEscape(credentialUrl(certificateId))
+                    + "\">" + org.springframework.web.util.HtmlUtils.htmlEscape(credentialUrl(certificateId))
+                    + "</a><br>Use that link as the credential URL on LinkedIn. "
+                    + "The credential is valid for 3 years from the issue date.</p>")
+                    + "<p>Regards,<br>RANKISA Admin</p>";
             helper.setText(text, html);
             mailSender.send(message);
         } catch (jakarta.mail.MessagingException exception) {
             throw new MailPreparationException("Could not prepare the certificate email.", exception);
         }
+    }
+
+    private String credentialUrl(String certificateId) {
+        return publicBaseUrl + "/credentials/" + certificateId;
     }
 
     public static class MailPreparationException extends RuntimeException {

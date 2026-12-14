@@ -5,6 +5,7 @@ import com.example.rankisa.service.CertificateLinkService;
 import com.example.rankisa.service.CertificateTemplateService;
 import com.example.rankisa.service.AdminIssuedCertificateService;
 import com.example.rankisa.service.ExamSimulationService;
+import com.example.rankisa.service.CredentialService;
 import com.example.rankisa.service.UserAccountService;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.LocalDate;
 
 @Controller
 public class CertificateDownloadController {
@@ -48,8 +51,10 @@ public class CertificateDownloadController {
             }
             var issued = issuedCertificate.get();
             var certification = certificationCatalog.require(issued.examCode());
+            LocalDate issuedOn = Instant.ofEpochMilli(issued.createdAt())
+                    .atZone(CredentialService.ZONE).toLocalDate();
             String certificate = certificateTemplateService.render(
-                    issued.fullName(), certification.title(), issued.certificateId());
+                    issued.fullName(), certification.title(), issued.certificateId(), issuedOn);
             return ResponseEntity.ok()
                     .contentType(new MediaType("text", "html", StandardCharsets.UTF_8))
                     .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"rankisa-"

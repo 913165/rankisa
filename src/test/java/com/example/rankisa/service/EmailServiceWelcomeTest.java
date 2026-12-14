@@ -5,6 +5,8 @@ import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 
 import java.util.Properties;
@@ -37,6 +39,21 @@ class EmailServiceWelcomeTest {
         Assertions.assertTrue(html.contains("mailto:help@rankisa.in"));
         Assertions.assertFalse(html.contains("{{firstName}}"));
         Assertions.assertFalse(html.contains("{{baseUrl}}"));
+    }
+
+    @Test
+    void newAccountNoticeGoesToTheSendingMailbox() {
+        JavaMailSender mailSender = mock(JavaMailSender.class);
+        EmailService emailService = new EmailService(mailSender, "help@rankisa.in", "https://rankisa.in");
+        ArgumentCaptor<SimpleMailMessage> message = ArgumentCaptor.forClass(SimpleMailMessage.class);
+
+        emailService.notifyNewAccount("Ada", "Lovelace", "ada@example.com");
+
+        verify(mailSender).send(message.capture());
+        Assertions.assertArrayEquals(new String[] {"help@rankisa.in"}, message.getValue().getTo());
+        Assertions.assertEquals("New RANKISA account: Ada Lovelace", message.getValue().getSubject());
+        Assertions.assertTrue(message.getValue().getText().contains("ada@example.com"));
+        Assertions.assertFalse(message.getValue().getText().toLowerCase(java.util.Locale.ROOT).contains("password"));
     }
 
     private static String htmlPart(Object content) throws Exception {

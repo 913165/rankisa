@@ -25,6 +25,7 @@ class QuestionBankServiceTest {
                 "data/questions-caifp.json",
                 "data/questions-caimp.json",
                 "data/questions-caibp.json",
+                "data/questions-caba.json",
                 "data/questions-cad.json");
 
         var questions = questionBankService.questions("CAHRP");
@@ -67,12 +68,25 @@ class QuestionBankServiceTest {
                 QuestionBankService.Level.ADVANCED, 15L), developerQuestions.stream()
                 .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
 
+        var analystQuestions = questionBankService.questions("CABA");
+        Assertions.assertEquals(60, analystQuestions.size());
+        Assertions.assertEquals(Map.of(
+                QuestionBankService.Level.EASY, 20L,
+                QuestionBankService.Level.INTERMEDIATE, 25L,
+                QuestionBankService.Level.ADVANCED, 15L), analystQuestions.stream()
+                .collect(Collectors.groupingBy(QuestionBankService.Question::level, Collectors.counting())));
+
         var catalog = new CertificationCatalog(999, 1999, 1999, 1999, 1999,
-                1999, 1999, 1999, 1999, 1999, 1999);
+                1999, 1999, 1999, 1999, 1999, 1999, 1999);
         Assertions.assertEquals("Certified AI Banking Professional (CAIBP)", catalog.require("CAIBP").title());
+        Assertions.assertEquals("Certified AI Business Analyst (CABA)", catalog.require("CABA").title());
+        Assertions.assertEquals(1999, catalog.require("CABA").feeRupees());
+        Assertions.assertEquals(100, catalog.require("CABA").detail().blueprint().stream()
+                .mapToInt(CertificationCatalog.BlueprintItem::percent).sum());
         Assertions.assertEquals("Certified AI Software Developer (CAD)", catalog.require("CAD").title());
         Assertions.assertEquals(1999, catalog.require("CAD").feeRupees());
         Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "caibp-study-guide.pdf")));
+        Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "caba-study-guide.pdf")));
         Assertions.assertTrue(Files.isRegularFile(Path.of("data", "guide", "cad-study-guide.pdf")));
     }
 }

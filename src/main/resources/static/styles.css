@@ -296,3 +296,24 @@ h1 { margin-bottom: 7px; font: 800 32px/1.2 Manrope, sans-serif; letter-spacing:
     .score-panel { padding: 20px 17px; }
     .score-details { gap: 10px; font-size: 10px; }
 }
+
+.credential-page { width: min(720px, calc(100% - 32px)); margin: 48px auto 72px; }
+.credential-card, .credential-share { display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.credential-share { margin-top: 8px; }
+.credential-share .exam-access-lead { min-height: 0; }
+.result-shell .credential-share { margin-top: 22px; text-align: left; }
+.credential-verified, .credential-unverified { align-self: flex-start; margin: 0; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.credential-verified { color: #146c43; background: #e5f6ec; }
+.credential-unverified { color: #8a3b3b; background: #fdecec; }
+:root[data-theme='dark'] .credential-verified { color: #b7f0cf; background: #1c3b2c; }
+:root[data-theme='dark'] .credential-unverified { color: #ffc9c9; background: #4a2428; }
+.credential-card h1 { margin: 0; font-family: Manrope, sans-serif; font-size: 32px; letter-spacing: -.4px; }
+.credential-facts { display: grid; gap: 0; margin: 8px 0 0; }
+.credential-facts div { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.credential-facts dt { color: var(--muted); font-size: 13px; }
+.credential-facts dd { margin: 0; font-weight: 650; }
+.credential-note, .credential-url, .credential-id { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.credential-url { overflow-wrap: anywhere; }
+.credential-id strong { color: var(--ink); }
+.credential-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.credential-actions .button { text-decoration: none; }

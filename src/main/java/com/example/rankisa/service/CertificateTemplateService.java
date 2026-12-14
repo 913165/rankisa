@@ -25,9 +25,15 @@ public class CertificateTemplateService {
     }
 
     public String render(String learnerName, String certificationTitle, String certificateId) {
+        return render(learnerName, certificationTitle, certificateId, java.time.LocalDate.now());
+    }
+
+    public String render(String learnerName, String certificationTitle, String certificateId,
+                         java.time.LocalDate issuedOn) {
         String query = "name=" + encode(learnerName)
                 + "&course=" + encode(certificationTitle)
-                + "&date=" + encode(java.time.LocalDate.now().toString())
+                + "&date=" + encode(CredentialService.formatDate(issuedOn))
+                + "&expires=" + encode(CredentialService.formatDate(CredentialService.expiresOn(issuedOn)))
                 + "&id=" + encode(certificateId);
         return template.replace(PARAMS_SCRIPT,
                 "const params = new URLSearchParams(\"" + query + "\");");

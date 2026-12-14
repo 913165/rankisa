@@ -5,6 +5,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
@@ -61,6 +64,11 @@ public class ExamAttemptService {
 
     @Transactional
     public AttemptStatus completeAttempt(String username, String examCode, boolean passed) {
+        return completeAttempt(username, examCode, passed, -1, -1);
+    }
+
+    @Transactional
+    public AttemptStatus completeAttempt(String username, String examCode, boolean passed, int score, int total) {
         String normalizedUsername = username.trim().toLowerCase(Locale.ROOT);
         String normalizedExamCode = catalog.require(examCode).code();
         jdbcTemplate.update(
@@ -75,9 +83,42 @@ public class ExamAttemptService {
         if (updated != 1) {
             throw new IllegalStateException("No exam attempts remain for this certification.");
         }
+        if (score >= 0 && total > 0 && score <= total) {
+            jdbcTemplate.update(
+                    "INSERT INTO exam_attempt_results (username, exam_code, score, total, passed, completed_at) "
+                            + "VALUES (?, ?, ?, ?, ?, ?)",
+                    normalizedUsername, normalizedExamCode, score, total, passed, System.currentTimeMillis());
+        }
         return status(normalizedUsername, normalizedExamCode);
     }
 
+    public List<AttemptResult> results(String username, String examCode) {
+        String normalizedUsername = username.trim().toLowerCase(Locale.ROOT);
+        String normalizedExamCode = catalog.require(examCode).code();
+        return jdbcTemplate.query(
+                "SELECT score, total, passed, completed_at FROM exam_attempt_results "
+                        + "WHERE username = ? AND exam_code = ? ORDER BY completed_at DESC, id DESC",
+                (resultSet, rowNumber) -> new AttemptResult(
+                        resultSet.getInt("score"),
+                        resultSet.getInt("total"),
+                        resultSet.getBoolean("passed"),
+                        resultSet.getLong("completed_at")),
+                normalizedUsername, normalizedExamCode);
+    }
+
     public record AttemptStatus(int attemptsUsed, int maxAttempts, int attemptsRemaining, boolean passed) {
+    }
+
+    public record AttemptResult(int score, int total, boolean passed, long completedAt) {
+        private static final DateTimeFormatter COMPLETED_ON =
+                DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a", Locale.ENGLISH);
+
+        public int percent() {
+            return score * 100 / total;
+        }
+
+        public String completedOnLabel() {
+            return COMPLETED_ON.format(Instant.ofEpochMilli(completedAt).atZone(ZoneId.of("Asia/Kolkata")));
+        }
     }
 }
