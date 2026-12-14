@@ -25,7 +25,7 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/login", "/register", "/forgot-password", "/reset-password", "/pricing", "/pricing/**", "/certificates/**", "/credentials/**", "/sitemap.xml", "/robots.txt", "/styles.css", "/theme.js", "/password-toggle.js", "/simulation-admin.js", "/attempts-admin.js", "/exam.js", "/credential-share.js", "/account.css", "/admin.css", "/rankisa_logo.svg", "/rankisa_logo_dark.svg", "/favicon.svg", "/favicon.ico").permitAll()
+                        .requestMatchers("/", "/login", "/register", "/forgot-password", "/reset-password", "/pricing", "/pricing/**", "/certificates/**", "/credentials/**", "/sitemap.xml", "/robots.txt", "/styles.css", "/theme.js", "/navigation.js", "/password-toggle.js", "/simulation-admin.js", "/attempts-admin.js", "/exam.js", "/credential-share.js", "/account.css", "/admin.css", "/rankisa_logo.svg", "/rankisa_logo_dark.svg", "/favicon.svg", "/favicon.ico").permitAll()
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers("/dashboard").hasRole("USER")
                         .requestMatchers("/practice/**").hasRole("USER")

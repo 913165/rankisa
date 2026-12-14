@@ -2,16 +2,16 @@
     const menus = Array.from(document.querySelectorAll('.top-nav .nav-menu'));
     if (menus.length === 0) return;
 
-    document.addEventListener('click', event => {
+    document.addEventListener('pointerdown', event => {
         const clickedMenu = event.target instanceof Element
             ? event.target.closest('.top-nav .nav-menu')
             : null;
         menus.forEach(menu => {
-            if (!clickedMenu || menu !== clickedMenu) {
-                menu.removeAttribute('open');
+            if (menu !== clickedMenu) {
+                menu.open = false;
             }
-        }, true);
-    });
+        });
+    }, true);
 
     document.addEventListener('toggle', event => {
         const openedMenu = event.target;
