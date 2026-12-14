@@ -66,7 +66,9 @@ public class QuestionBankService {
                                @Value("${rankisa.questions.caimp-file:data/questions-caimp.json}") String marketingProfessionalBankPath,
                                @Value("${rankisa.questions.caibp-file:data/questions-caibp.json}") String bankingProfessionalBankPath,
                                @Value("${rankisa.questions.caba-file:data/questions-caba.json}") String businessAnalystBankPath,
-                               @Value("${rankisa.questions.cad-file:data/questions-cad.json}") String softwareDeveloperBankPath) {
+                               @Value("${rankisa.questions.cad-file:data/questions-cad.json}") String softwareDeveloperBankPath,
+                               @Value("${rankisa.questions.catap-file:data/questions-catap.json}") String talentAcquisitionBankPath,
+                               @Value("${rankisa.questions.cahpp-file:data/questions-cahpp.json}") String healthcarePharmaBankPath) {
         Map<String, List<Question>> loaded = new HashMap<>();
         loaded.put("CAA", readBank(objectMapper, Path.of(associateBankPath), 60, ASSOCIATE_LEVEL_COUNTS));
         loaded.put("CAP", readBank(objectMapper, Path.of(professionalBankPath), 60, PROFESSIONAL_LEVEL_COUNTS));
@@ -85,6 +87,10 @@ public class QuestionBankService {
         loaded.put("CABA", readBank(objectMapper, Path.of(businessAnalystBankPath), 60,
                 PROFESSIONAL_LEVEL_COUNTS));
         loaded.put("CAD", readBank(objectMapper, Path.of(softwareDeveloperBankPath), 60,
+                PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CATAP", readBank(objectMapper, Path.of(talentAcquisitionBankPath), 60,
+                PROFESSIONAL_LEVEL_COUNTS));
+        loaded.put("CAHPP", readBank(objectMapper, Path.of(healthcarePharmaBankPath), 60,
                 PROFESSIONAL_LEVEL_COUNTS));
         this.questionsByExam = Map.copyOf(loaded);
     }

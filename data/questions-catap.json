@@ -1,0 +1,782 @@
+[
+  {
+    "id": "catap-001",
+    "topic": "AI foundations for talent acquisition",
+    "level": "EASY",
+    "prompt": "What is the main role of AI in talent acquisition today?",
+    "options": [
+      "To replace recruiters and hiring managers in all hiring decisions, with no human input at any stage",
+      "To open new vacancies automatically, whether or not the business has asked for the role",
+      "To support tasks such as sourcing, screening, scheduling and messaging, while people decide",
+      "To set the salaries of new employees once the hiring process has been completed by the team"
+    ],
+    "correctAnswer": "To support tasks such as sourcing, screening, scheduling and messaging, while people decide"
+  },
+  {
+    "id": "catap-002",
+    "topic": "AI foundations for talent acquisition",
+    "level": "EASY",
+    "prompt": "What is a hallucination in a generative AI tool?",
+    "options": [
+      "A short outage in which the tool stops answering until the service has been restarted by the vendor",
+      "Fluent output that is wrong or invented, such as a qualification that the candidate does not hold",
+      "A security attack in which outsiders copy the candidate data that the tool has stored in its system",
+      "A setting that makes the tool answer more slowly when the question that is asked is very long"
+    ],
+    "correctAnswer": "Fluent output that is wrong or invented, such as a qualification that the candidate does not hold"
+  },
+  {
+    "id": "catap-003",
+    "topic": "Generative AI and prompting for recruiters",
+    "level": "EASY",
+    "prompt": "Which prompt is most likely to give a useful draft of a job ad?",
+    "options": [
+      "Write a 150-word ad for a support analyst in Pune with four duties and three skills, in inclusive language",
+      "Write a great job ad for support that will attract the best people to apply for the role and keep it as short as you can",
+      "Make an ad for the support job and make it sound as exciting as it is possible to do",
+      "Job ad for support analyst, better than the one that we published for the role last year"
+    ],
+    "correctAnswer": "Write a 150-word ad for a support analyst in Pune with four duties and three skills, in inclusive language"
+  },
+  {
+    "id": "catap-004",
+    "topic": "Generative AI and prompting for recruiters",
+    "level": "EASY",
+    "prompt": "Why should recruiters avoid pasting candidate CVs into a public chatbot?",
+    "options": [
+      "The chatbot would answer more slowly because it would have to read the names on each of the CVs",
+      "The chatbot would refuse to answer any question that contains the name or address of a person",
+      "The CVs would be deleted from the company's own applicant system once they have been pasted",
+      "Personal data may be stored or reused outside the company's control, breaching privacy rules"
+    ],
+    "correctAnswer": "Personal data may be stored or reused outside the company's control, breaching privacy rules"
+  },
+  {
+    "id": "catap-005",
+    "topic": "AI in job design, sourcing and employer branding",
+    "level": "EASY",
+    "prompt": "What is a job description for?",
+    "options": [
+      "To set out the duties, requirements and context of a role for candidates and the company",
+      "To record the salary history of the person who held the role in the past, for audit purposes",
+      "To list the names of the candidates who applied for the role and the scores that they received",
+      "To describe the company's products to customers who may wish to buy them in the near future"
+    ],
+    "correctAnswer": "To set out the duties, requirements and context of a role for candidates and the company"
+  },
+  {
+    "id": "catap-006",
+    "topic": "AI in job design, sourcing and employer branding",
+    "level": "EASY",
+    "prompt": "What is sourcing in recruitment?",
+    "options": [
+      "Waiting for candidates to apply and then sending each of them an automatic reply by email",
+      "Proactively finding and approaching potential candidates, including people who have not applied",
+      "Checking the references of a candidate once an offer has been made and accepted by the person, which is the last stage",
+      "Buying the software that the recruiting team uses to post jobs on the careers page"
+    ],
+    "correctAnswer": "Proactively finding and approaching potential candidates, including people who have not applied"
+  },
+  {
+    "id": "catap-007",
+    "topic": "AI in screening, matching and assessment",
+    "level": "EASY",
+    "prompt": "What does CV or resume parsing do?",
+    "options": [
+      "Rejects the CVs that are longer than two pages and sends a reply email to each of the people",
+      "Translates each CV into the native language of the hiring manager before the manager reads it",
+      "Extracts structured data, such as name, skills and dates, into fields that the ATS can use",
+      "Prints each CV and files the paper copy in the candidate folder of the recruiting team"
+    ],
+    "correctAnswer": "Extracts structured data, such as name, skills and dates, into fields that the ATS can use"
+  },
+  {
+    "id": "catap-008",
+    "topic": "AI in screening, matching and assessment",
+    "level": "EASY",
+    "prompt": "What is skills-based matching?",
+    "options": [
+      "Matching candidates by the length of time that they have spent at their last employer",
+      "Matching candidates to the roles that were filled most often in the past by the company in the same job family",
+      "Matching candidates by the names of the schools that they attended and nothing else",
+      "Comparing the skills candidates have with the skills a role needs, not only titles or schools"
+    ],
+    "correctAnswer": "Comparing the skills candidates have with the skills a role needs, not only titles or schools"
+  },
+  {
+    "id": "catap-009",
+    "topic": "AI in interviewing and candidate evaluation",
+    "level": "EASY",
+    "prompt": "What is a structured interview?",
+    "options": [
+      "Each candidate gets the same job-related questions, scored on the same rating scale",
+      "An interview in which the interviewer chooses new questions for each candidate on the day",
+      "An interview that takes place in a formal room with the whole of the hiring panel in the room",
+      "An interview in which the candidate asks all of the questions and the panel gives the answers"
+    ],
+    "correctAnswer": "Each candidate gets the same job-related questions, scored on the same rating scale"
+  },
+  {
+    "id": "catap-010",
+    "topic": "AI in interviewing and candidate evaluation",
+    "level": "EASY",
+    "prompt": "Why should interviews be recorded or transcribed only with consent?",
+    "options": [
+      "Candidates may speak more slowly if they know the interview is being recorded by the company",
+      "Recordings take up space, and storage is the reason that consent is needed for them",
+      "Recording personal data requires the candidate's knowledge and agreement under privacy rules",
+      "Consent is needed for video interviews, but not for a call that has an audio channel alone"
+    ],
+    "correctAnswer": "Recording personal data requires the candidate's knowledge and agreement under privacy rules"
+  },
+  {
+    "id": "catap-011",
+    "topic": "AI in candidate experience and engagement",
+    "level": "EASY",
+    "prompt": "What is a recruitment chatbot used for?",
+    "options": [
+      "Deciding which candidate receives the offer, without the involvement of the hiring manager",
+      "Setting the pay for each role, by comparing the salaries that rival employers have advertised",
+      "Answering candidate questions and guiding them through applying, at any time of day",
+      "Writing the performance reviews of employees once they have been in the job for a year"
+    ],
+    "correctAnswer": "Answering candidate questions and guiding them through applying, at any time of day"
+  },
+  {
+    "id": "catap-012",
+    "topic": "AI in candidate experience and engagement",
+    "level": "EASY",
+    "prompt": "Why tell candidates when they are talking to an AI tool?",
+    "options": [
+      "Transparency builds trust and may be required by law",
+      "It makes the tool answer faster, since it no longer has to hide that it is not a person",
+      "It is unnecessary, since candidates know when they are talking to a machine",
+      "It stops candidates from asking questions, which saves the recruiters time during the day"
+    ],
+    "correctAnswer": "Transparency builds trust and may be required by law"
+  },
+  {
+    "id": "catap-013",
+    "topic": "Fairness, bias and legal compliance",
+    "level": "EASY",
+    "prompt": "What is adverse impact?",
+    "options": [
+      "A selection practice that disadvantages a protected group more than others, even if it looks neutral",
+      "A rule that says candidates must be told the result of each stage within seven working days in the process",
+      "A fall in the number of applications that is caused by a poor job ad on the careers page",
+      "A mistake in the CV of a candidate that causes the tool to reject the whole application"
+    ],
+    "correctAnswer": "A selection practice that disadvantages a protected group more than others, even if it looks neutral"
+  },
+  {
+    "id": "catap-014",
+    "topic": "Fairness, bias and legal compliance",
+    "level": "EASY",
+    "prompt": "What is explainability in hiring AI?",
+    "options": [
+      "The speed with which the tool is able to process a large pile of applications at one time",
+      "The size of the data set that the vendor used to train the tool before it was sold to the firm",
+      "The number of languages in which the tool can show the results to the recruiters of the firm",
+      "The ability to give understandable reasons for how a tool reached its output"
+    ],
+    "correctAnswer": "The ability to give understandable reasons for how a tool reached its output"
+  },
+  {
+    "id": "catap-015",
+    "topic": "Recruitment analytics and metrics",
+    "level": "EASY",
+    "prompt": "What is time to fill?",
+    "options": [
+      "The number of hours that a recruiter spends on each interview that is held for a job",
+      "The number of days that a new hire takes to learn the work in the first year of the job",
+      "The number of days from opening a job (or approving it) to the offer being accepted",
+      "The number of candidates that apply to the job in the first week after it is advertised"
+    ],
+    "correctAnswer": "The number of days from opening a job (or approving it) to the offer being accepted"
+  },
+  {
+    "id": "catap-016",
+    "topic": "Recruitment analytics and metrics",
+    "level": "EASY",
+    "prompt": "What is the offer acceptance rate?",
+    "options": [
+      "Applications received divided by the number of jobs that were open in the same month",
+      "Offers accepted divided by offers made",
+      "Candidates interviewed divided by the number of candidates who applied for the job",
+      "Offers made divided by the number of days that were taken to fill the job"
+    ],
+    "correctAnswer": "Offers accepted divided by offers made"
+  },
+  {
+    "id": "catap-017",
+    "topic": "Data privacy, security and governance",
+    "level": "EASY",
+    "prompt": "What is data minimisation?",
+    "options": [
+      "Compressing candidate files so that they take up less room on the servers of the company",
+      "Collecting and keeping only the candidate data needed for the hiring purpose",
+      "Deleting the data of each candidate on the first day after they have applied for a job",
+      "Keeping candidate data in as many systems as possible to reduce the risk of any loss"
+    ],
+    "correctAnswer": "Collecting and keeping only the candidate data needed for the hiring purpose"
+  },
+  {
+    "id": "catap-018",
+    "topic": "Data privacy, security and governance",
+    "level": "EASY",
+    "prompt": "Why set retention periods for candidate data?",
+    "options": [
+      "Data should not be kept longer than needed, and candidates may ask for it to be deleted",
+      "Old data makes the ATS run more slowly, and that is the reason for deleting it",
+      "Retention periods are set by the vendor, and the employer has no part in the decision",
+      "Candidates are not allowed to ask for their data to be removed once they have applied"
+    ],
+    "correctAnswer": "Data should not be kept longer than needed, and candidates may ask for it to be deleted"
+  },
+  {
+    "id": "catap-019",
+    "topic": "AI adoption, ATS integration and the future recruiter role",
+    "level": "EASY",
+    "prompt": "What is a sensible first step in adopting AI in recruiting?",
+    "options": [
+      "Buy tools for each part of the recruiting process and let each recruiter decide how to use them",
+      "Replace the recruiting team with AI tools so that the cost of hiring falls in the first month",
+      "Choose a defined use case with a baseline, an owner and a risk review, and pilot it",
+      "Wait until the technology is free of all risks before anyone in the company tries it out"
+    ],
+    "correctAnswer": "Choose a defined use case with a baseline, an owner and a risk review, and pilot it"
+  },
+  {
+    "id": "catap-020",
+    "topic": "AI adoption, ATS integration and the future recruiter role",
+    "level": "EASY",
+    "prompt": "What is an applicant tracking system (ATS)?",
+    "options": [
+      "A tool that tracks the location of employees while they are at work in the office or at home",
+      "Software that manages job postings, applications and candidate records",
+      "A system that pays the salaries of new hires from the day when they have accepted an offer",
+      "A database that stores the products and prices of the company for the use of its customers"
+    ],
+    "correctAnswer": "Software that manages job postings, applications and candidate records"
+  },
+  {
+    "id": "catap-021",
+    "topic": "AI foundations for talent acquisition",
+    "level": "INTERMEDIATE",
+    "prompt": "A tool ranks applicants by their predicted success in the job, based on past data. What type of AI is this?",
+    "options": [
+      "Generative AI, because any ranking of candidates counts as a new piece of written content",
+      "Robotic process automation, because ranking follows a fixed set of rules and nothing else",
+      "Computer vision, because a ranking of candidates must be based on the photos of the people",
+      "Predictive AI, because it scores an outcome from patterns in past data"
+    ],
+    "correctAnswer": "Predictive AI, because it scores an outcome from patterns in past data"
+  },
+  {
+    "id": "catap-022",
+    "topic": "AI foundations for talent acquisition",
+    "level": "INTERMEDIATE",
+    "prompt": "Why can a model trained on ten years of past hires reproduce bias?",
+    "options": [
+      "It copies the hiring policy of the company word for word, so it follows the written rules",
+      "It reads more data than a person can, so it will find each hidden unfair pattern",
+      "It stores each candidate's name and so matches new applicants to the earlier applicants",
+      "It learns patterns from earlier decisions, which may reflect past preferences or barriers"
+    ],
+    "correctAnswer": "It learns patterns from earlier decisions, which may reflect past preferences or barriers"
+  },
+  {
+    "id": "catap-023",
+    "topic": "AI foundations for talent acquisition",
+    "level": "INTERMEDIATE",
+    "prompt": "A screening model worked well, but its results worsen after job requirements change. What is the likely problem?",
+    "options": [
+      "Data leakage: the model has been given the final outcome of each hire before it makes the decision",
+      "Overfitting: the model has learned a new skill that it should use on the first day of work",
+      "Prompt injection: the candidate has written secret instructions into the text of the application",
+      "Concept drift: the link between data and a good hire has changed, so monitor and retrain"
+    ],
+    "correctAnswer": "Concept drift: the link between data and a good hire has changed, so monitor and retrain"
+  },
+  {
+    "id": "catap-024",
+    "topic": "Generative AI and prompting for recruiters",
+    "level": "INTERMEDIATE",
+    "prompt": "A recruiter wants an AI summary of 30 CVs for a hiring manager. What is the best practice?",
+    "options": [
+      "Use an approved tool, remove unneeded personal data, state criteria and check summaries against the CVs",
+      "Paste the CVs into any free online tool and forward the summary to the hiring manager at once",
+      "Ask the tool to summarise the CVs from its general knowledge of people in the same industry",
+      "Let the tool summarise the CVs and forward the result without reading it, as it sounds confident for the manager"
+    ],
+    "correctAnswer": "Use an approved tool, remove unneeded personal data, state criteria and check summaries against the CVs"
+  },
+  {
+    "id": "catap-025",
+    "topic": "Generative AI and prompting for recruiters",
+    "level": "INTERMEDIATE",
+    "prompt": "What should a prompt for screening criteria include?",
+    "options": [
+      "Job-related criteria agreed with the hiring manager, with instructions to cite evidence",
+      "The names of the candidates that the manager likes best, so that similar people are found",
+      "A request to choose the best candidate on instinct, without a list of criteria for the tool",
+      "Personal details such as age and marital status, so that the tool can judge fit for the team"
+    ],
+    "correctAnswer": "Job-related criteria agreed with the hiring manager, with instructions to cite evidence"
+  },
+  {
+    "id": "catap-026",
+    "topic": "AI in job design, sourcing and employer branding",
+    "level": "INTERMEDIATE",
+    "prompt": "Why review an AI-drafted job ad for inclusive language?",
+    "options": [
+      "Inclusive wording is a legal formality that has no effect on who decides to apply for the job",
+      "AI tools write in a style that candidates cannot read, so each ad has to be rewritten by a person",
+      "Ads with inclusive wording are ranked lower by job boards, so they should be used in rare cases",
+      "Wording can discourage some groups from applying, so biased terms should be removed"
+    ],
+    "correctAnswer": "Wording can discourage some groups from applying, so biased terms should be removed"
+  },
+  {
+    "id": "catap-027",
+    "topic": "AI in job design, sourcing and employer branding",
+    "level": "INTERMEDIATE",
+    "prompt": "A job ad asks for 10 years of experience for a role that needs three. What is the likely effect?",
+    "options": [
+      "It improves quality, because candidates with more years of experience perform better",
+      "It has no effect, since candidates ignore the number of years that is asked for in a job ad",
+      "It narrows the pool and may exclude capable candidates, so requirements should match real needs",
+      "It saves time, because the number of years is the main thing that the screening tool will check"
+    ],
+    "correctAnswer": "It narrows the pool and may exclude capable candidates, so requirements should match real needs"
+  },
+  {
+    "id": "catap-028",
+    "topic": "AI in job design, sourcing and employer branding",
+    "level": "INTERMEDIATE",
+    "prompt": "Which is a sound approach to AI-written outreach messages?",
+    "options": [
+      "Send the same message to thousands of people and ignore anyone who asks to be removed",
+      "Personalise with public, job-relevant information, be honest about the role and respect opt-outs",
+      "Pretend that the message was written by hand, and do not describe the role in the message",
+      "Use private information found on social media, so that the message feels as personal as possible"
+    ],
+    "correctAnswer": "Personalise with public, job-relevant information, be honest about the role and respect opt-outs"
+  },
+  {
+    "id": "catap-029",
+    "topic": "AI in screening, matching and assessment",
+    "level": "INTERMEDIATE",
+    "prompt": "A tool automatically rejects applicants with employment gaps. What is the concern?",
+    "options": [
+      "None, since a gap in a CV shows that the person was not interested in working",
+      "Gaps can arise from caregiving or illness and do not prove low ability, so human review is needed",
+      "The tool will be too slow, because it has to look at the dates on each line of the CV",
+      "The tool will accept too many candidates, because most people have no gap in their record over a long career"
+    ],
+    "correctAnswer": "Gaps can arise from caregiving or illness and do not prove low ability, so human review is needed"
+  },
+  {
+    "id": "catap-030",
+    "topic": "AI in screening, matching and assessment",
+    "level": "INTERMEDIATE",
+    "prompt": "Which is the best use of AI in screening?",
+    "options": [
+      "Rejecting all applicants below a score with no review and no way for them to appeal the decision",
+      "Choosing the final hire without the hiring manager, to save time in the last stage of the process for the company",
+      "Ranking applicants using personal traits that the tool has inferred from their photos",
+      "Shortlisting and ranking suggestions against job-related criteria, with a recruiter reviewing and deciding"
+    ],
+    "correctAnswer": "Shortlisting and ranking suggestions against job-related criteria, with a recruiter reviewing and deciding"
+  },
+  {
+    "id": "catap-031",
+    "topic": "AI in interviewing and candidate evaluation",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool transcribes and summarises an interview. What should the interviewer do before using the summary in a decision?",
+    "options": [
+      "Use it as it is, since a machine summary is more objective than the notes of a person",
+      "Delete the notes, so that there is one version of what was said in the interview",
+      "Send it to the candidate and treat the lack of a reply as their agreement with the summary",
+      "Check it against notes or the transcript"
+    ],
+    "correctAnswer": "Check it against notes or the transcript"
+  },
+  {
+    "id": "catap-032",
+    "topic": "AI in interviewing and candidate evaluation",
+    "level": "INTERMEDIATE",
+    "prompt": "Which is a poor use of AI in interviews?",
+    "options": [
+      "Drafting a list of job-related questions for an interviewer to review before the interview",
+      "Transcribing an interview with the consent of the candidate, for the use of the panel",
+      "Scheduling interview slots that suit the diaries of the candidate and of the panel",
+      "Inferring personality or emotions from a face or voice to score suitability"
+    ],
+    "correctAnswer": "Inferring personality or emotions from a face or voice to score suitability"
+  },
+  {
+    "id": "catap-033",
+    "topic": "AI in interviewing and candidate evaluation",
+    "level": "INTERMEDIATE",
+    "prompt": "Why use a scoring rubric in interviews?",
+    "options": [
+      "It defines criteria and rating anchors, so evaluators judge consistently and decisions can be explained",
+      "It lets each interviewer use a personal scale that the rest of the panel need not know",
+      "It removes the need for notes, since the score alone tells the story of the whole interview of the panel",
+      "It makes interviews shorter, since the panel no longer needs to ask each of the questions"
+    ],
+    "correctAnswer": "It defines criteria and rating anchors, so evaluators judge consistently and decisions can be explained"
+  },
+  {
+    "id": "catap-034",
+    "topic": "AI in candidate experience and engagement",
+    "level": "INTERMEDIATE",
+    "prompt": "A chatbot cannot answer a question about disability accommodations. What is the best design?",
+    "options": [
+      "Hand over to a recruiter with the context captured, and show contact details",
+      "Repeat the same general answer until the candidate gives up and stops asking the question",
+      "End the chat and mark the candidate as not interested in the role that was advertised",
+      "Guess an answer from the tool's general knowledge and send it as if it were company policy"
+    ],
+    "correctAnswer": "Hand over to a recruiter with the context captured, and show contact details"
+  },
+  {
+    "id": "catap-035",
+    "topic": "AI in candidate experience and engagement",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a main benefit of AI-assisted interview scheduling?",
+    "options": [
+      "It chooses the best candidate by comparing the free times that each of them has in a week",
+      "It removes the need for interviewers to attend the interviews that have been scheduled by it",
+      "It guarantees that candidates will accept the offer once the interview process has finished",
+      "Less back-and-forth by email, so candidates are scheduled faster"
+    ],
+    "correctAnswer": "Less back-and-forth by email, so candidates are scheduled faster"
+  },
+  {
+    "id": "catap-036",
+    "topic": "Fairness, bias and legal compliance",
+    "level": "INTERMEDIATE",
+    "prompt": "Group A has 50 of 100 applicants selected and group B has 30 of 100. What is the impact ratio, and what does it suggest?",
+    "options": [
+      "1.67 (50 / 30), above 1, so the tool is fair, since group A is selected more often than group B",
+      "0.8 (80 / 100), which is on the guide, so no action is needed from the employer",
+      "0.6 (30 / 50), below the 0.8 four-fifths guide, so adverse impact may exist and needs review",
+      "20 (50 - 30), a figure that is not compared with any threshold, so nothing can be concluded"
+    ],
+    "correctAnswer": "0.6 (30 / 50), below the 0.8 four-fifths guide, so adverse impact may exist and needs review"
+  },
+  {
+    "id": "catap-037",
+    "topic": "Fairness, bias and legal compliance",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a bias audit of a hiring tool?",
+    "options": [
+      "A review of the grammar and spelling in the messages that the tool sends to candidates",
+      "Independent testing of outcomes across groups, with results documented and acted on",
+      "A count of the number of recruiters who have been trained to use the tool in the company",
+      "A check that the vendor has paid its taxes in each of the countries where it operates"
+    ],
+    "correctAnswer": "Independent testing of outcomes across groups, with results documented and acted on"
+  },
+  {
+    "id": "catap-038",
+    "topic": "Fairness, bias and legal compliance",
+    "level": "INTERMEDIATE",
+    "prompt": "A local law requires notice to candidates about automated decision tools. What should the employer do?",
+    "options": [
+      "Rely on the vendor to know the law and take no action of its own in the matter",
+      "Hide the use of the tool, since notice may reduce the number of people who apply for jobs",
+      "Check the local requirements, give notice, and keep records of tool use and audits",
+      "Give notice to candidates who are rejected, after the decision has been made"
+    ],
+    "correctAnswer": "Check the local requirements, give notice, and keep records of tool use and audits"
+  },
+  {
+    "id": "catap-039",
+    "topic": "Recruitment analytics and metrics",
+    "level": "INTERMEDIATE",
+    "prompt": "A company made 40 offers and 34 were accepted. What is the offer acceptance rate?",
+    "options": [
+      "15%, calculated as 6 / 40 x 100, which is the share of offers that were declined",
+      "85%, calculated as 34 / 40 x 100",
+      "117%, calculated as 40 / 34 x 100, with the two numbers the wrong way round",
+      "8.5%, calculated as 34 / 400 x 100, using a total number that was not given"
+    ],
+    "correctAnswer": "85%, calculated as 34 / 40 x 100"
+  },
+  {
+    "id": "catap-040",
+    "topic": "Recruitment analytics and metrics",
+    "level": "INTERMEDIATE",
+    "prompt": "Total recruiting costs were 120,000 for 15 hires. What is the cost per hire?",
+    "options": [
+      "8,000, calculated as 120,000 / 15",
+      "1,800,000, calculated as 120,000 x 15, which multiplies the two numbers and does not divide",
+      "12,000, calculated as 120,000 / 10, using a number of hires that was not given in the data",
+      "105,000, calculated as 120,000 - 15,000, using a figure for costs that was not given"
+    ],
+    "correctAnswer": "8,000, calculated as 120,000 / 15"
+  },
+  {
+    "id": "catap-041",
+    "topic": "Data privacy, security and governance",
+    "level": "INTERMEDIATE",
+    "prompt": "Before using a vendor's AI screening tool, what should the employer ask for?",
+    "options": [
+      "A demonstration of the screen layout and a list of the other companies that use the tool",
+      "A promise that the tool is accurate, with no documents or test results to support the promise for the tool",
+      "The vendor's marketing brochure, as it has the same value as a full security review",
+      "Documents on data use, security, bias testing and sub-processors, plus contract terms on retention"
+    ],
+    "correctAnswer": "Documents on data use, security, bias testing and sub-processors, plus contract terms on retention"
+  },
+  {
+    "id": "catap-042",
+    "topic": "Data privacy, security and governance",
+    "level": "INTERMEDIATE",
+    "prompt": "A vendor may use candidate data to train its general model. What should the employer check?",
+    "options": [
+      "Nothing, since the data is the property of the vendor as soon as it has been uploaded",
+      "The contract and consent terms: whether the data is used for the vendor's own training, and any opt-out",
+      "the price, since the use of the data does not change the cost of the contract",
+      "Whether the vendor has a nice website, since it shows how the data is likely to be used on the internet"
+    ],
+    "correctAnswer": "The contract and consent terms: whether the data is used for the vendor's own training, and any opt-out"
+  },
+  {
+    "id": "catap-043",
+    "topic": "Data privacy, security and governance",
+    "level": "INTERMEDIATE",
+    "prompt": "Which is a sound control over who sees candidate data?",
+    "options": [
+      "Open access to all employees, so that anyone can offer a view on a candidate",
+      "A shared password for the whole recruiting team, which is written on the wall of the office",
+      "Access for the vendor's staff at all times, whatever the reason for the access might be",
+      "Role-based access limited to people involved in hiring, with access logged"
+    ],
+    "correctAnswer": "Role-based access limited to people involved in hiring, with access logged"
+  },
+  {
+    "id": "catap-044",
+    "topic": "AI adoption, ATS integration and the future recruiter role",
+    "level": "INTERMEDIATE",
+    "prompt": "What does human-in-the-loop mean in hiring?",
+    "options": [
+      "A person types the output of the AI tool by hand after the tool has finished its work",
+      "A person reviews, and can override, AI outputs before they affect candidates",
+      "A person is told about each decision after it has been taken and sent to the candidate",
+      "A person is replaced by the tool once the tool has been tested for a period of one month"
+    ],
+    "correctAnswer": "A person reviews, and can override, AI outputs before they affect candidates"
+  },
+  {
+    "id": "catap-045",
+    "topic": "AI adoption, ATS integration and the future recruiter role",
+    "level": "INTERMEDIATE",
+    "prompt": "How should the value of an AI recruiting pilot be measured?",
+    "options": [
+      "Against a baseline or control, using time, cost, quality, candidate experience and fairness measures",
+      "By the number of recruiters who attended the launch event for the new tool in the office",
+      "By how impressive the demonstration was when it was shown to the leadership of the company at the end of the year",
+      "By the number of times that the tool was mentioned in the newsletter of the company"
+    ],
+    "correctAnswer": "Against a baseline or control, using time, cost, quality, candidate experience and fairness measures"
+  },
+  {
+    "id": "catap-046",
+    "topic": "AI foundations for talent acquisition",
+    "level": "ADVANCED",
+    "prompt": "A vendor says its tool is \"bias-free\" because it ignores gender. What is the best response?",
+    "options": [
+      "Accept the claim, since a tool that does not see gender cannot treat the two genders differently and nothing more is needed",
+      "Ask the vendor to also remove all of the data on age and then accept the claim as being proven",
+      "Accept the claim if the vendor gives a signed letter, as the letter has the same value as a test",
+      "Ask for evidence such as adverse-impact tests and proxy checks, since removing a field does not remove bias"
+    ],
+    "correctAnswer": "Ask for evidence such as adverse-impact tests and proxy checks, since removing a field does not remove bias"
+  },
+  {
+    "id": "catap-047",
+    "topic": "Generative AI and prompting for recruiters",
+    "level": "ADVANCED",
+    "prompt": "AI-drafted rejection emails sometimes give reasons that the candidate was never told. What is the best design?",
+    "options": [
+      "Let the tool infer the reasons from the application text and send each email at once",
+      "Use approved templates and verified reason codes, with review before sending",
+      "Let the tool write each email freely in its own words and send it to the candidate straight away",
+      "Send the same email to all candidates so that the tool has no need to look at an application"
+    ],
+    "correctAnswer": "Use approved templates and verified reason codes, with review before sending"
+  },
+  {
+    "id": "catap-048",
+    "topic": "Generative AI and prompting for recruiters",
+    "level": "ADVANCED",
+    "prompt": "A prompt asks the tool to \"find digital natives\". What is the issue, and what is the fix?",
+    "options": [
+      "There is no issue, since the phrase describes a skill that all younger people have for certain",
+      "The phrase can signal age bias; replace it with job-related skills such as comfort with named tools",
+      "The issue is spelling; correct the phrase to digital native and keep the rest of the prompt",
+      "The issue is length; make the prompt shorter and keep the phrase, as the tool will understand it with no change"
+    ],
+    "correctAnswer": "The phrase can signal age bias; replace it with job-related skills such as comfort with named tools"
+  },
+  {
+    "id": "catap-049",
+    "topic": "AI in job design, sourcing and employer branding",
+    "level": "ADVANCED",
+    "prompt": "An AI sourcing tool collects candidate profiles from many websites without permission. What is the main concern?",
+    "options": [
+      "None, because anything on the internet is public and so can be used for any purpose at all",
+      "The tool will be slow, because websites take a long time to send the profiles that were asked for by the vendor",
+      "The profiles will be out of date, which is a quality problem and not a legal or privacy problem",
+      "Collection may breach site terms and privacy law, so legal basis and vendor practices must be checked"
+    ],
+    "correctAnswer": "Collection may breach site terms and privacy law, so legal basis and vendor practices must be checked"
+  },
+  {
+    "id": "catap-050",
+    "topic": "AI in screening, matching and assessment",
+    "level": "ADVANCED",
+    "prompt": "Candidates with disabilities score lower on a timed online assessment. What is the best response?",
+    "options": [
+      "Check validity and adverse impact, offer adjustments or alternatives, and keep human review",
+      "Keep using the test unchanged, since a test that is the same for all candidates is fair",
+      "Remove the candidates who asked for adjustments, to keep the results of the test comparable",
+      "Shorten the time limit further, so that the difference between the scores becomes more visible"
+    ],
+    "correctAnswer": "Check validity and adverse impact, offer adjustments or alternatives, and keep human review"
+  },
+  {
+    "id": "catap-051",
+    "topic": "AI in screening, matching and assessment",
+    "level": "ADVANCED",
+    "prompt": "Keyword matching rejects a candidate who wrote \"people management\" instead of \"team leadership\". What is the best fix?",
+    "options": [
+      "Tell candidates to copy the exact words of the job ad into their CV, with no variation at all",
+      "Use semantic skill matching, review near-misses, and test the tool on diverse CVs",
+      "Add more keywords to the filter, so that it becomes stricter and rejects more of the candidates",
+      "Remove the filter and send all CVs to the hiring manager with no shortlisting at all"
+    ],
+    "correctAnswer": "Use semantic skill matching, review near-misses, and test the tool on diverse CVs"
+  },
+  {
+    "id": "catap-052",
+    "topic": "AI in interviewing and candidate evaluation",
+    "level": "ADVANCED",
+    "prompt": "A video interview tool gives lower scores to candidates with certain accents. What should the employer do?",
+    "options": [
+      "Keep using it, since the score is produced by a machine and so cannot be unfair to anyone",
+      "Tell candidates with accents to speak more slowly and keep the same scoring method in place",
+      "Pause use, test for adverse impact, ask the vendor for evidence, and use an alternative or human review",
+      "Ignore the pattern until a candidate makes a formal complaint about the way they were scored by the panel"
+    ],
+    "correctAnswer": "Pause use, test for adverse impact, ask the vendor for evidence, and use an alternative or human review"
+  },
+  {
+    "id": "catap-053",
+    "topic": "AI in candidate experience and engagement",
+    "level": "ADVANCED",
+    "prompt": "Candidates complain that they never hear back after applying. How can AI help without lowering quality?",
+    "options": [
+      "Send a positive message to each candidate, even when the application has been rejected",
+      "Automate timely status updates and honest rejections from approved templates, with review for finalists",
+      "Switch off all messages, since candidates who hear nothing will stop sending applications to the company",
+      "Let the tool write personal feedback on each CV and send it with no check by a recruiter"
+    ],
+    "correctAnswer": "Automate timely status updates and honest rejections from approved templates, with review for finalists"
+  },
+  {
+    "id": "catap-054",
+    "topic": "AI in candidate experience and engagement",
+    "level": "ADVANCED",
+    "prompt": "A screening chatbot asks about health and family plans. What is the concern?",
+    "options": [
+      "None, because more information about the candidate leads to a better hiring decision",
+      "The chatbot will take too long, which is a speed problem and not a legal or privacy problem",
+      "Collecting sensitive data that is not job-related raises privacy and discrimination risks",
+      "The chatbot will be less popular, which is a branding problem and not a legal or fairness problem"
+    ],
+    "correctAnswer": "Collecting sensitive data that is not job-related raises privacy and discrimination risks"
+  },
+  {
+    "id": "catap-055",
+    "topic": "Fairness, bias and legal compliance",
+    "level": "ADVANCED",
+    "prompt": "A tool does not use gender as an input, yet selection rates differ by gender. What is the best next step?",
+    "options": [
+      "Do nothing, because gender is not an input and so cannot have any effect on the results of the tool",
+      "Add gender as an input, so that the tool can correct for the difference by itself",
+      "Investigate proxies such as names or hobbies, retest, then adjust or stop use, and document the work",
+      "Delete the selection data for the groups, so that the difference can no longer be seen"
+    ],
+    "correctAnswer": "Investigate proxies such as names or hobbies, retest, then adjust or stop use, and document the work"
+  },
+  {
+    "id": "catap-056",
+    "topic": "Recruitment analytics and metrics",
+    "level": "ADVANCED",
+    "prompt": "A dashboard shows that time to fill fell by 20% after AI was introduced, but managers complain about quality. What is the best action?",
+    "options": [
+      "Review quality-of-hire measures, such as performance and retention, alongside speed",
+      "Report the success, since a shorter time to fill is the most important result of any change",
+      "Ignore the complaints, since managers say that new hires are worse than they expected",
+      "Remove the time to fill measure from the dashboard so that the two sets of results can be compared"
+    ],
+    "correctAnswer": "Review quality-of-hire measures, such as performance and retention, alongside speed"
+  },
+  {
+    "id": "catap-057",
+    "topic": "Recruitment analytics and metrics",
+    "level": "ADVANCED",
+    "prompt": "An AI-assisted team fills roles faster than a control team, but it handled easier roles. How should the result be read?",
+    "options": [
+      "Accept the result, since a faster team has shown that the AI tool is working better",
+      "Reject the result, since a pilot with a different mix of roles cannot show anything",
+      "Control for role type and seniority before concluding, since the mix of roles may explain the difference",
+      "Compare the best month of each team, as the best month shows the full effect of the tool and not the average"
+    ],
+    "correctAnswer": "Control for role type and seniority before concluding, since the mix of roles may explain the difference"
+  },
+  {
+    "id": "catap-058",
+    "topic": "Data privacy, security and governance",
+    "level": "ADVANCED",
+    "prompt": "Deepfakes and fake identities are appearing in remote interviews. Which control is best?",
+    "options": [
+      "Verify identity at several stages, with live checks and reference checks, not one signal",
+      "Rely on a single video call, since a face on the screen is enough proof of identity",
+      "Ask candidates to send a photo by email, since a photo cannot be faked by a person",
+      "Stop all remote interviews permanently, whatever the cost to the hiring process and the roles that is available"
+    ],
+    "correctAnswer": "Verify identity at several stages, with live checks and reference checks, not one signal"
+  },
+  {
+    "id": "catap-059",
+    "topic": "AI adoption, ATS integration and the future recruiter role",
+    "level": "ADVANCED",
+    "prompt": "Recruiters use unapproved AI tools to write candidate assessments (shadow AI). What is the best response?",
+    "options": [
+      "Ignore it, since recruiters are working faster and no candidate has made a complaint so far",
+      "Block the internet at work and take no further step to explain the risks to the recruiters",
+      "Provide approved tools, a clear policy and training, monitor use and explain the risks",
+      "Allow it if each recruiter promises to paste no more than ten candidate files in a single day"
+    ],
+    "correctAnswer": "Provide approved tools, a clear policy and training, monitor use and explain the risks"
+  },
+  {
+    "id": "catap-060",
+    "topic": "AI adoption, ATS integration and the future recruiter role",
+    "level": "ADVANCED",
+    "prompt": "Which mix of skills will be most valuable for recruiters as AI spreads?",
+    "options": [
+      "Memorising the steps of tasks that AI tools now perform in the same way each time",
+      "Avoiding AI tools so that their own work stays separate from the work of machines",
+      "Judgement, advising hiring managers, data literacy and ethics, plus skill in using AI tools",
+      "Coding skills alone, since knowledge of people and of the labour market will not be needed in the future"
+    ],
+    "correctAnswer": "Judgement, advising hiring managers, data literacy and ethics, plus skill in using AI tools"
+  }
+]

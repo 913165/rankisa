@@ -21,13 +21,16 @@ public class CertificationCatalog {
             @Value("${rankisa.exam.caimp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int marketingProfessionalFeeRupees,
             @Value("${rankisa.exam.caibp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int bankingProfessionalFeeRupees,
             @Value("${rankisa.exam.caba.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int businessAnalystFeeRupees,
-            @Value("${rankisa.exam.cad.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int softwareDeveloperFeeRupees) {
+            @Value("${rankisa.exam.cad.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int softwareDeveloperFeeRupees,
+            @Value("${rankisa.exam.catap.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int talentAcquisitionFeeRupees,
+            @Value("${rankisa.exam.cahpp.fee-rupees:${rankisa.exam.fee-rupees:1999}}") int healthcarePharmaFeeRupees) {
         if (associateFeeRupees < 0 || professionalFeeRupees < 0 || architectFeeRupees < 0
                 || generativeAiSpecialistFeeRupees < 0 || agenticAiSpecialistFeeRupees < 0
                 || accountingProfessionalFeeRupees < 0 || hrProfessionalFeeRupees < 0
                 || financeProfessionalFeeRupees < 0 || marketingProfessionalFeeRupees < 0
                 || bankingProfessionalFeeRupees < 0 || businessAnalystFeeRupees < 0
-                || softwareDeveloperFeeRupees < 0) {
+                || softwareDeveloperFeeRupees < 0 || talentAcquisitionFeeRupees < 0
+                || healthcarePharmaFeeRupees < 0) {
             throw new IllegalArgumentException("Certification fees cannot be negative.");
         }
         this.certifications = List.of(
@@ -330,7 +333,69 @@ public class CertificationCatalog {
                                         "Build agents that call tools in multi-step workflows",
                                         "Deploy a secure, monitored AI backend with Docker"),
                                 "Technology-neutral: Java, Python, and popular frameworks are used as examples. Questions are scenario-based."),
-                        softwareDeveloperFeeRupees));
+                        softwareDeveloperFeeRupees),
+                exam("CATAP", "Certified AI Talent Acquisition Professional (CATAP)", "PROFESSIONAL LEVEL",
+                        "Use AI for sourcing, screening, interviews, and candidate communication, while people make the hiring decision.",
+                        detail(List.of("Recruiters", "Talent acquisition", "Sourcing specialists", "Hiring managers", "HR partners"),
+                                "Working knowledge of recruiting, such as job ads, screening, or interviews. No programming background needed.",
+                                List.of(
+                                        topic("AI foundations for talent acquisition", "Where AI helps recruiting, and where a person still decides"),
+                                        topic("Generative AI and prompting for recruiters", "Drafting ads and summaries, and keeping candidate data out of public tools"),
+                                        topic("AI in job design, sourcing and employer branding", "Requirements, outreach, and wording that does not shut people out"),
+                                        topic("AI in screening, matching and assessment", "Parsing CVs and matching skills against the role, not only titles or schools"),
+                                        topic("AI in interviewing and candidate evaluation", "The same job-related questions for each candidate, and consent before recording"),
+                                        topic("AI in candidate experience and engagement", "Chatbots and messages that say when the candidate is talking to AI"),
+                                        topic("Fairness, bias and legal compliance", "Adverse impact, explainable results, and hiring rules people still own"),
+                                        topic("Recruitment analytics and metrics", "Time to fill, offer acceptance, and whether a number is worth acting on"),
+                                        topic("Data privacy, security and governance", "Collecting only the candidate data the hire needs, and deleting it on time"),
+                                        topic("AI adoption, ATS integration and the future recruiter role", "A small pilot with an owner, tied to the applicant tracking system")),
+                                List.of(blueprint("AI foundations for talent acquisition", 10),
+                                        blueprint("Generative AI and prompting for recruiters", 10),
+                                        blueprint("AI in job design, sourcing and employer branding", 10),
+                                        blueprint("AI in screening, matching and assessment", 10),
+                                        blueprint("AI in interviewing and candidate evaluation", 10),
+                                        blueprint("AI in candidate experience and engagement", 10),
+                                        blueprint("Fairness, bias and legal compliance", 10),
+                                        blueprint("Recruitment analytics and metrics", 10),
+                                        blueprint("Data privacy, security and governance", 10),
+                                        blueprint("AI adoption, ATS integration and the future recruiter role", 10)),
+                                List.of("Draft job ads and outreach with AI, then check them for fairness",
+                                        "Screen and summarise candidates against criteria the hiring manager agreed",
+                                        "Keep interviews structured, recorded only with consent, and decided by people",
+                                        "Protect candidate data and read hiring metrics before changing the process"),
+                                "Questions use recruiting scenarios. They do not replace a hiring decision or employment-law advice."),
+                        talentAcquisitionFeeRupees),
+                exam("CAHPP", "Certified AI Healthcare & Pharma Professional (CAHPP)", "PROFESSIONAL LEVEL",
+                        "Use AI in care, drug development, safety, and operations, while qualified people remain accountable.",
+                        detail(List.of("Clinicians", "Pharma teams", "Clinical research", "Drug safety", "Quality and operations"),
+                                "Working knowledge of healthcare or pharma work, such as care, trials, safety, or manufacturing. No programming background needed.",
+                                List.of(
+                                        topic("AI foundations for healthcare and pharma", "Where AI supports analysis and drafting, and where a qualified person decides"),
+                                        topic("Generative AI and prompting for health and pharma teams", "Drafts from supplied text, checked against sources, without public patient data"),
+                                        topic("AI in clinical care and diagnostic support", "Alerts and image reads that a clinician reviews before they affect a patient"),
+                                        topic("AI in drug discovery and development", "Ranking targets and molecules for scientists to test, not skipping the lab"),
+                                        topic("AI in clinical trials", "Matching patients to eligibility for a clinician to confirm"),
+                                        topic("AI in pharmacovigilance and drug safety", "Extracting adverse-event details for trained staff to review"),
+                                        topic("AI in manufacturing, quality and supply chain", "Predicting faults and staying inside good manufacturing practice"),
+                                        topic("AI in healthcare operations and patient engagement", "Draft visit notes and reminders, with consent and a person in the loop"),
+                                        topic("Regulation, ethics, privacy and validation", "Health-data rules, software as a medical device, and proof a tool works here"),
+                                        topic("AI adoption, governance and the future workforce", "A measured pilot with an owner, and a person who can override the tool")),
+                                List.of(blueprint("AI foundations for healthcare and pharma", 10),
+                                        blueprint("Generative AI and prompting for health and pharma teams", 10),
+                                        blueprint("AI in clinical care and diagnostic support", 10),
+                                        blueprint("AI in drug discovery and development", 10),
+                                        blueprint("AI in clinical trials", 10),
+                                        blueprint("AI in pharmacovigilance and drug safety", 10),
+                                        blueprint("AI in manufacturing, quality and supply chain", 10),
+                                        blueprint("AI in healthcare operations and patient engagement", 10),
+                                        blueprint("Regulation, ethics, privacy and validation", 10),
+                                        blueprint("AI adoption, governance and the future workforce", 10)),
+                                List.of("Use AI drafts and alerts only after a qualified person has checked them",
+                                        "Support discovery, trials, and safety work without skipping review",
+                                        "Keep patient and product data inside approved tools and retention rules",
+                                        "Pilot one defined problem with a baseline, an owner, and a way to override the tool"),
+                                "Questions use healthcare and pharma scenarios. They do not replace clinical judgement, a licence, or regulatory advice."),
+                        healthcarePharmaFeeRupees));
     }
 
     private static Certification exam(String code, String title, String levelLabel, String summary, Detail detail,

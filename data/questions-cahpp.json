@@ -1,0 +1,782 @@
+[
+  {
+    "id": "cahpp-001",
+    "topic": "AI foundations for healthcare and pharma",
+    "level": "EASY",
+    "prompt": "Which statement best describes the role of AI in healthcare today?",
+    "options": [
+      "It replaces the clinical judgement of doctors and nurses in diagnosis and treatment planning decisions of the hospital",
+      "It sets national drug prices and decides which hospitals may open new departments for patients",
+      "It supports clinicians and staff with analysis and drafting, while qualified people make the care decisions",
+      "It manages the legal consent of patients in place of the hospital and the treating clinician"
+    ],
+    "correctAnswer": "It supports clinicians and staff with analysis and drafting, while qualified people make the care decisions"
+  },
+  {
+    "id": "cahpp-002",
+    "topic": "AI foundations for healthcare and pharma",
+    "level": "EASY",
+    "prompt": "What is an AI hallucination in a health setting?",
+    "options": [
+      "A temporary fault in a scanner that makes the images appear dark until the device is restarted",
+      "A fluent answer that is wrong or invented, such as a drug interaction that does not exist",
+      "A patient who reports symptoms that a doctor cannot explain after the first round of tests",
+      "A security breach in which an outsider copies the records that are held in the hospital system"
+    ],
+    "correctAnswer": "A fluent answer that is wrong or invented, such as a drug interaction that does not exist"
+  },
+  {
+    "id": "cahpp-003",
+    "topic": "Generative AI and prompting for health and pharma teams",
+    "level": "EASY",
+    "prompt": "Which prompt is most likely to give a useful draft of a patient information leaflet?",
+    "options": [
+      "Draft a 200-word leaflet on inhaler use for adults at Grade 8 level, using only supplied text",
+      "Write a really good leaflet about inhalers that will be liked by all the patients and the staff",
+      "Make a leaflet on asthma, and add anything that you think a patient may want to read about",
+      "Leaflet on inhalers, better than the one that we used in the clinic during the previous year"
+    ],
+    "correctAnswer": "Draft a 200-word leaflet on inhaler use for adults at Grade 8 level, using only supplied text"
+  },
+  {
+    "id": "cahpp-004",
+    "topic": "Generative AI and prompting for health and pharma teams",
+    "level": "EASY",
+    "prompt": "Why should staff avoid pasting identifiable patient notes into a public chatbot?",
+    "options": [
+      "The chatbot would answer more slowly because it must read the names of the patients in the notes in the files",
+      "The chatbot would refuse to answer a question that includes the age or address of a person",
+      "The notes would be removed from the hospital record once they have been pasted into the tool",
+      "The data may be stored or reused outside the organisation, which breaches privacy rules and policy"
+    ],
+    "correctAnswer": "The data may be stored or reused outside the organisation, which breaches privacy rules and policy"
+  },
+  {
+    "id": "cahpp-005",
+    "topic": "AI in clinical care and diagnostic support",
+    "level": "EASY",
+    "prompt": "What is a clinical decision support (CDS) tool?",
+    "options": [
+      "Software that gives clinicians alerts, risk scores or suggestions to help them decide",
+      "Software that makes the final treatment choice and orders it without a clinician being involved",
+      "Software that stores the images from scanners and prints them for the files of the patient",
+      "Software that books appointments and sends reminders to patients on the day before a visit"
+    ],
+    "correctAnswer": "Software that gives clinicians alerts, risk scores or suggestions to help them decide"
+  },
+  {
+    "id": "cahpp-006",
+    "topic": "AI in clinical care and diagnostic support",
+    "level": "EASY",
+    "prompt": "What does it mean for an AI imaging tool to act as a second reader?",
+    "options": [
+      "It reads the image in place of the radiologist, and the report goes to the patient at once",
+      "It gives a separate opinion on an image, and the radiologist reviews it and decides",
+      "It reads the image after the radiologist has left, and the file is closed without a review",
+      "It reads mainly the images that the radiologist has already marked as normal in the first pass"
+    ],
+    "correctAnswer": "It gives a separate opinion on an image, and the radiologist reviews it and decides"
+  },
+  {
+    "id": "cahpp-007",
+    "topic": "AI in drug discovery and development",
+    "level": "EASY",
+    "prompt": "What is the main aim of AI in early drug discovery?",
+    "options": [
+      "To approve new medicines for sale, in place of the regulator and the review of the evidence",
+      "To set the price of a new medicine before the first clinical study has been started by the firm",
+      "To help find and rank promising targets and molecules faster, for scientists to test",
+      "To replace laboratory and clinical testing, so that a medicine can go straight to the patients"
+    ],
+    "correctAnswer": "To help find and rank promising targets and molecules faster, for scientists to test"
+  },
+  {
+    "id": "cahpp-008",
+    "topic": "AI in drug discovery and development",
+    "level": "EASY",
+    "prompt": "What is virtual screening?",
+    "options": [
+      "Testing each compound in a laboratory dish, one by one, until a useful compound is found",
+      "Showing patients a video of a medicine so that they can say whether they would take it",
+      "Checking the identity of visitors to a pharmaceutical site by use of a screen at the gate",
+      "Using computer models to rank compound libraries by how likely they are to bind a target"
+    ],
+    "correctAnswer": "Using computer models to rank compound libraries by how likely they are to bind a target"
+  },
+  {
+    "id": "cahpp-009",
+    "topic": "AI in clinical trials",
+    "level": "EASY",
+    "prompt": "What do the phases of a clinical trial show, in general?",
+    "options": [
+      "Phase I looks at safety, Phase II at early effect and dose, Phase III at benefit in larger groups",
+      "Phase I looks at price, Phase II at marketing, and Phase III at the design of the packaging",
+      "Phase I looks at benefit in large groups, and Phase III at safety in a handful of volunteers during the study",
+      "Phase I looks at the manufacturing process, and Phase II at the sales plan for each region"
+    ],
+    "correctAnswer": "Phase I looks at safety, Phase II at early effect and dose, Phase III at benefit in larger groups"
+  },
+  {
+    "id": "cahpp-010",
+    "topic": "AI in clinical trials",
+    "level": "EASY",
+    "prompt": "How can AI help with finding patients for a clinical trial?",
+    "options": [
+      "By enrolling patients into the trial automatically, with no consent or review by the study team of the trial",
+      "By choosing patients who are most likely to give good results, so that the data looks strong",
+      "By reading records and matching patients to the eligibility criteria, for a clinician to confirm",
+      "By advertising the trial to each patient in the hospital regardless of their health condition"
+    ],
+    "correctAnswer": "By reading records and matching patients to the eligibility criteria, for a clinician to confirm"
+  },
+  {
+    "id": "cahpp-011",
+    "topic": "AI in pharmacovigilance and drug safety",
+    "level": "EASY",
+    "prompt": "What is pharmacovigilance?",
+    "options": [
+      "The process of making a medicine in a plant, from raw material to the finished packed product for sale",
+      "The process of pricing a medicine and negotiating with the payers in each country of sale",
+      "The science and activities of detecting, assessing and preventing adverse effects of medicines",
+      "The process of testing a new compound in a laboratory, before any study in humans has started"
+    ],
+    "correctAnswer": "The science and activities of detecting, assessing and preventing adverse effects of medicines"
+  },
+  {
+    "id": "cahpp-012",
+    "topic": "AI in pharmacovigilance and drug safety",
+    "level": "EASY",
+    "prompt": "How can AI help with adverse event reports?",
+    "options": [
+      "By extracting details from reports and suggesting codes, for trained staff to review",
+      "By deciding without review whether a report is serious and closing each case at the first read",
+      "By hiding minor reports from the regulator, so that the volume of cases stays at a low level",
+      "By writing the reports in place of the patient or reporter, using general knowledge of the drug"
+    ],
+    "correctAnswer": "By extracting details from reports and suggesting codes, for trained staff to review"
+  },
+  {
+    "id": "cahpp-013",
+    "topic": "AI in manufacturing, quality and supply chain",
+    "level": "EASY",
+    "prompt": "What does predictive maintenance do in a plant?",
+    "options": [
+      "Uses sensor data to predict equipment faults, so repairs can be planned before a breakdown",
+      "Repairs equipment after it breaks, using a list of faults that were found in the past year",
+      "Replaces all equipment at a fixed date, whether or not it is showing signs of wear or faults",
+      "Tells operators to run the equipment at full speed until the machine has stopped working"
+    ],
+    "correctAnswer": "Uses sensor data to predict equipment faults, so repairs can be planned before a breakdown"
+  },
+  {
+    "id": "cahpp-014",
+    "topic": "AI in manufacturing, quality and supply chain",
+    "level": "EASY",
+    "prompt": "What is good manufacturing practice (GMP)?",
+    "options": [
+      "A pricing rule that sets the maximum cost of a medicine for each country of sale in the world",
+      "A marketing code that describes how a medicine may be advertised to doctors and patients",
+      "A clinical rule that describes how a trial must enrol patients at each of the study sites",
+      "A quality system that sets standards so that medicines are made consistently and safely"
+    ],
+    "correctAnswer": "A quality system that sets standards so that medicines are made consistently and safely"
+  },
+  {
+    "id": "cahpp-015",
+    "topic": "AI in healthcare operations and patient engagement",
+    "level": "EASY",
+    "prompt": "What does an ambient clinical scribe do?",
+    "options": [
+      "Records the visit and files the note directly in the record, with no review by the clinician",
+      "Diagnoses the patient from the voice and writes the treatment plan in the record of the visit",
+      "Listens to a visit with consent and drafts a note for the clinician to review and sign",
+      "Sends the recording of the visit to the insurer, so that the claim can be paid on the same day"
+    ],
+    "correctAnswer": "Listens to a visit with consent and drafts a note for the clinician to review and sign"
+  },
+  {
+    "id": "cahpp-016",
+    "topic": "AI in healthcare operations and patient engagement",
+    "level": "EASY",
+    "prompt": "How can AI help with appointment no-shows?",
+    "options": [
+      "By cancelling the appointments of patients who have missed a visit in the past, with no notice",
+      "By predicting who may miss a visit and prompting reminders or easier rescheduling",
+      "By charging a fee to each patient who is predicted to miss a visit, before they have done so",
+      "By removing those patients from the clinic list, so that the schedule looks full to the staff"
+    ],
+    "correctAnswer": "By predicting who may miss a visit and prompting reminders or easier rescheduling"
+  },
+  {
+    "id": "cahpp-017",
+    "topic": "Regulation, ethics, privacy and validation",
+    "level": "EASY",
+    "prompt": "What does HIPAA protect in the United States?",
+    "options": [
+      "The price of medicines that are sold by the pharmacies in each state of the country",
+      "The privacy and security of protected health information held by covered entities",
+      "The accuracy of the advertisements that are sent to patients by the hospitals and the clinics",
+      "The licences of the doctors who work in the public hospitals that are run by the states"
+    ],
+    "correctAnswer": "The privacy and security of protected health information held by covered entities"
+  },
+  {
+    "id": "cahpp-018",
+    "topic": "Regulation, ethics, privacy and validation",
+    "level": "EASY",
+    "prompt": "What is software as a medical device (SaMD)?",
+    "options": [
+      "Software that is intended for a medical purpose without being part of a hardware device",
+      "Software that mainly runs the accounts and the payroll of a hospital for the finance team",
+      "Software that is placed inside a pacemaker and that cannot be updated by the manufacturer",
+      "Software that is used by the marketing team to send messages to the doctors in a region"
+    ],
+    "correctAnswer": "Software that is intended for a medical purpose without being part of a hardware device"
+  },
+  {
+    "id": "cahpp-019",
+    "topic": "AI adoption, governance and the future workforce",
+    "level": "EASY",
+    "prompt": "What is a sensible first step in adopting AI in a hospital or pharma firm?",
+    "options": [
+      "Buy tools for each department and let each team decide how to use them, with no rules",
+      "Replace the quality and safety teams with AI tools so that the cost of the firm falls early",
+      "Pick a defined problem, measure a baseline, assign an owner, review risk and run a pilot",
+      "Wait until the technology has no risk, and then ask the staff to start work with the tools"
+    ],
+    "correctAnswer": "Pick a defined problem, measure a baseline, assign an owner, review risk and run a pilot"
+  },
+  {
+    "id": "cahpp-020",
+    "topic": "AI adoption, governance and the future workforce",
+    "level": "EASY",
+    "prompt": "What does human-in-the-loop mean?",
+    "options": [
+      "A person types the data into the tool by hand, once the tool has finished its work for the day for the day",
+      "A qualified person reviews, and can override, AI outputs before they affect patients or products",
+      "A person is told about a decision after it has been made and sent to the patient by the tool",
+      "A person is replaced by the tool after a month of testing, if the results are good at the end"
+    ],
+    "correctAnswer": "A qualified person reviews, and can override, AI outputs before they affect patients or products"
+  },
+  {
+    "id": "cahpp-021",
+    "topic": "AI foundations for healthcare and pharma",
+    "level": "INTERMEDIATE",
+    "prompt": "A tool flags 100 patients as high risk. Of those, 80 truly have the condition. What does this figure measure?",
+    "options": [
+      "Sensitivity: of all people with the condition in the group, the share that the tool has flagged",
+      "Specificity: of all people without the condition in the group, the share that the tool has cleared",
+      "Prevalence: the share of the whole population that has the condition at a given point in time",
+      "Positive predictive value: of the people flagged, the share who truly have the condition"
+    ],
+    "correctAnswer": "Positive predictive value: of the people flagged, the share who truly have the condition"
+  },
+  {
+    "id": "cahpp-022",
+    "topic": "AI foundations for healthcare and pharma",
+    "level": "INTERMEDIATE",
+    "prompt": "A test finds 80 of 100 people who have a disease. What is its sensitivity?",
+    "options": [
+      "20%, since 20 of the 100 people with the disease were missed by the test in the study",
+      "100%, since the test found some of the people with the disease in the group that was tested",
+      "Unknown, since sensitivity cannot be worked out without the number of healthy people tested",
+      "80%, since 80 of the 100 people with the disease were detected"
+    ],
+    "correctAnswer": "80%, since 80 of the 100 people with the disease were detected"
+  },
+  {
+    "id": "cahpp-023",
+    "topic": "AI foundations for healthcare and pharma",
+    "level": "INTERMEDIATE",
+    "prompt": "A model for skin conditions works well in a trial but poorly in a clinic serving different patients. What is the likely cause?",
+    "options": [
+      "The model has become tired, since it has been used on more images than it was designed for",
+      "The clinic has too many patients, and a model gives worse results when the volume is high",
+      "The model has learned the regulations of the clinic and applies them in place of its training",
+      "The training data did not represent the clinic population, so performance does not carry over"
+    ],
+    "correctAnswer": "The training data did not represent the clinic population, so performance does not carry over"
+  },
+  {
+    "id": "cahpp-024",
+    "topic": "Generative AI and prompting for health and pharma teams",
+    "level": "INTERMEDIATE",
+    "prompt": "A medical writer asks AI to summarise 20 study papers for a brief. What is the best practice?",
+    "options": [
+      "Use an approved tool, supply the papers, ask for citations and check claims against sources",
+      "Ask the tool to summarise from its general knowledge of the topic, with no papers supplied",
+      "Use the summary as it is, since a tool is able to read more papers than a person can in a day",
+      "Ask the tool for references and trust them, since each reference it gives will have been real"
+    ],
+    "correctAnswer": "Use an approved tool, supply the papers, ask for citations and check claims against sources"
+  },
+  {
+    "id": "cahpp-025",
+    "topic": "Generative AI and prompting for health and pharma teams",
+    "level": "INTERMEDIATE",
+    "prompt": "What should a prompt for summarising a clinical document include?",
+    "options": [
+      "The source text, purpose, audience, format, and an instruction to mark anything not stated",
+      "The names of the patients, so that the tool can look for more records about the same people",
+      "A request for the tool to give its best guess where the document has a gap or a missing value",
+      "A request for a diagnosis, so that the summary can reach a conclusion about the patient"
+    ],
+    "correctAnswer": "The source text, purpose, audience, format, and an instruction to mark anything not stated"
+  },
+  {
+    "id": "cahpp-026",
+    "topic": "AI in clinical care and diagnostic support",
+    "level": "INTERMEDIATE",
+    "prompt": "Clinicians click through most AI alerts without reading them. What problem is this?",
+    "options": [
+      "Data leakage: the model has seen the outcome of each case before it produces the alert",
+      "Overfitting: the alerts are accurate on old data but cannot be shown on the screen in time on the screen",
+      "Model drift: the alerts have been changed by the vendor without telling the clinical team",
+      "Alert fatigue: too many low-value alerts lead people to ignore them, including important ones"
+    ],
+    "correctAnswer": "Alert fatigue: too many low-value alerts lead people to ignore them, including important ones"
+  },
+  {
+    "id": "cahpp-027",
+    "topic": "AI in clinical care and diagnostic support",
+    "level": "INTERMEDIATE",
+    "prompt": "What is automation bias?",
+    "options": [
+      "A tendency of software to give the same answer to patients who have a different history",
+      "A rule that says an automated tool must be used for each case before a person looks at it in advance",
+      "Trusting an automated suggestion over one's own judgement, even when the suggestion is wrong",
+      "A delay in the system that appears when a tool has to deal with a high number of requests"
+    ],
+    "correctAnswer": "Trusting an automated suggestion over one's own judgement, even when the suggestion is wrong"
+  },
+  {
+    "id": "cahpp-028",
+    "topic": "AI in clinical care and diagnostic support",
+    "level": "INTERMEDIATE",
+    "prompt": "A sepsis alert model performs well at launch, then its accuracy falls after a change in lab equipment. What should the hospital have in place?",
+    "options": [
+      "A promise from the vendor that the model will stay accurate whatever happens to the data",
+      "Ongoing performance monitoring, with a process to review, recalibrate or retire the model",
+      "A one-time test before launch, since a model that passes it will stay valid for the future",
+      "A rule that clinicians must follow each alert so that the missed cases stay as low as possible"
+    ],
+    "correctAnswer": "Ongoing performance monitoring, with a process to review, recalibrate or retire the model"
+  },
+  {
+    "id": "cahpp-029",
+    "topic": "AI in drug discovery and development",
+    "level": "INTERMEDIATE",
+    "prompt": "A generative model proposes a new molecule with a high predicted binding score. What is the next step?",
+    "options": [
+      "Start a human trial, since a high predicted score is enough evidence of safety and benefit in the next step",
+      "Check synthesis feasibility and test in the lab, as predictions need experimental confirmation",
+      "File for approval, since the model has already done the work that the studies would do",
+      "Rename the molecule and add it to the portfolio, as the score will not change in the lab"
+    ],
+    "correctAnswer": "Check synthesis feasibility and test in the lab, as predictions need experimental confirmation"
+  },
+  {
+    "id": "cahpp-030",
+    "topic": "AI in drug discovery and development",
+    "level": "INTERMEDIATE",
+    "prompt": "Why do ADMET predictions matter early in drug design?",
+    "options": [
+      "They set the dose that is given to a patient on the first day of a clinical study of the drug",
+      "They show how a medicine will be priced by insurers in each market where it is to be sold",
+      "They record the side effects that a patient has reported after the medicine has been approved",
+      "They estimate absorption, processing, clearance and toxicity, so weak ones drop sooner"
+    ],
+    "correctAnswer": "They estimate absorption, processing, clearance and toxicity, so weak ones drop sooner"
+  },
+  {
+    "id": "cahpp-031",
+    "topic": "AI in clinical trials",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool matches patients to trial criteria using notes. What is a sound practice?",
+    "options": [
+      "Contact patients straight from the tool list, since the tool has read the notes more closely",
+      "Use the tool list for enrolment without consent, as the list shows that the patient qualifies",
+      "Skip the protocol review, since an AI match is more objective than the judgement of the team",
+      "Have the study team verify each match against the protocol before approaching the patient"
+    ],
+    "correctAnswer": "Have the study team verify each match against the protocol before approaching the patient"
+  },
+  {
+    "id": "cahpp-032",
+    "topic": "AI in clinical trials",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a synthetic or external control arm?",
+    "options": [
+      "A control group of patients who are given a different medicine from the one in the trial",
+      "A control group that is made up of the staff of the sponsor who run the trial at the site",
+      "A group of patients who are chosen after the trial, depending on how well they have responded by the team",
+      "Control data from past trials or real-world data, used with care instead of a new control group"
+    ],
+    "correctAnswer": "Control data from past trials or real-world data, used with care instead of a new control group"
+  },
+  {
+    "id": "cahpp-033",
+    "topic": "AI in clinical trials",
+    "level": "INTERMEDIATE",
+    "prompt": "What is risk-based monitoring?",
+    "options": [
+      "Focusing oversight on the sites and data that carry the most risk to patient safety and data quality",
+      "Visiting each site at the same interval, whatever the quality of its data and its past record",
+      "Monitoring mainly the sites that are close to the office of the sponsor, to cut the travel cost",
+      "Stopping monitoring at the sites that have enrolled the largest number of patients in the trial at the end"
+    ],
+    "correctAnswer": "Focusing oversight on the sites and data that carry the most risk to patient safety and data quality"
+  },
+  {
+    "id": "cahpp-034",
+    "topic": "AI in pharmacovigilance and drug safety",
+    "level": "INTERMEDIATE",
+    "prompt": "What is signal detection in pharmacovigilance?",
+    "options": [
+      "Finding patterns in safety data that suggest a possible new link between a medicine and an event",
+      "Finding the signal strength of the network in a plant that is used for packing medicines",
+      "Finding the patients who have missed doses, so that reminders can be sent to them at home",
+      "Finding the batches of a medicine that have been recalled by the firm in the past five years to the market"
+    ],
+    "correctAnswer": "Finding patterns in safety data that suggest a possible new link between a medicine and an event"
+  },
+  {
+    "id": "cahpp-035",
+    "topic": "AI in pharmacovigilance and drug safety",
+    "level": "INTERMEDIATE",
+    "prompt": "An AI tool flags a statistical signal for a drug and an event. What is the correct next step?",
+    "options": [
+      "Withdraw the drug from the market, since a statistical flag proves that the drug causes the event",
+      "Ignore the flag, since software alerts are not reviewed by the safety team of a firm",
+      "Update the label at once, with no review, as the tool has already done the analysis",
+      "Have safety scientists assess the signal clinically, with case review and other evidence"
+    ],
+    "correctAnswer": "Have safety scientists assess the signal clinically, with case review and other evidence"
+  },
+  {
+    "id": "cahpp-036",
+    "topic": "AI in manufacturing, quality and supply chain",
+    "level": "INTERMEDIATE",
+    "prompt": "AI visual inspection finds defects in tablets. What must happen before it is used for batch release decisions?",
+    "options": [
+      "A quick demonstration to the plant manager, as the tool can be used once it looks accurate",
+      "A vendor brochure that lists the accuracy, since a brochure is enough evidence for release use",
+      "Validation that shows it performs reliably for its intended use, under the quality system",
+      "Nothing, since a defect tool is not part of the quality system of a pharmaceutical plant"
+    ],
+    "correctAnswer": "Validation that shows it performs reliably for its intended use, under the quality system"
+  },
+  {
+    "id": "cahpp-037",
+    "topic": "AI in manufacturing, quality and supply chain",
+    "level": "INTERMEDIATE",
+    "prompt": "What does ALCOA stand for in data integrity?",
+    "options": [
+      "Approved, Labelled, Controlled, Owned and Audited data in a quality file",
+      "Attributable, Legible, Contemporaneous, Original and Accurate data",
+      "Automated, Logged, Confirmed, Optimised and Archived data from a plant system",
+      "Authorised, Linked, Compared, Overwritten and Accepted data in a batch record"
+    ],
+    "correctAnswer": "Attributable, Legible, Contemporaneous, Original and Accurate data"
+  },
+  {
+    "id": "cahpp-038",
+    "topic": "AI in manufacturing, quality and supply chain",
+    "level": "INTERMEDIATE",
+    "prompt": "A demand forecasting model predicts 1,200 units, and actual sales were 1,000. What is the percentage error relative to actual?",
+    "options": [
+      "16.7%, since 200 / 1,200 x 100 gives the share that is based on the forecast figure",
+      "200%, since the difference of 200 units is read as a percentage with no base value",
+      "20%, since (1,200 - 1,000) / 1,000 x 100 = 20",
+      "0.2%, since 200 units are divided by 100,000 units and the base was not given in the data"
+    ],
+    "correctAnswer": "20%, since (1,200 - 1,000) / 1,000 x 100 = 20"
+  },
+  {
+    "id": "cahpp-039",
+    "topic": "AI in healthcare operations and patient engagement",
+    "level": "INTERMEDIATE",
+    "prompt": "A claims team uses AI to suggest billing codes from notes. What is a sound control?",
+    "options": [
+      "Submit the codes as they are suggested, since the tool has read the whole note and is correct",
+      "Coder review and audit of a sample, since wrong codes can cause denials and compliance risk",
+      "Choose the highest-paying codes that the tool lists, so that the revenue is as high as it can be",
+      "Skip the audit, since coding errors have no effect on a claim after it has been submitted"
+    ],
+    "correctAnswer": "Coder review and audit of a sample, since wrong codes can cause denials and compliance risk"
+  },
+  {
+    "id": "cahpp-040",
+    "topic": "AI in healthcare operations and patient engagement",
+    "level": "INTERMEDIATE",
+    "prompt": "A symptom-checker chatbot is placed on a hospital website. What design is best?",
+    "options": [
+      "Disclose it is an AI, advise safe escalation, and route urgent symptoms to emergency care",
+      "Present it as a doctor, so that patients trust the advice and do not need to call the clinic",
+      "Let it give a diagnosis and a treatment, so that visits to the clinic are kept to a low number",
+      "Hide the contact details of the clinic, so that patients use the chatbot for each question they have"
+    ],
+    "correctAnswer": "Disclose it is an AI, advise safe escalation, and route urgent symptoms to emergency care"
+  },
+  {
+    "id": "cahpp-041",
+    "topic": "Regulation, ethics, privacy and validation",
+    "level": "INTERMEDIATE",
+    "prompt": "Why do regulators care about 21 CFR Part 11 style controls for AI in GxP settings?",
+    "options": [
+      "They set the price that a firm may charge for a medicine in the market of the United States in the market",
+      "They require that each record is printed on paper and stored in a locked room at the plant",
+      "They limit the number of people who can work in a quality unit at a pharmaceutical firm",
+      "They require trustworthy electronic records and signatures, with audit trails and access control"
+    ],
+    "correctAnswer": "They require trustworthy electronic records and signatures, with audit trails and access control"
+  },
+  {
+    "id": "cahpp-042",
+    "topic": "Regulation, ethics, privacy and validation",
+    "level": "INTERMEDIATE",
+    "prompt": "What is a predetermined change control plan (PCCP) for an AI device?",
+    "options": [
+      "A plan that fixes the price of the device for the next five years in each of the markets",
+      "A plan that sets out in advance which model changes are planned and how they will be validated",
+      "A plan that states how the manufacturer will stop selling the device if a fault is found",
+      "A plan that lets the hospital change the model as it wishes, with no review or record of it by the hospital"
+    ],
+    "correctAnswer": "A plan that sets out in advance which model changes are planned and how they will be validated"
+  },
+  {
+    "id": "cahpp-043",
+    "topic": "Regulation, ethics, privacy and validation",
+    "level": "INTERMEDIATE",
+    "prompt": "A hospital uses patient data to build a model. Which is the strongest privacy practice?",
+    "options": [
+      "Keep identifiable data indefinitely, as it could help a future project that has not been planned in the plan",
+      "Share the records with the vendor by email, since the vendor has promised to keep them safe",
+      "Remove the names and keep the dates and the full addresses, as the names are the main risk",
+      "Data minimisation, de-identification where possible, access limits and a documented lawful purpose"
+    ],
+    "correctAnswer": "Data minimisation, de-identification where possible, access limits and a documented lawful purpose"
+  },
+  {
+    "id": "cahpp-044",
+    "topic": "AI adoption, governance and the future workforce",
+    "level": "INTERMEDIATE",
+    "prompt": "What is the purpose of an AI governance committee?",
+    "options": [
+      "To design the models that the data scientists build for each of the teams in the organisation",
+      "To set policy, review risks, approve uses and monitor performance across teams",
+      "To write the marketing material for the tools that the firm has bought from the vendors",
+      "To replace the legal team and decide the cases that are brought against the organisation"
+    ],
+    "correctAnswer": "To set policy, review risks, approve uses and monitor performance across teams"
+  },
+  {
+    "id": "cahpp-045",
+    "topic": "AI adoption, governance and the future workforce",
+    "level": "INTERMEDIATE",
+    "prompt": "Staff use unapproved AI tools for patient or study documents (shadow AI). What is the best response?",
+    "options": [
+      "Provide approved tools, a clear policy and training, monitor use and explain the risks",
+      "Ignore it, since staff are working faster and nobody has made a complaint at this stage",
+      "Block the internet at work and take no further step to explain the risks to the staff",
+      "Allow it if each person promises to paste no more than ten documents in a single day"
+    ],
+    "correctAnswer": "Provide approved tools, a clear policy and training, monitor use and explain the risks"
+  },
+  {
+    "id": "cahpp-046",
+    "topic": "AI foundations for healthcare and pharma",
+    "level": "ADVANCED",
+    "prompt": "A vendor reports 99% accuracy for a rare-disease screening tool. What is the best response?",
+    "options": [
+      "Accept the figure, since an accuracy of 99% shows that the tool is safe to use in any hospital",
+      "Ask for the vendor to repeat the same accuracy figure in writing, then approve use at once",
+      "Reject the tool, since any accuracy figure that is reported by a vendor has no value to a buyer",
+      "Ask for sensitivity, specificity and PPV on a like population, since accuracy can mislead"
+    ],
+    "correctAnswer": "Ask for sensitivity, specificity and PPV on a like population, since accuracy can mislead"
+  },
+  {
+    "id": "cahpp-047",
+    "topic": "Generative AI and prompting for health and pharma teams",
+    "level": "ADVANCED",
+    "prompt": "AI drafts a medication-instruction message that includes a dose not found in the prescription. What is the best control?",
+    "options": [
+      "Let the tool infer doses from the usual practice and send the message at once to the patient",
+      "Use approved templates with doses filled from the verified record, and review before sending",
+      "Let the tool write the message freely and rely on the patient to question anything unusual",
+      "Send the same generic message to each patient so that a dose is not part of the draft"
+    ],
+    "correctAnswer": "Use approved templates with doses filled from the verified record, and review before sending"
+  },
+  {
+    "id": "cahpp-048",
+    "topic": "Generative AI and prompting for health and pharma teams",
+    "level": "ADVANCED",
+    "prompt": "A prompt asks AI to write marketing copy for a drug that says it is the safest choice. What is the issue?",
+    "options": [
+      "There is no issue, since marketing copy is creative work and is not checked against the label",
+      "Claims must be accurate, balanced and match the label, so medical and legal review is needed",
+      "The issue is length; shorten the copy and keep the claim, as a short claim is easier to approve",
+      "The issue is tone; make the claim more cautious in wording, and publish the copy without review"
+    ],
+    "correctAnswer": "Claims must be accurate, balanced and match the label, so medical and legal review is needed"
+  },
+  {
+    "id": "cahpp-049",
+    "topic": "AI in clinical care and diagnostic support",
+    "level": "ADVANCED",
+    "prompt": "A triage model assigns lower urgency to patients from one group, since past data show they received less care. What is the best action?",
+    "options": [
+      "Continue use, since the model is mainly reflecting what happened in the past records of the hospital",
+      "Remove the group from the data, so that the difference can no longer be seen in the reports",
+      "Keep the model and inform clinicians that the scores for that group may be lower than expected",
+      "Pause or restrict use, examine the data and outcomes by group, and fix or replace the model"
+    ],
+    "correctAnswer": "Pause or restrict use, examine the data and outcomes by group, and fix or replace the model"
+  },
+  {
+    "id": "cahpp-050",
+    "topic": "AI in drug discovery and development",
+    "level": "ADVANCED",
+    "prompt": "A model was trained on public data that overlaps with its test set, and it reports excellent results. What is the problem, and the fix?",
+    "options": [
+      "Data leakage inflates results; keep test compounds unseen and validate prospectively",
+      "No problem, since overlap in the data makes a model more reliable when it is tested on new work",
+      "Underfitting; add more public data to the training set and keep the same test set as before",
+      "Poor labelling; ask the model to relabel the test set and then report the new, higher results"
+    ],
+    "correctAnswer": "Data leakage inflates results; keep test compounds unseen and validate prospectively"
+  },
+  {
+    "id": "cahpp-051",
+    "topic": "AI in drug discovery and development",
+    "level": "ADVANCED",
+    "prompt": "A team wants to use patient data to train a drug-response model. What should come first?",
+    "options": [
+      "Start training at once, since research use of data is outside the rules that apply to patients",
+      "Confirm the legal basis or consent or approved de-identification, and governance",
+      "Ask the vendor to train the model and keep the data, so the firm has no data duty to meet",
+      "Use the data for training and decide on the consent question after the first results are in"
+    ],
+    "correctAnswer": "Confirm the legal basis or consent or approved de-identification, and governance"
+  },
+  {
+    "id": "cahpp-052",
+    "topic": "AI in clinical trials",
+    "level": "ADVANCED",
+    "prompt": "A model that picks trial sites uses past enrolment data, which under-represents some groups. What is the risk, and the response?",
+    "options": [
+      "No risk, since a model that uses past data cannot be unfair to a group of patients in the trial",
+      "The risk is cost; cut the number of sites and enrol more patients at each of the remaining sites of the study",
+      "It may repeat the diversity gap; add equity goals, review results by group and widen the site mix",
+      "The risk is speed; remove the review step so that the sites can be chosen on the same day"
+    ],
+    "correctAnswer": "It may repeat the diversity gap; add equity goals, review results by group and widen the site mix"
+  },
+  {
+    "id": "cahpp-053",
+    "topic": "AI in pharmacovigilance and drug safety",
+    "level": "ADVANCED",
+    "prompt": "AI processes social media posts for safety mentions. What is the main challenge?",
+    "options": [
+      "Posts are too accurate, so the volume of true cases that is found is more than a team can handle",
+      "Posts are noisy and often lack key case details, so privacy and validity need care",
+      "Posts are in a format that a tool cannot read, so social media cannot be part of any safety work",
+      "Posts are owned by the regulator, so a firm must not look at them for safety information at all"
+    ],
+    "correctAnswer": "Posts are noisy and often lack key case details, so privacy and validity need care"
+  },
+  {
+    "id": "cahpp-054",
+    "topic": "AI in pharmacovigilance and drug safety",
+    "level": "ADVANCED",
+    "prompt": "A case processing model is trained on past cases and its accuracy drops for a new drug class. What is the likely issue, and the control?",
+    "options": [
+      "The model has become more accurate; reduce the number of reviews for the new drug class now",
+      "The reviewers have become slower; replace them with the tool and remove the sampling checks",
+      "Drift or new terms; monitor performance, sample cases for review and retrain with validation",
+      "The drug class is not covered by the rules for safety reporting, so no control is needed here"
+    ],
+    "correctAnswer": "Drift or new terms; monitor performance, sample cases for review and retrain with validation"
+  },
+  {
+    "id": "cahpp-055",
+    "topic": "AI in manufacturing, quality and supply chain",
+    "level": "ADVANCED",
+    "prompt": "An AI model that adjusts process settings in real time affects product quality. What is the best approach?",
+    "options": [
+      "Let it change any setting it likes, since a model can see more data than an operator can",
+      "Run it without records, as logs slow the model and the plant needs to keep a high speed",
+      "Validate under the quality system, set limits, log changes and keep human oversight",
+      "Approve it after a trial of one day, since a short trial shows how the model will behave"
+    ],
+    "correctAnswer": "Validate under the quality system, set limits, log changes and keep human oversight"
+  },
+  {
+    "id": "cahpp-056",
+    "topic": "AI in healthcare operations and patient engagement",
+    "level": "ADVANCED",
+    "prompt": "A prior-authorisation tool denies requests that a clinician believes are needed. What is the right process?",
+    "options": [
+      "Keep clinician review and an appeal route, and audit denial patterns for errors and bias",
+      "Rely on the tool, since a decision from software is neutral and needs no further review",
+      "Remove the appeal route, so that the cost of handling the requests falls in the next quarter",
+      "Tell clinicians to stop sending the requests that the tool is likely to deny, to save the time"
+    ],
+    "correctAnswer": "Keep clinician review and an appeal route, and audit denial patterns for errors and bias"
+  },
+  {
+    "id": "cahpp-057",
+    "topic": "AI in healthcare operations and patient engagement",
+    "level": "ADVANCED",
+    "prompt": "A hospital wants to use patient data to train a model for operations. Which approach is sound?",
+    "options": [
+      "Copy the full records to the vendor, since operations use is not covered by privacy rules",
+      "Use the data first and write the privacy review afterwards, once the model has been built",
+      "Use the minimum data needed, with de-identification or a lawful basis and access control",
+      "Share the data with several vendors, so that the best result can be chosen from the group"
+    ],
+    "correctAnswer": "Use the minimum data needed, with de-identification or a lawful basis and access control"
+  },
+  {
+    "id": "cahpp-058",
+    "topic": "Regulation, ethics, privacy and validation",
+    "level": "ADVANCED",
+    "prompt": "An AI imaging model is validated at one hospital and deployed at another with different scanners. What does good practice require?",
+    "options": [
+      "Local validation or verification at the new site, and monitoring after go-live",
+      "No further testing, since a model that works at one site will work at each of the other sites",
+      "A promise from the vendor that scanner differences have no effect on the results of the model",
+      "Testing in the first month, and then few checks of the model for the life of the contract"
+    ],
+    "correctAnswer": "Local validation or verification at the new site, and monitoring after go-live"
+  },
+  {
+    "id": "cahpp-059",
+    "topic": "AI adoption, governance and the future workforce",
+    "level": "ADVANCED",
+    "prompt": "How should the value of a clinical AI pilot be judged?",
+    "options": [
+      "By the number of staff who attended the launch event for the new tool in the hospital",
+      "By how impressive the demonstration was when it was shown to the board of the organisation",
+      "Against a baseline, using safety, outcomes, workflow time, equity and cost together",
+      "By the speed of the tool alone, since a fast tool is a good tool for any task in a clinic"
+    ],
+    "correctAnswer": "Against a baseline, using safety, outcomes, workflow time, equity and cost together"
+  },
+  {
+    "id": "cahpp-060",
+    "topic": "AI adoption, governance and the future workforce",
+    "level": "ADVANCED",
+    "prompt": "Which skills will matter most for health and pharma professionals as AI spreads?",
+    "options": [
+      "Memorising tasks that tools now perform in the same way each time, with no change needed",
+      "Avoiding AI tools so that their work stays separate from the work that is done by machines",
+      "Domain judgement, data literacy, ethics and safety thinking, and skill in questioning AI tools",
+      "Coding skill alone, as knowledge of patients and of regulation will not be needed in future for the firm"
+    ],
+    "correctAnswer": "Domain judgement, data literacy, ethics and safety thinking, and skill in questioning AI tools"
+  }
+]

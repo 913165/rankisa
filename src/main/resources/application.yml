@@ -70,3 +70,7 @@ rankisa:
       fee-rupees: "${RANKISA_CABA_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
     cad:
       fee-rupees: "${RANKISA_CAD_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    catap:
+      fee-rupees: "${RANKISA_CATAP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
+    cahpp:
+      fee-rupees: "${RANKISA_CAHPP_FEE_RUPEES:${rankisa.exam.fee-rupees:1999}}"
