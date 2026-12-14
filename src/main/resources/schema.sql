@@ -218,11 +218,13 @@ CREATE TABLE IF NOT EXISTS payments (
     CONSTRAINT fk_payments_users FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE,
     CONSTRAINT ck_payments_exam_code CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP', 'CAHRP', 'CAIFP', 'CAIMP', 'CAIBP', 'CABA', 'CAD')),
     CONSTRAINT ck_payments_amount CHECK (amount_rupees > 0),
-    CONSTRAINT ck_payments_provider CHECK (provider IN ('MOCK', 'PAYU')),
+    CONSTRAINT ck_payments_provider CHECK (provider IN ('MOCK', 'PAYU', 'RAZORPAY')),
     CONSTRAINT ck_payments_status CHECK (status IN ('PENDING', 'PAID', 'FAILED'))
 );
 
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS invoice_email_sent_at BIGINT;
+ALTER TABLE payments DROP CONSTRAINT IF EXISTS ck_payments_provider;
+ALTER TABLE payments ADD CONSTRAINT ck_payments_provider CHECK (provider IN ('MOCK', 'PAYU', 'RAZORPAY'));
 
 CREATE INDEX IF NOT EXISTS ix_payments_user_exam_status
     ON payments(username, exam_code, status, created_at DESC);

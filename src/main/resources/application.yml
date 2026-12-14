@@ -27,11 +27,10 @@ logging:
     name: "${LOGGING_FILE_NAME:logs/rankisa.log}"
 rankisa:
   payment:
-    mode: "${RANKISA_PAYMENT_MODE:payu}"
-    payu:
-      environment: "${PAYU_ENVIRONMENT:production}"
-      merchant-key: "${PAYU_MERCHANT_KEY:}"
-      merchant-salt: "${PAYU_MERCHANT_SALT:}"
+    mode: "${RANKISA_PAYMENT_MODE:razorpay}"
+    razorpay:
+      key-id: "${RAZORPAY_KEY_ID:}"
+      key-secret: "${RAZORPAY_KEY_SECRET:}"
   mail:
     from: "${RANKISA_MAIL_FROM:${spring.mail.username}}"
   gstin: "${RANKISA_GSTIN:}"

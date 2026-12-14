@@ -98,6 +98,17 @@ public class PaymentRepository {
                 sentAt, transactionId);
     }
 
+    public void rememberGatewayOrder(String transactionId, String orderId, long now) {
+        int updated = jdbcTemplate.update(
+                "UPDATE payments SET gateway_payment_id = ?, updated_at = ? "
+                        + "WHERE transaction_id = ? AND status = 'PENDING' "
+                        + "AND (gateway_payment_id IS NULL OR gateway_payment_id = ?)",
+                orderId, now, transactionId, orderId);
+        if (updated != 1) {
+            throw new IllegalStateException("The checkout could not be started.");
+        }
+    }
+
     public int markPaid(String transactionId, String gatewayPaymentId, long now) {
         return jdbcTemplate.update(
                 "UPDATE payments SET status = 'PAID', gateway_payment_id = ?, failure_reason = NULL, updated_at = ? "

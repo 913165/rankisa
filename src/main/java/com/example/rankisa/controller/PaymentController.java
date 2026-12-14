@@ -1,10 +1,11 @@
 package com.example.rankisa.controller;
 
+import com.example.rankisa.catalog.CertificationCatalog;
 import com.example.rankisa.payment.Payment;
 import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.InvoiceService;
-import com.example.rankisa.service.PayUService;
 import com.example.rankisa.service.PaymentService;
+import com.example.rankisa.service.RazorpayService;
 import com.example.rankisa.service.UserAccountService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,25 +23,25 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Map;
-
 @Controller
 public class PaymentController {
     private static final Logger logger = LoggerFactory.getLogger(PaymentController.class);
     private final PaymentService paymentService;
-    private final PayUService payUService;
+    private final RazorpayService razorpayService;
     private final UserAccountService userAccountService;
     private final InvoiceService invoiceService;
     private final EmailService emailService;
+    private final CertificationCatalog catalog;
 
-    public PaymentController(PaymentService paymentService, PayUService payUService,
+    public PaymentController(PaymentService paymentService, RazorpayService razorpayService,
                              UserAccountService userAccountService, InvoiceService invoiceService,
-                             EmailService emailService) {
+                             EmailService emailService, CertificationCatalog catalog) {
         this.paymentService = paymentService;
-        this.payUService = payUService;
+        this.razorpayService = razorpayService;
         this.userAccountService = userAccountService;
         this.invoiceService = invoiceService;
         this.emailService = emailService;
+        this.catalog = catalog;
     }
 
     @PostMapping("/exam/access/pay")
@@ -48,17 +49,19 @@ public class PaymentController {
                                RedirectAttributes redirectAttributes) {
         try {
             if (!paymentService.isMockMode()) {
-                payUService.requirePayUConfiguration();
+                razorpayService.requireConfiguration();
             }
             Payment payment = paymentService.initiate(authentication.getName(), examCode);
-            String firstName = userAccountService.profile(authentication.getName()).firstName();
-            PayUService.Checkout checkout = payUService.checkout(payment, firstName);
+            var profile = userAccountService.profile(authentication.getName());
+            String learnerName = (profile.firstName() + " " + profile.lastName()).trim();
+            RazorpayService.Checkout checkout = razorpayService.checkout(
+                    payment, catalog.require(payment.examCode()).title(), learnerName, authentication.getName());
             if (checkout.mock()) {
                 return "redirect:" + checkout.actionUrl();
             }
             model.addAttribute("checkout", checkout);
             model.addAttribute("transactionId", payment.transactionId());
-            return "payu-checkout";
+            return "razorpay-checkout";
         } catch (IllegalArgumentException | IllegalStateException exception) {
             redirectAttributes.addFlashAttribute("accessError", exception.getMessage());
             return "redirect:/dashboard";
@@ -98,27 +101,23 @@ public class PaymentController {
         return "redirect:/dashboard";
     }
 
-    @PostMapping("/payment/payu/success")
-    public String payuSuccess(@RequestParam Map<String, String> fields) {
-        Payment payment = paymentService.requirePayment(fields.get("txnid"));
-        PayUService.VerifiedCallback callback = payUService.verifyCallback(payment, fields);
-        if (!callback.successful()) {
-            throw new IllegalArgumentException("PayU returned an unsuccessful status to the success callback.");
+    @PostMapping("/payment/razorpay/callback")
+    public String razorpayCallback(@RequestParam String transactionId,
+                                   @RequestParam("razorpay_order_id") String orderId,
+                                   @RequestParam("razorpay_payment_id") String paymentId,
+                                   @RequestParam("razorpay_signature") String signature,
+                                   Authentication authentication,
+                                   RedirectAttributes redirectAttributes) {
+        try {
+            Payment payment = paymentService.findForLearner(transactionId, authentication.getName());
+            String confirmedPaymentId = razorpayService.verify(payment, orderId, paymentId, signature);
+            Payment completed = paymentService.complete(payment.transactionId(), confirmedPaymentId);
+            boolean emailSent = sendInvoiceEmail(completed);
+            return "redirect:/dashboard?paymentSuccess" + (emailSent ? "" : "&invoiceEmailFailed");
+        } catch (IllegalArgumentException | IllegalStateException exception) {
+            redirectAttributes.addFlashAttribute("accessError", exception.getMessage());
+            return "redirect:/dashboard";
         }
-        Payment completed = paymentService.complete(payment.transactionId(), callback.gatewayPaymentId());
-        boolean emailSent = sendInvoiceEmail(completed);
-        return "redirect:/dashboard?paymentSuccess" + (emailSent ? "" : "&invoiceEmailFailed");
-    }
-
-    @PostMapping("/payment/payu/failure")
-    public String payuFailure(@RequestParam Map<String, String> fields) {
-        Payment payment = paymentService.requirePayment(fields.get("txnid"));
-        PayUService.VerifiedCallback callback = payUService.verifyCallback(payment, fields);
-        if (callback.successful()) {
-            throw new IllegalArgumentException("PayU returned a successful status to the failure callback.");
-        }
-        paymentService.fail(payment.transactionId(), "PayU payment was not successful.");
-        return "redirect:/dashboard?paymentFailed=" + payment.examCode();
     }
 
     @GetMapping("/payments/{transactionId}/invoice")

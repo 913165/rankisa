@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Continue to payment | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<main class="pricing-main certification-detail">
+    <h1>Continue to payment</h1>
+    <p class="workspace-subtitle">Razorpay's secure checkout opens for this certification. The exam is unlocked only after Razorpay confirms the payment.</p>
+    <form id="razorpay-result" method="post" th:action="@{/payment/razorpay/callback}">
+        <input type="hidden" name="transactionId" th:value="${transactionId}">
+        <input type="hidden" id="razorpay-order-id" name="razorpay_order_id">
+        <input type="hidden" id="razorpay-payment-id" name="razorpay_payment_id">
+        <input type="hidden" id="razorpay-signature" name="razorpay_signature">
+        <button class="auth-submit" id="open-razorpay" type="button">Pay with Razorpay</button>
+    </form>
+</main>
+<script th:inline="javascript">
+    const failedUrl = /*[[@{/dashboard(paymentFailed=${checkout.examCode()})}]]*/ '/dashboard';
+    const options = {
+        key: /*[[${checkout.keyId()}]]*/ '',
+        amount: /*[[${checkout.amountPaise()}]]*/ 0,
+        currency: 'INR',
+        name: 'RANKISA',
+        description: /*[[${checkout.description()}]]*/ '',
+        order_id: /*[[${checkout.orderId()}]]*/ '',
+        prefill: {
+            name: /*[[${checkout.learnerName()}]]*/ '',
+            email: /*[[${checkout.email()}]]*/ ''
+        },
+        theme: {color: '#4b5ff0'},
+        handler: function (response) {
+            document.getElementById('razorpay-order-id').value = response.razorpay_order_id;
+            document.getElementById('razorpay-payment-id').value = response.razorpay_payment_id;
+            document.getElementById('razorpay-signature').value = response.razorpay_signature;
+            document.getElementById('razorpay-result').submit();
+        },
+        modal: {
+            ondismiss: function () {
+                window.location.assign(failedUrl);
+            }
+        }
+    };
+    const checkout = new Razorpay(options);
+    checkout.on('payment.failed', function () {
+        window.location.assign(failedUrl);
+    });
+    document.getElementById('open-razorpay').addEventListener('click', function () {
+        checkout.open();
+    });
+    checkout.open();
+</script>
+</body>
+</html>

@@ -9,4 +9,4 @@ server:
     key-alias: rankisa
 rankisa:
   payment:
-    mode: "${RANKISA_PAYMENT_MODE:payu}"
+    mode: "${RANKISA_PAYMENT_MODE:razorpay}"

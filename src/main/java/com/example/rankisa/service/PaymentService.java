@@ -15,14 +15,14 @@ public class PaymentService {
     private final PaymentRepository paymentRepository;
     private final ExamAccessService examAccessService;
     private final CertificationCatalog certificationCatalog;
-    private final PayUService payUService;
+    private final RazorpayService razorpayService;
 
     public PaymentService(PaymentRepository paymentRepository, ExamAccessService examAccessService,
-                          CertificationCatalog certificationCatalog, PayUService payUService) {
+                          CertificationCatalog certificationCatalog, RazorpayService razorpayService) {
         this.paymentRepository = paymentRepository;
         this.examAccessService = examAccessService;
         this.certificationCatalog = certificationCatalog;
-        this.payUService = payUService;
+        this.razorpayService = razorpayService;
     }
 
     @Transactional
@@ -39,7 +39,7 @@ public class PaymentService {
 
         Payment existing = paymentRepository.findPending(normalizedUsername, normalizedExamCode).orElse(null);
         if (existing != null && existing.amountRupees() == quote.amountDue()
-                && existing.provider().equals(payUService.providerName())) {
+                && existing.provider().equals(razorpayService.providerName())) {
             return existing;
         }
         if (existing != null) {
@@ -50,7 +50,7 @@ public class PaymentService {
         String transactionId = UUID.randomUUID().toString().replace("-", "");
         long now = System.currentTimeMillis();
         paymentRepository.create(transactionId, normalizedUsername, normalizedExamCode, quote.amountDue(),
-                payUService.providerName(), now);
+                razorpayService.providerName(), now);
         return paymentRepository.findByTransactionId(transactionId)
                 .orElseThrow(() -> new IllegalStateException("The payment could not be created."));
     }
@@ -111,6 +111,6 @@ public class PaymentService {
     }
 
     public boolean isMockMode() {
-        return payUService.isMockMode();
+        return razorpayService.isMockMode();
     }
 }
