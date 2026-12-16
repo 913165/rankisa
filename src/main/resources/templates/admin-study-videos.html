@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study videos | RANKISA</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/admin.css}">
+    <script th:src="@{/theme.js}" defer></script>
+</head>
+<body class="admin-page">
+<aside class="admin-sidebar">
+    <a th:replace="~{fragments/brand :: brand(@{/admin}, 'RANKISA admin')}"></a>
+    <div class="sidebar-label">ADMINISTRATION</div>
+    <nav class="admin-menu" aria-label="Admin menu">
+        <a class="admin-menu-link" th:href="@{/admin}"><span class="menu-icon">▦</span> Overview</a>
+        <a class="admin-menu-link" th:href="@{/admin/users}"><span class="menu-icon">♙</span> User accounts</a>
+        <a class="admin-menu-link" th:href="@{/admin/discount-codes}"><span class="menu-icon">%</span> Discount codes</a>
+        <a class="admin-menu-link" th:href="@{/admin/certificates}"><span class="menu-icon">▣</span> Issue certificate</a>
+        <a class="admin-menu-link" th:href="@{/admin/invoices}"><span class="menu-icon">₹</span> Issue invoice</a>
+        <a class="admin-menu-link is-active" th:href="@{/admin/study-videos}"><span class="menu-icon">▶</span> Study videos</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <span class="admin-role"><span class="admin-role-dot"></span> Administrator</span>
+        <form method="post" th:action="@{/logout}">
+            <button class="sidebar-signout" type="submit">Sign out <span>↗</span></button>
+        </form>
+    </div>
+</aside>
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div><p class="eyebrow">ADMIN CONSOLE / STUDY VIDEOS</p><h1>Study videos</h1></div>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+    </header>
+    <section class="admin-panel">
+        <div class="admin-panel-heading">
+            <div>
+                <h2>YouTube study links</h2>
+                <p>Add one video or playlist for a certification. It appears on that certification page next to the PDF study guide. Leave the field empty and save to remove it.</p>
+            </div>
+        </div>
+        <div class="notice" role="status" th:if="${studyVideoMessage}" th:text="${studyVideoMessage}">Study video saved.</div>
+        <div class="notice notice-error" role="alert" th:if="${studyVideoError}" th:text="${studyVideoError}">Enter a YouTube video or playlist link.</div>
+        <div class="study-video-list">
+            <form class="study-video-form" method="post" th:action="@{/admin/study-videos}" th:each="video : ${studyVideos}">
+                <label>
+                    <span th:text="${video.title()}">Certified AI Associate (CAA)</span>
+                    <input type="hidden" name="examCode" th:value="${video.code()}">
+                    <input name="youtubeUrl" type="url" maxlength="500" th:value="${video.youtubeUrl()}" placeholder="https://www.youtube.com/watch?v=...">
+                </label>
+                <button class="button" type="submit">Save</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

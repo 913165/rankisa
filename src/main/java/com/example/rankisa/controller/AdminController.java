@@ -10,6 +10,7 @@ import com.example.rankisa.service.ExamSimulationService;
 import com.example.rankisa.service.InvoiceService;
 import com.example.rankisa.service.UserAccountService;
 import com.example.rankisa.service.SiteHitService;
+import com.example.rankisa.service.StudyVideoService;
 import org.springframework.mail.MailException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -42,6 +43,7 @@ public class AdminController {
     private final CertificationCatalog certificationCatalog;
     private final SiteHitService siteHitService;
     private final InvoiceService invoiceService;
+    private final StudyVideoService studyVideoService;
     private final UserDetailsManager userDetailsManager;
     private final String publicBaseUrl;
 
@@ -55,6 +57,7 @@ public class AdminController {
                            CertificationCatalog certificationCatalog,
                            SiteHitService siteHitService,
                            InvoiceService invoiceService,
+                           StudyVideoService studyVideoService,
                            @Value("${rankisa.public-base-url:http://localhost:8080}") String publicBaseUrl) {
         this.jdbcTemplate = jdbcTemplate;
         this.simulationService = simulationService;
@@ -67,6 +70,7 @@ public class AdminController {
         this.certificationCatalog = certificationCatalog;
         this.siteHitService = siteHitService;
         this.invoiceService = invoiceService;
+        this.studyVideoService = studyVideoService;
         this.userDetailsManager = userDetailsManager;
         this.publicBaseUrl = publicBaseUrl.trim().replaceAll("/+$", "");
     }
@@ -86,6 +90,34 @@ public class AdminController {
         model.addAttribute("localSiteHitCount", siteHits.local());
         model.addAttribute("activeSection", "dashboard");
         return "admin";
+    }
+
+    @GetMapping("/study-videos")
+    public String studyVideos(Model model) {
+        var saved = studyVideoService.all();
+        model.addAttribute("studyVideos", certificationCatalog.all().stream()
+                .map(certification -> new StudyVideoRow(
+                        certification.code(),
+                        certification.title(),
+                        saved.getOrDefault(certification.code(), "")))
+                .toList());
+        model.addAttribute("activeSection", "study-videos");
+        return "admin-study-videos";
+    }
+
+    @PostMapping("/study-videos")
+    public String saveStudyVideo(@RequestParam String examCode, @RequestParam String youtubeUrl,
+                                 RedirectAttributes redirectAttributes) {
+        try {
+            studyVideoService.save(examCode, youtubeUrl);
+            redirectAttributes.addFlashAttribute("studyVideoMessage",
+                    youtubeUrl == null || youtubeUrl.isBlank()
+                            ? "Study video removed."
+                            : "Study video saved for " + examCode.trim().toUpperCase(java.util.Locale.ROOT) + ".");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("studyVideoError", exception.getMessage());
+        }
+        return "redirect:/admin/study-videos";
     }
 
     @GetMapping("/certificates")
@@ -375,6 +407,9 @@ public class AdminController {
 
     public record AdminUser(String email, boolean enabled, String role, String accountType,
                             Long simulationId, String simulationStatus, List<AttemptOption> attemptOptions) {
+    }
+
+    public record StudyVideoRow(String code, String title, String youtubeUrl) {
     }
 
     public record AttemptOption(String examCode, String examTitle, int maxAttempts) {

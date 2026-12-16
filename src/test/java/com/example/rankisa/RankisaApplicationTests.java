@@ -120,6 +120,9 @@ class RankisaApplicationTests {
     @Autowired
     private com.example.rankisa.controller.AccountController accountController;
 
+    @Autowired
+    private com.example.rankisa.service.StudyVideoService studyVideoService;
+
     @MockitoBean
     private EmailService emailService;
     private String issuedCertificateTestEmail;
@@ -131,6 +134,36 @@ class RankisaApplicationTests {
         if (issuedCertificateTestEmail != null) {
             jdbcTemplate.update("DELETE FROM admin_issued_certificates WHERE recipient = ?", issuedCertificateTestEmail);
             issuedCertificateTestEmail = null;
+        }
+    }
+
+    @Test
+    void adminCanAttachAYoutubeStudyVideoToACertification() {
+        String url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+        try {
+            var saved = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+            Assertions.assertEquals("redirect:/admin/study-videos",
+                    adminController.saveStudyVideo("caa", url, saved));
+            Assertions.assertTrue(saved.getFlashAttributes().get("studyVideoMessage").toString().contains("CAA"));
+
+            var model = new org.springframework.ui.ExtendedModelMap();
+            Assertions.assertEquals("certification", accountController.certification("CAA", null, model));
+            Assertions.assertEquals(url, model.getAttribute("studyVideoUrl"));
+            Assertions.assertEquals("https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+                    model.getAttribute("studyVideoThumbnail"));
+            Assertions.assertEquals("https://i.ytimg.com/vi/nPGnFs6sg3A/hqdefault.jpg",
+                    com.example.rankisa.service.StudyVideoService.thumbnailUrl(
+                            "https://youtu.be/nPGnFs6sg3A?si=abc"));
+            Assertions.assertNull(com.example.rankisa.service.StudyVideoService.thumbnailUrl(
+                    "https://www.youtube.com/playlist?list=PLtestplaylist"));
+
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> studyVideoService.save("CAA", "https://example.com/watch?v=abc"));
+            var cleared = new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+            adminController.saveStudyVideo("CAA", "  ", cleared);
+            Assertions.assertTrue(studyVideoService.find("CAA").isEmpty());
+        } finally {
+            jdbcTemplate.update("DELETE FROM certification_study_videos WHERE exam_code = 'CAA'");
         }
     }
 

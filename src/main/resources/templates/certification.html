@@ -56,7 +56,13 @@
             <li th:each="outcome : ${certification.detail().outcomes()}" th:text="${outcome}">Outcome</li>
         </ul>
         <p class="certification-note" th:text="${certification.detail().note()}">Questions are scenario-based.</p>
-        <a class="guide-link" th:href="@{/pricing/{code}/guide(code=${certification.code()})}" th:download="|${certification.code()}-study-guide.pdf|">Download study guide (PDF)</a>
+        <div class="study-links">
+            <a class="guide-link" th:href="@{/pricing/{code}/guide(code=${certification.code()})}" th:download="|${certification.code()}-study-guide.pdf|">Download study guide (PDF)</a>
+        </div>
+        <a class="study-video" th:if="${studyVideoUrl != null}" th:href="${studyVideoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Watch the study video on YouTube">
+            <img th:if="${studyVideoThumbnail != null}" th:src="${studyVideoThumbnail}" alt="">
+            <span class="study-video-play" aria-hidden="true"></span>
+        </a>
         <a class="auth-submit start-exam-link" th:href="@{/dashboard}" th:if="${signedIn}">Go to dashboard <span aria-hidden="true">→</span></a>
         <a class="auth-submit start-exam-link" th:href="@{/register}" th:unless="${signedIn}">Create account <span aria-hidden="true">→</span></a>
     </section>

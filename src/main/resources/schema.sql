@@ -232,3 +232,9 @@ CREATE INDEX IF NOT EXISTS ix_payments_user_exam_status
 ALTER TABLE payments DROP CONSTRAINT IF EXISTS ck_payments_exam_code;
 ALTER TABLE payments ADD CONSTRAINT ck_payments_exam_code
     CHECK (exam_code IN ('CAA', 'CAP', 'CAIA', 'CGAS', 'CAAIS', 'CAAP', 'CAHRP', 'CAIFP', 'CAIMP', 'CAIBP', 'CABA', 'CATAP', 'CAHPP', 'CAD'));
+
+CREATE TABLE IF NOT EXISTS certification_study_videos (
+    exam_code VARCHAR(20) PRIMARY KEY,
+    youtube_url VARCHAR(500) NOT NULL,
+    updated_at BIGINT NOT NULL
+);

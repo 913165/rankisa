@@ -9,6 +9,7 @@ import com.example.rankisa.service.EmailService;
 import com.example.rankisa.service.PasswordResetService;
 import com.example.rankisa.service.PaymentService;
 import com.example.rankisa.service.QuestionBankService;
+import com.example.rankisa.service.StudyVideoService;
 import com.example.rankisa.service.UserAccountService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -50,6 +51,7 @@ public class AccountController {
     private final ExamAttemptService examAttemptService;
     private final CredentialService credentialService;
     private final CertificationCatalog catalog;
+    private final StudyVideoService studyVideoService;
     private final QuestionBankService questionBankService;
     private final EmailService emailService;
     private final PaymentService paymentService;
@@ -59,7 +61,8 @@ public class AccountController {
     public AccountController(UserAccountService userAccountService, JdbcTemplate jdbcTemplate,
                              ExamSimulationService simulationService, ExamAccessService examAccessService,
                              ExamAttemptService examAttemptService, CredentialService credentialService,
-                             CertificationCatalog catalog, QuestionBankService questionBankService,
+                             CertificationCatalog catalog, StudyVideoService studyVideoService,
+                             QuestionBankService questionBankService,
                              EmailService emailService, PaymentService paymentService,
                              PasswordResetService passwordResetService,
                              @Value("${rankisa.public-base-url:http://localhost:8080}") String publicBaseUrl) {
@@ -70,6 +73,7 @@ public class AccountController {
         this.examAttemptService = examAttemptService;
         this.credentialService = credentialService;
         this.catalog = catalog;
+        this.studyVideoService = studyVideoService;
         this.questionBankService = questionBankService;
         this.emailService = emailService;
         this.paymentService = paymentService;
@@ -99,7 +103,11 @@ public class AccountController {
     @GetMapping("/pricing/{code}")
     public String certification(@PathVariable String code, Authentication authentication, Model model) {
         try {
-            model.addAttribute("certification", catalog.require(code));
+            var certification = catalog.require(code);
+            model.addAttribute("certification", certification);
+            String studyVideoUrl = studyVideoService.find(certification.code()).orElse(null);
+            model.addAttribute("studyVideoUrl", studyVideoUrl);
+            model.addAttribute("studyVideoThumbnail", StudyVideoService.thumbnailUrl(studyVideoUrl));
         } catch (IllegalArgumentException ex) {
             return "redirect:/pricing";
         }
