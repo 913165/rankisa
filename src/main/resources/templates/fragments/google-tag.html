@@ -2,11 +2,12 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
 <th:block th:fragment="googleTag">
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQNT39SX"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WQNT39SX"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
+        gtag('config', 'GTM-WQNT39SX');
     </script>
 </th:block>
 </body>
