@@ -143,8 +143,10 @@ public class AccountController {
     }
 
     @GetMapping("/")
-    public String home(Authentication authentication) {
+    public String home(Authentication authentication, Model model) {
         if (isAnonymous(authentication)) {
+            model.addAttribute("publicHome", true);
+            model.addAttribute("publicHomeUrl", publicBaseUrl + "/");
             return "login";
         }
         return authenticatedHome(authentication);

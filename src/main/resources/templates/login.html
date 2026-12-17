@@ -5,7 +5,13 @@
     <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in | RANKISA</title>
+    <title th:text="${publicHome} ? 'RANKISA | AI certifications' : 'Sign in | RANKISA'">Sign in | RANKISA</title>
+    <meta name="description" content="Build confidence in your AI skills. Explore RANKISA certifications, study guides, and timed exams, then earn a credential you can share.">
+    <meta property="og:site_name" content="RANKISA">
+    <meta property="og:type" content="website">
+    <meta property="og:title" th:content="${publicHome} ? 'RANKISA | AI certifications' : 'Sign in | RANKISA'">
+    <meta property="og:description" content="Build confidence in your AI skills. Explore RANKISA certifications, study guides, and timed exams, then earn a credential you can share.">
+    <meta th:if="${publicHomeUrl != null}" property="og:url" th:content="${publicHomeUrl}">
     <link rel="stylesheet" th:href="@{/styles.css}">
     <link rel="stylesheet" th:href="@{/account.css}">
     <script th:src="@{/theme.js}" defer></script>
